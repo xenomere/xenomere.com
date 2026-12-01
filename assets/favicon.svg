@@ -1,6 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="8" fill="#161B21"/>
-  <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" stroke="rgba(255,255,255,0.18)" stroke-width="0.75"/>
-  <path d="M9.5 9.5L21.5 22.5M21.5 9.5L9.5 22.5" stroke="#F4F7FA" stroke-width="2" stroke-linecap="round"/>
-  <rect x="24.5" y="8" width="2" height="16" rx="1" fill="#1CE862"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" role="img" aria-label="Xenomere Favicon">
+  <defs>
+    <linearGradient id="xm-fav-bg" x1="0" y1="0" x2="16" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#283340"/>
+      <stop offset="48%" stop-color="#141920"/>
+      <stop offset="100%" stop-color="#0C1016"/>
+    </linearGradient>
+  </defs>
+  <rect width="16" height="16" rx="3.2" fill="url(#xm-fav-bg)"/>
+  <rect x="0.25" y="0.25" width="15.5" height="15.5" rx="3" stroke="#4D5B6B" stroke-opacity="0.35" stroke-width="0.5"/>
+  <path d="M2.2 2.5 H4.9 L6.9 5.5 V8.7 L4.9 11.7 H2.2 L5.1 7.1 Z" fill="#E6ECF2"/>
+  <path d="M11.1 4.3 H13.8 L10.9 8.9 L13.8 13.5 H11.1 L9.1 10.5 V7.3 Z" fill="#D4DCE6"/>
+  <rect x="7.4" y="2.8" width="1.2" height="10.4" fill="#1CE862"/>
 </svg>

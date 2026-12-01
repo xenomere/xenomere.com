@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" role="img" aria-label="Xenomere Mark (Light Surface)">
+  <defs>
+    <linearGradient id="xm-obs-l" x1="35" y1="64" x2="243" y2="404" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#28323F"/>
+      <stop offset="52%" stop-color="#141920"/>
+      <stop offset="100%" stop-color="#0C1016"/>
+    </linearGradient>
+    <linearGradient id="xm-obs-r" x1="269" y1="108" x2="477" y2="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#232C38"/>
+      <stop offset="52%" stop-color="#141920"/>
+      <stop offset="100%" stop-color="#0B0E14"/>
+    </linearGradient>
+  </defs>
+  <path d="M35 64 H133 L243 196 V272 L133 404 H35 L168 234 Z" fill="url(#xm-obs-l)"/>
+  <path d="M379 108 H477 L344 278 L477 448 H379 L269 316 V240 Z" fill="url(#xm-obs-r)"/>
+  <rect x="252" y="74" width="8" height="364" fill="#1CE862"/>
+</svg>

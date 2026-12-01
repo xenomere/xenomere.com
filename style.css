@@ -1154,10 +1154,10 @@ body.page-reading .eyebrow-dot {
   margin-top: auto;
 }
 
-/* ── 3. #APP SHOWCASE (Interactive Home Switcher + Swipeable Sprint A Strip) ── */
+/* ── 3. #APP SHOWCASE (Interactive 8-View iPhone Body Explorer + Workflow Strip) ── */
 .app-spotlight {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
   gap: clamp(1.75rem, 4vw, 3rem);
   align-items: center;
   padding: clamp(1.5rem, 3.2vw, 2.5rem);
@@ -1171,11 +1171,95 @@ body.page-reading .eyebrow-dot {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.15rem;
+  gap: 1.05rem;
 }
 
 .spotlight-phone {
-  width: min(100%, 15.25rem);
+  width: min(100%, 17.25rem);
+}
+
+.phone-hotspot-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.phone-hotspot {
+  position: absolute;
+  pointer-events: auto;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+
+/* Comfortable touch hitbox without expanding the visible pill ring */
+.phone-hotspot::before {
+  content: "";
+  position: absolute;
+  inset: -9px -2px;
+  border-radius: var(--radius-pill);
+}
+
+.phone-hotspot:active {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.phone-hotspot:focus-visible {
+  outline: 2px solid var(--needle);
+  outline-offset: 2px;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 14px rgba(28, 232, 98, 0.38);
+}
+
+.phone-hotspot--front {
+  left: 36.2%;
+  top: 15.5%;
+  width: 13.8%;
+  height: 2.9%;
+}
+
+.phone-hotspot--back {
+  left: 50.1%;
+  top: 15.5%;
+  width: 13.4%;
+  height: 2.9%;
+}
+
+.spotlight-phone[data-region="lower"] .phone-hotspot--front,
+.spotlight-phone[data-region="lower"] .phone-hotspot--back {
+  top: 14.8%;
+}
+
+.phone-hotspot--flip {
+  left: 23.0%;
+  top: 48.35%;
+  width: 24.8%;
+  height: 2.6%;
+}
+
+.phone-hotspot--upper {
+  left: 50.4%;
+  top: 48.35%;
+  width: 13.5%;
+  height: 2.6%;
+}
+
+.phone-hotspot--lower {
+  left: 64.1%;
+  top: 48.35%;
+  width: 13.2%;
+  height: 2.6%;
+}
+
+.spotlight-caption {
+  text-align: center;
+  max-width: 23.5rem;
+  line-height: 1.5;
 }
 
 .segmented-control {
@@ -1240,7 +1324,7 @@ body.page-reading .eyebrow-dot {
   color: var(--studio-secondary);
 }
 
-/* Swipeable 5-Screen Sprint A Gallery Strip */
+/* Swipeable Coaching Workflow Gallery Strip */
 .gallery-header {
   display: flex;
   align-items: baseline;
@@ -1437,13 +1521,65 @@ body.page-reading .eyebrow-dot {
   color: var(--studio-secondary);
 }
 
-/* ── 5. #RESULTS (Founder Credibility + Example Coaching Profiles) ── */
+/* ── 5. #RESULTS (Founder Editorial Portrait + 12-Week Block Blueprints) ── */
 .founder-block {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(1.5rem, 4vw, 3rem);
+  grid-template-columns: minmax(16rem, 0.68fr) minmax(0, 1.32fr);
+  gap: clamp(1.75rem, 4vw, 3.25rem);
   align-items: start;
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: clamp(2.75rem, 5.5vw, 4.25rem);
+}
+
+.founder-portrait-card {
+  margin: 0;
+  border-radius: var(--radius-veil);
+  overflow: hidden;
+  background: #11151b;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 32px 64px -22px rgba(2, 5, 9, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.founder-portrait-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #11151b;
+}
+
+.founder-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.founder-portrait-caption {
+  padding: 1rem 1.2rem 1.1rem;
+  background: linear-gradient(180deg, rgba(20, 26, 33, 0.92) 0%, rgba(13, 17, 23, 0.98) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  gap: 0.2rem;
+}
+
+.founder-portrait-name {
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--studio-fg);
+}
+
+.founder-portrait-role {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--studio-muted);
+  line-height: 1.45;
+}
+
+.founder-right {
+  display: grid;
+  gap: 1.5rem;
 }
 
 .founder-copy p {
@@ -1451,37 +1587,52 @@ body.page-reading .eyebrow-dot {
   font-weight: 300;
 }
 
+.founder-guarantee {
+  padding: 1rem 1.2rem;
+  border-radius: 16px;
+  background: rgba(28, 232, 98, 0.07);
+  border: 1px solid rgba(28, 232, 98, 0.24);
+  border-inline-start: 3px solid var(--needle);
+  color: var(--studio-fg);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
 .founder-facts {
-  padding: 1.5rem 1.65rem;
-  border-radius: var(--radius-veil);
+  padding: 0.35rem 1.4rem;
+  border-radius: var(--radius-card);
   background: var(--studio-veil);
   box-shadow: var(--shadow-veil-dark);
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.75rem;
 }
 
 .founder-fact {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-block: 0.78rem;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding-block: 0.85rem;
   border-bottom: 1px solid var(--studio-divider);
 }
 
-.founder-fact:last-child {
+.founder-fact:nth-last-child(-n + 2) {
   border-bottom: 0;
 }
 
 .founder-fact-label {
-  font-size: 0.86rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--studio-muted);
 }
 
 .founder-fact-val {
-  font-family: var(--font-mono);
-  font-size: 0.86rem;
+  font-size: 0.92rem;
+  font-weight: 400;
   color: var(--studio-fg);
-  text-align: end;
 }
 
 .cases-header {
@@ -1502,13 +1653,13 @@ body.page-reading .eyebrow-dot {
 .cases-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.15rem;
+  gap: 1.25rem;
 }
 
 .case-card {
   display: flex;
   flex-direction: column;
-  padding: 1.4rem;
+  padding: 1.55rem;
   border-radius: var(--radius-card);
   background: var(--studio-veil);
   box-shadow: var(--shadow-veil-dark);
@@ -1519,49 +1670,54 @@ body.page-reading .eyebrow-dot {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.9rem;
 }
 
 .case-id {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   letter-spacing: 0.08em;
-  color: var(--studio-muted);
+  color: var(--emerald-on-dark);
 }
 
 .case-status {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  padding: 0.22rem 0.6rem;
+  padding: 0.24rem 0.62rem;
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.08);
   color: var(--studio-secondary);
 }
 
 .case-card h3 {
-  font-size: 1.04rem;
+  font-size: 1.08rem;
   font-weight: 400;
   line-height: 1.32;
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.6rem;
 }
 
 .case-summary {
-  font-size: 0.87rem;
+  font-size: 0.89rem;
   font-weight: 300;
-  color: var(--studio-muted);
-  margin-bottom: 1.15rem;
+  line-height: 1.55;
+  color: var(--studio-secondary);
+  margin-bottom: 1.25rem;
 }
 
-.case-metrics {
-  margin-top: auto;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-  padding-top: 0.9rem;
+.blueprint-specs {
+  margin: auto 0 0;
+  padding: 0.95rem 0 0;
   border-top: 1px solid var(--studio-divider);
+  display: grid;
+  gap: 0.75rem;
 }
 
-.case-metric-label {
+.blueprint-spec-row {
+  display: grid;
+  gap: 0.14rem;
+}
+
+.blueprint-spec-label {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   text-transform: uppercase;
@@ -1569,11 +1725,12 @@ body.page-reading .eyebrow-dot {
   color: var(--studio-muted);
 }
 
-.case-metric-val {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
+.blueprint-spec-val {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 400;
   color: var(--studio-fg);
-  margin-top: 0.12rem;
+  line-height: 1.45;
 }
 
 .cases-disclaimer {
@@ -1686,9 +1843,16 @@ body.page-reading .eyebrow-dot {
   color: var(--studio-muted);
 }
 
+.tier-billing-line {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--studio-fg);
+  margin-bottom: 0.3rem;
+}
+
 .tier-alt-price {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   line-height: 1.5;
   color: var(--studio-muted);
   margin-bottom: 1.2rem;
@@ -2524,6 +2688,17 @@ th {
     border-color: rgba(255, 255, 255, 0.28);
     background: rgba(255, 255, 255, 0.06);
   }
+  .phone-hotspot:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.42);
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.22);
+  }
+  .phone-hotspot[aria-pressed="false"]:hover,
+  .phone-hotspot--flip:hover {
+    background: rgba(28, 232, 98, 0.12);
+    border-color: rgba(28, 232, 98, 0.65);
+    box-shadow: 0 0 14px rgba(28, 232, 98, 0.28);
+  }
   .footer-col a:hover {
     color: var(--studio-fg);
     text-decoration: underline;
@@ -2538,6 +2713,9 @@ th {
   .founder-block {
     grid-template-columns: 1fr;
   }
+  .founder-portrait-card {
+    max-width: 22rem;
+  }
   .bento-grid,
   .cases-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2550,12 +2728,19 @@ th {
 @media (max-width: 48rem) {
   .bento-grid,
   .cases-grid,
+  .founder-facts,
   .pricing-grid,
   .contact-grid,
   .withdraw-grid,
   .footer-inner,
   .footer-links {
     grid-template-columns: 1fr;
+  }
+  .founder-fact:nth-last-child(2) {
+    border-bottom: 1px solid var(--studio-divider);
+  }
+  .founder-portrait-card {
+    max-width: 100%;
   }
   .hero-title {
     font-size: clamp(2.35rem, 10vw, 3.25rem);

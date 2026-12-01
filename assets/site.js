@@ -137,6 +137,13 @@
           : el.getAttribute("data-price-usd");
     });
 
+    document.querySelectorAll("[data-billing-usd][data-billing-eur]").forEach((el) => {
+      el.textContent =
+        currency === "EUR"
+          ? el.getAttribute("data-billing-eur")
+          : el.getAttribute("data-billing-usd");
+    });
+
     document.querySelectorAll("[data-alt-usd][data-alt-eur]").forEach((el) => {
       el.textContent =
         currency === "EUR"
@@ -206,53 +213,172 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. #app Showcase: Interactive Male / Female / Lower Home Anatomy Switcher
+     5. #app Showcase: Interactive 8-View iPhone Body Explorer
      ------------------------------------------------------------------------ */
   function initAppScreenSwitcher() {
-    const buttons = Array.from(document.querySelectorAll("[data-screen-switch]"));
+    const sexButtons = Array.from(document.querySelectorAll("[data-body-sex]"));
+    const sideButtons = Array.from(document.querySelectorAll("[data-body-side]"));
+    const regionButtons = Array.from(document.querySelectorAll("[data-body-region]"));
+    const flipButton = document.querySelector("[data-body-flip]");
+    const phoneWrap = document.getElementById("app-spotlight-phone");
+    const spotlightEl = document.querySelector(".app-spotlight");
     const img = document.getElementById("app-spotlight-img");
     const caption = document.getElementById("app-spotlight-caption");
-    if (!buttons.length || !img) return;
+    if (!sexButtons.length || !img) return;
 
     const views = {
-      male: {
-        src: "/assets/screens/miro-home-upper.webp",
-        alt: "Xenomere iOS Home screen showing sculpted male upper-body volume map, calibrated session ruler, and weekly set targets",
-        caption: "Home · Male Upper Front · Weekly Set Reticle & Coach Note"
+      "male-upper-front": {
+        src: "/assets/screens/miro-male-upper-front.webp",
+        alt: "Xenomere iOS Home screen showing male upper-body front anatomy map, weekly chest set target, and Upper B workout queue",
+        label: "Male · Upper Front"
       },
-      female: {
-        src: "/assets/screens/miro-female-upper.webp",
-        alt: "Xenomere iOS Home screen showing sculpted female upper-body volume map, strength rank, and calibrated session ruler",
-        caption: "Home · Female Upper Front · Weekly Set Reticle & Strength Rank"
+      "male-upper-back": {
+        src: "/assets/screens/miro-male-upper-back.webp",
+        alt: "Xenomere iOS Home screen showing male upper-body back anatomy map, weekly upper-back set targets, and Upper B workout queue",
+        label: "Male · Upper Back"
       },
-      lower: {
-        src: "/assets/screens/miro-home-lower.webp",
-        alt: "Xenomere iOS Home screen showing backlit lower-body volume map, quad weekly set target, and active workout queue",
-        caption: "Home · Lower Body Front · Quads Target & Session Queue"
+      "male-lower-front": {
+        src: "/assets/screens/miro-male-lower-front.webp",
+        alt: "Xenomere iOS Home screen showing male lower-body front anatomy map, weekly quads set target, and active workout queue",
+        label: "Male · Lower Front"
       },
-      female_glutes: {
+      "male-lower-back": {
+        src: "/assets/screens/miro-male-lower-back.webp",
+        alt: "Xenomere iOS Home screen showing male lower-body back anatomy map, posterior chain weekly set targets, and active workout queue",
+        label: "Male · Lower Back"
+      },
+      "female-upper-front": {
+        src: "/assets/screens/miro-female-upper-front.webp",
+        alt: "Xenomere iOS Home screen showing female upper-body front anatomy map, weekly set reticle, and session targets",
+        label: "Female · Upper Front"
+      },
+      "female-upper-back": {
+        src: "/assets/screens/miro-female-upper-back.webp",
+        alt: "Xenomere iOS Home screen showing female upper-body back anatomy map, posterior shoulder and back set reticle, and session targets",
+        label: "Female · Upper Back"
+      },
+      "female-lower-front": {
+        src: "/assets/screens/miro-female-lower-front.webp",
+        alt: "Xenomere iOS Home screen showing female lower-body front anatomy map, weekly quads set reticle, and Lower A workout queue",
+        label: "Female · Lower Front"
+      },
+      "female-lower-back": {
         src: "/assets/screens/miro-female-lower-back.webp",
-        alt: "Xenomere iOS Home screen showing backlit female posterior lower-body map, glutes weekly set target, and Lower A workout",
-        caption: "Home · Female Glutes · Posterior Volume & Lower A Queue"
+        alt: "Xenomere iOS Home screen showing female lower-body back anatomy map, weekly glutes set target, and Lower A workout queue",
+        label: "Female · Lower Back"
       }
     };
 
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const key = btn.getAttribute("data-screen-switch");
-        const view = views[key];
-        if (!view) return;
+    const state = {
+      sex: "male",
+      region: "upper",
+      side: "front"
+    };
 
-        buttons.forEach((b) => {
-          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-        });
+    let preloaded = false;
+    function preloadAllViews() {
+      if (preloaded) return;
+      preloaded = true;
+      Object.keys(views).forEach((key) => {
+        const pre = new Image();
+        pre.decoding = "async";
+        pre.src = views[key].src;
+      });
+    }
 
+    function renderView(shouldAnnounce) {
+      const key = state.sex + "-" + state.region + "-" + state.side;
+      const view = views[key];
+      if (!view) return;
+
+      sexButtons.forEach((btn) => {
+        btn.setAttribute(
+          "aria-pressed",
+          btn.getAttribute("data-body-sex") === state.sex ? "true" : "false"
+        );
+      });
+      sideButtons.forEach((btn) => {
+        btn.setAttribute(
+          "aria-pressed",
+          btn.getAttribute("data-body-side") === state.side ? "true" : "false"
+        );
+      });
+      regionButtons.forEach((btn) => {
+        btn.setAttribute(
+          "aria-pressed",
+          btn.getAttribute("data-body-region") === state.region ? "true" : "false"
+        );
+      });
+
+      if (phoneWrap) {
+        phoneWrap.setAttribute("data-sex", state.sex);
+        phoneWrap.setAttribute("data-region", state.region);
+        phoneWrap.setAttribute("data-side", state.side);
+      }
+
+      if (img.getAttribute("src") !== view.src) {
         img.src = view.src;
-        img.alt = view.alt;
-        if (caption) caption.textContent = view.caption;
-        announceStatus("Preview updated to " + view.caption);
+      }
+      img.alt = view.alt;
+
+      const captionText =
+        "Interactive · " +
+        view.label +
+        " — tap Front/Back or Upper/Lower inside the phone";
+      if (caption) caption.textContent = captionText;
+      if (shouldAnnounce) {
+        announceStatus("iPhone Body Explorer updated to " + view.label + ".");
+      }
+    }
+
+    if (spotlightEl) {
+      spotlightEl.addEventListener("pointerenter", preloadAllViews, { once: true });
+      spotlightEl.addEventListener("focusin", preloadAllViews, { once: true });
+      spotlightEl.addEventListener("touchstart", preloadAllViews, {
+        once: true,
+        passive: true
+      });
+    }
+
+    sexButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        preloadAllViews();
+        const nextSex = btn.getAttribute("data-body-sex");
+        if (nextSex !== "male" && nextSex !== "female") return;
+        state.sex = nextSex;
+        renderView(true);
       });
     });
+
+    sideButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        preloadAllViews();
+        const nextSide = btn.getAttribute("data-body-side");
+        if (nextSide !== "front" && nextSide !== "back") return;
+        state.side = nextSide;
+        renderView(true);
+      });
+    });
+
+    regionButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        preloadAllViews();
+        const nextRegion = btn.getAttribute("data-body-region");
+        if (nextRegion !== "upper" && nextRegion !== "lower") return;
+        state.region = nextRegion;
+        renderView(true);
+      });
+    });
+
+    if (flipButton) {
+      flipButton.addEventListener("click", () => {
+        preloadAllViews();
+        state.side = state.side === "front" ? "back" : "front";
+        renderView(true);
+      });
+    }
+
+    renderView(false);
   }
 
   /* ------------------------------------------------------------------------
@@ -607,8 +733,8 @@
         sumPrice.textContent = priceCfg
           ? priceCfg.billingLabel
           : currency === "EUR"
-          ? "€189 / mo · 12-week min (€567 total · 0% VAT)"
-          : "$199 / mo · 12-week min ($597 total · 0% VAT)";
+          ? "Billed monthly (€189/mo × 3 months · €567 12-wk min · 0% VAT)"
+          : "Billed monthly ($199/mo × 3 months · $597 12-wk min · 0% VAT)";
       }
       if (sumModules) {
         sumModules.textContent = localPreviewModules.join(" · ");
@@ -624,7 +750,7 @@
       // Redline W-1: STRICTLY non-health Art. 6(1)(b) fields only.
       // ZERO Q3 frictions, ZERO module previews, ZERO Q6 notes ever leave the browser.
       const summaryBody = [
-        "Hi Drenko / Xenomere team,",
+        "Hi Aleksandar / Xenomere team,",
         "",
         "I completed the 2-minute scope check and would like to schedule my 15-minute fit call.",
         "",

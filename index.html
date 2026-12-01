@@ -6,8 +6,22 @@
   <meta name="theme-color" content="#13181e">
   <meta name="color-scheme" content="dark">
   <title>Xenomere Coaching | Complex Body Recomposition</title>
-  <meta name="description" content="High-precision fitness and nutrition coaching for bodies standard programs fail. Deterministic training, structured nutrition, and weekly 1:1 coach adjustments inside the Xenomere iOS app.">
+  <meta name="description" content="High-precision fitness and nutrition coaching for bodies standard programs fail. Structured training calibrated from your logged reps and Reps in Reserve (RIR), flexible nutrition, and weekly 1:1 reviews by Aleksandar Drenkovski inside the Xenomere iOS app.">
+  <link rel="canonical" href="https://xenomere.com/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Xenomere Coaching">
+  <meta property="og:title" content="Xenomere Coaching | Complex Body Recomposition">
+  <meta property="og:description" content="Coaching for bodies standard programs fail. Structured strength progression, flexible nutrition, and weekly 1:1 reviews by Aleksandar Drenkovski inside the Xenomere iOS app.">
+  <meta property="og:url" content="https://xenomere.com/">
+  <meta property="og:image" content="https://xenomere.com/assets/og-mark.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Xenomere Coaching | Complex Body Recomposition">
+  <meta name="twitter:description" content="Structured strength progression, flexible nutrition, and weekly 1:1 coaching by Aleksandar Drenkovski inside the Xenomere iOS app.">
+  <meta name="twitter:image" content="https://xenomere.com/assets/og-mark.png">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-mono-latin-400-normal.woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
@@ -97,7 +111,7 @@
           </h1>
 
           <p class="hero-lede">
-            Deterministic training, structured nutrition, and weekly 1:1 coach adjustments inside the Xenomere iOS app.
+            Structured progression calibrated from your real logged reps and Reps in Reserve (RIR) — never random workouts — paired with flexible nutrition and weekly 1:1 reviews by Aleksandar Drenkovski inside the Xenomere iOS app.
           </p>
 
           <div class="hero-cta-row">
@@ -195,7 +209,7 @@
                   <path d="M3 8v4M5.5 6.5v7M14.5 6.5v7M17 8v4M5.5 10h9"/>
                 </svg>
               </span>
-              <span>Deterministic Training</span>
+              <span>Structured Training (Reps &amp; RIR)</span>
             </li>
             <li class="bento-core-item">
               <span class="bento-icon-box" aria-hidden="true">
@@ -283,7 +297,7 @@
     </div>
   </section>
 
-  <!-- 3. THE XENOMERE iOS APP SHOWCASE (Male/Female Interactive + Sprint A Strip) -->
+  <!-- 3. THE XENOMERE iOS APP SHOWCASE (Interactive 8-View Body Explorer + Workflow Strip) -->
   <section id="app" class="studio-band studio-band--bordered studio-band--mist">
     <div class="container">
       <div class="section-head">
@@ -297,39 +311,73 @@
         </p>
       </div>
 
-      <!-- Interactive Male / Female / Lower Body Home Anatomy Spotlight -->
+      <!-- Interactive 8-View iPhone Body Explorer -->
       <div class="app-spotlight">
         <div class="spotlight-stage">
-          <div class="segmented-control" role="group" aria-label="Switch Home anatomy preview">
-            <button type="button" class="segmented-btn" data-screen-switch="male" aria-pressed="true">Male</button>
-            <button type="button" class="segmented-btn" data-screen-switch="female" aria-pressed="false">Female</button>
-            <button type="button" class="segmented-btn" data-screen-switch="lower" aria-pressed="false">Lower</button>
-            <button type="button" class="segmented-btn" data-screen-switch="female_glutes" aria-pressed="false">Glutes</button>
+          <div class="segmented-control" role="group" aria-label="Choose anatomy preview">
+            <button type="button" class="segmented-btn" data-body-sex="male" aria-pressed="true">Male</button>
+            <button type="button" class="segmented-btn" data-body-sex="female" aria-pressed="false">Female</button>
           </div>
 
-          <div class="spotlight-phone">
+          <div id="app-spotlight-phone" class="spotlight-phone" data-sex="male" data-region="upper" data-side="front">
             <div class="iphone-chassis">
               <div class="iphone-screen">
                 <img
                   id="app-spotlight-img"
-                  src="/assets/screens/miro-home-upper.webp"
-                  alt="Xenomere iOS Home screen showing sculpted male upper-body volume map, calibrated session ruler, and weekly set targets"
+                  src="/assets/screens/miro-male-upper-front.webp"
+                  alt="Xenomere iOS Home screen showing male upper-body front anatomy map, weekly chest set target, and Upper B workout queue"
                   width="600"
                   height="1305"
                   loading="lazy"
                   decoding="async"
                 >
+                <div class="phone-hotspot-layer" role="group" aria-label="Interactive iPhone body controls">
+                  <button
+                    type="button"
+                    class="phone-hotspot phone-hotspot--front"
+                    data-body-side="front"
+                    aria-label="Show Front view"
+                    aria-pressed="true"
+                  ></button>
+                  <button
+                    type="button"
+                    class="phone-hotspot phone-hotspot--back"
+                    data-body-side="back"
+                    aria-label="Show Back view"
+                    aria-pressed="false"
+                  ></button>
+                  <button
+                    type="button"
+                    class="phone-hotspot phone-hotspot--flip"
+                    data-body-flip="toggle"
+                    aria-label="Flip between Front and Back views"
+                  ></button>
+                  <button
+                    type="button"
+                    class="phone-hotspot phone-hotspot--upper"
+                    data-body-region="upper"
+                    aria-label="Show Upper body"
+                    aria-pressed="true"
+                  ></button>
+                  <button
+                    type="button"
+                    class="phone-hotspot phone-hotspot--lower"
+                    data-body-region="lower"
+                    aria-label="Show Lower body"
+                    aria-pressed="false"
+                  ></button>
+                </div>
               </div>
             </div>
           </div>
 
-          <div id="app-spotlight-caption" class="gallery-hint">Home · Male Upper Front · Weekly Set Reticle &amp; Coach Note</div>
+          <div id="app-spotlight-caption" class="gallery-hint spotlight-caption">Interactive · Male · Upper Front — tap Front/Back or Upper/Lower inside the phone</div>
         </div>
 
         <div class="spotlight-copy">
           <h3>Every weekly decision lives in one calm instrument.</h3>
           <p>
-            No spreadsheets, no scattered PDFs, and no noisy chat feed. Your deterministic training split, saved meals, Apple Health biometrics, and Coach Weekly Note sit on a single Home screen.
+            No spreadsheets, no scattered PDFs, and no noisy chat feed. Your structured training split (calibrated from your logged reps and Reps in Reserve), saved meals, Apple Health biometrics, and weekly coaching note sit on a single Home screen.
           </p>
           <p>
             When a meal causes bloating or a lift bothers a joint, tap <strong>Flag for Weekly Review</strong> directly on that day. On-device lab PDF extraction keeps raw files on your iPhone while displaying your laboratory’s verbatim reference range and personal-history timeline.
@@ -344,16 +392,16 @@
         </div>
       </div>
 
-      <!-- Swipeable Sprint A & Miro v2 Screen Strip -->
+      <!-- Swipeable Coaching Workflow Screen Strip -->
       <div class="gallery-header">
-        <h3>Inside the Sprint A coaching workflow</h3>
+        <h3>Inside the Xenomere coaching workflow</h3>
         <span class="gallery-hint">Swipe horizontally to inspect all screens →</span>
       </div>
 
-      <div class="screen-strip" aria-label="Xenomere iOS Sprint A screenshots">
+      <div class="screen-strip" aria-label="Xenomere iOS coaching workflow screenshots">
         <figure class="screen-card">
           <div class="screen-frame">
-            <img src="/assets/screens/miro-female-upper.webp" alt="Xenomere iOS Home screen displaying female upper-body anatomy map and weekly volume reticle" width="600" height="1305" loading="lazy" decoding="async">
+            <img src="/assets/screens/miro-female-upper-front.webp" alt="Xenomere iOS Home screen displaying female upper-body anatomy map and weekly volume reticle" width="600" height="1305" loading="lazy" decoding="async">
           </div>
           <figcaption class="screen-caption">
             <div class="screen-caption-top">
@@ -379,7 +427,7 @@
 
         <figure class="screen-card">
           <div class="screen-frame">
-            <img src="/assets/screens/miro-home-lower.webp" alt="Xenomere iOS Home screen displaying lower-body muscle map and weekly session cadence" width="600" height="1305" loading="lazy" decoding="async">
+            <img src="/assets/screens/miro-male-lower-front.webp" alt="Xenomere iOS Home screen displaying lower-body muscle map and weekly session cadence" width="600" height="1305" loading="lazy" decoding="async">
           </div>
           <figcaption class="screen-caption">
             <div class="screen-caption-top">
@@ -431,14 +479,14 @@
 
         <figure class="screen-card">
           <div class="screen-frame">
-            <img src="/assets/screens/miro-workout.webp" alt="Xenomere iOS Active Workout screen showing live superset logging, RIR guidance, and calibrated rest timer" width="600" height="1305" loading="lazy" decoding="async">
+            <img src="/assets/screens/miro-workout.webp" alt="Xenomere iOS Active Workout screen showing live superset logging, Reps in Reserve guidance, and calibrated rest timer" width="600" height="1305" loading="lazy" decoding="async">
           </div>
           <figcaption class="screen-caption">
             <div class="screen-caption-top">
               <span class="screen-title">Active workout controller</span>
               <span class="screen-tag">Core · Session</span>
             </div>
-            <span class="screen-desc">Live superset logging, plain-language RIR targets, and a calibrated rest ruler.</span>
+            <span class="screen-desc">Live superset logging, plain-language Reps in Reserve (RIR) targets, and a calibrated rest ruler.</span>
           </figcaption>
         </figure>
       </div>
@@ -491,14 +539,14 @@
               <span class="loop-num">01</span>
               <div>
                 <h3>30-Minute Kickoff Call</h3>
-                <p>We review training history, daily logistics, and friction points. Your coach builds your deterministic program, sets initial macro targets, and enables only the 0 to 4 optional tracking modules you choose.</p>
+                <p>We review training history, daily logistics, and friction points. Aleksandar builds your structured training program (calibrated from your logged reps and Reps in Reserve), sets initial macro targets, and enables only the 0 to 4 optional tracking modules you choose.</p>
               </div>
             </li>
             <li class="loop-step">
               <span class="loop-num">02</span>
               <div>
                 <h3>Daily Execution in Xenomere iOS</h3>
-                <p>Log workouts with clear RIR targets and daily meals in one calm interface. If a meal triggers bloating or a movement feels off, tap <strong>Flag for Weekly Review</strong> directly on that day.</p>
+                <p>Log workouts with clear Reps in Reserve (RIR) targets — how many good reps you leave in the tank — and flexible daily meals in one calm interface. If a meal triggers bloating or a movement feels off, tap <strong>Flag for Weekly Review</strong> directly on that day.</p>
               </div>
             </li>
             <li class="loop-step">
@@ -521,44 +569,71 @@
     </div>
   </section>
 
-  <!-- 5. FOUNDER CREDIBILITY & EXAMPLE COACHING PROFILES (W-6 COMPLIANT) -->
+  <!-- 5. FOUNDER CREDIBILITY & 12-WEEK BLOCK BLUEPRINTS -->
   <section id="results" class="studio-band studio-band--bordered studio-band--mist">
     <div class="container">
       <div class="founder-block">
-        <div class="founder-copy">
-          <div class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>Founder &amp; Practice Background</span>
+        <figure class="founder-portrait-card">
+          <div class="founder-portrait-frame">
+            <img
+              src="/assets/founder-aleksandar.webp"
+              alt="Editorial studio portrait of Aleksandar Drenkovski, Founder of Xenomere OÜ and Kinetics Fitness Studio"
+              width="960"
+              height="1200"
+              loading="lazy"
+              decoding="async"
+            >
           </div>
-          <h2 class="section-title">12+ years coaching real people in a booked-out studio.</h2>
-          <p>
-            Before opening online EU and US enrollment through Xenomere OÜ, I spent over twelve years running a full-capacity flagship training studio and coaching hybrid clients through body recomposition, stubborn fat-loss stalls, recurring bloating, cycle-linked plateaus, and post-clearance joint-friendly strength training.
-          </p>
-          <p>
-            Most coaching rosters degrade past 25 clients because client context is scattered across spreadsheets, PDFs, and chats. Xenomere turns the exact weekly decision process from that studio into one focused iOS workflow, so your coach spends time on real programming and nutrition calls.
-          </p>
-        </div>
+          <figcaption class="founder-portrait-caption">
+            <span class="founder-portrait-name">Aleksandar Drenkovski</span>
+            <span class="founder-portrait-role">Founder · Xenomere OÜ &amp; Kinetics Fitness Studio</span>
+          </figcaption>
+        </figure>
 
-        <div class="founder-facts" aria-label="Practice credentials">
-          <div class="founder-fact">
-            <span class="founder-fact-label">In-person studio tenure</span>
-            <span class="founder-fact-val">12+ years</span>
+        <div class="founder-right">
+          <div class="founder-copy">
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>Founder &amp; Practice Background</span>
+            </div>
+            <h2 class="section-title">12+ years coaching real people in a booked-out studio.</h2>
+            <p>
+              I am <strong>Aleksandar Drenkovski</strong>, Founder of <strong>Xenomere OÜ</strong> and <strong>Kinetics Fitness Studio</strong>. For more than twelve years, I have coached clients in a full-capacity flagship studio through body recomposition, stubborn fat-loss stalls, recurring post-meal bloating, cycle-linked plateaus, and post-clearance joint-friendly strength training.
+            </p>
+            <p>
+              Most online rosters break down once they scale past 25 clients because client context gets buried across spreadsheets, PDFs, and chat threads. Xenomere brings the exact weekly decision workflow from my studio into one focused iOS instrument — so my time goes into real programming and nutrition calls instead of admin clutter.
+            </p>
           </div>
-          <div class="founder-fact">
-            <span class="founder-fact-label">Primary specialty</span>
-            <span class="founder-fact-val">Complex recomposition</span>
+
+          <div class="founder-guarantee">
+            <strong>Every weekly review is done personally by Aleksandar — zero junior coaches, zero AI auto-replies.</strong>
           </div>
-          <div class="founder-fact">
-            <span class="founder-fact-label">Private tier roster cap</span>
-            <span class="founder-fact-val">15–20 active clients</span>
-          </div>
-          <div class="founder-fact">
-            <span class="founder-fact-label">Operating entity</span>
-            <span class="founder-fact-val">Xenomere OÜ (Estonia)</span>
-          </div>
-          <div class="founder-fact">
-            <span class="founder-fact-label">Hosting &amp; privacy</span>
-            <span class="founder-fact-val">Hetzner DE · GDPR Art. 9</span>
+
+          <div class="founder-facts" aria-label="Practice credentials">
+            <div class="founder-fact">
+              <span class="founder-fact-label">Founder &amp; Head Coach</span>
+              <span class="founder-fact-val">Aleksandar Drenkovski</span>
+            </div>
+            <div class="founder-fact">
+              <span class="founder-fact-label">Studio tenure</span>
+              <span class="founder-fact-val">12+ yrs · Kinetics Fitness Studio</span>
+            </div>
+            <div class="founder-fact">
+              <span class="founder-fact-label">Primary specialty</span>
+              <span class="founder-fact-val">Complex body recomposition</span>
+            </div>
+            <div class="founder-fact">
+              <span class="founder-fact-label">Private tier roster cap</span>
+              <span class="founder-fact-val">15–20 active clients</span>
+            </div>
+            <div class="founder-fact">
+              <span class="founder-fact-label">Operating entity</span>
+              <span class="founder-fact-val">Xenomere OÜ (Estonia)</span>
+            </div>
+            <div class="founder-fact">
+              <span class="founder-fact-label">Hosting &amp; privacy</span>
+              <span class="founder-fact-val">Hetzner DE · GDPR Art. 9</span>
+            </div>
           </div>
         </div>
       </div>
@@ -567,179 +642,92 @@
         <div>
           <div class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>Example Coaching Profiles</span>
+            <span>Coaching Architecture</span>
           </div>
-          <h2 class="section-title">How we structure complex 12-week blocks</h2>
+          <h2 class="section-title">How We Structure 12-Week Blocks</h2>
         </div>
-        <div class="cases-note">Cohort 1 audited metrics publishing after week 12</div>
+        <div class="cases-note">Built around your real schedule, equipment, and optional modules</div>
       </div>
 
       <div class="cases-grid">
         <article class="case-card">
           <div class="case-top">
-            <span class="case-id">PROFILE 01</span>
-            <span class="case-status">Cohort 1 Pending</span>
+            <span class="case-id">BLUEPRINT 01</span>
+            <span class="case-status">Core + Symptoms</span>
           </div>
-          <h3>Stubborn Fat-Loss Plateau + Post-Meal Bloating</h3>
-          <p class="case-summary">Core training and protein floor paired with bloating vs. distention logging and 1-hour post-meal trigger tags.</p>
-          <div class="case-metrics">
-            <div>
-              <div class="case-metric-label">Window</div>
-              <div class="case-metric-val">12–16 wks (—)</div>
+          <h3>Stubborn Fat-Loss &amp; Post-Meal Bloating</h3>
+          <p class="case-summary">
+            Built for clients whose deficit stalls or unravels whenever unpredictable bloating and food friction derail weekly consistency.
+          </p>
+          <dl class="blueprint-specs">
+            <div class="blueprint-spec-row">
+              <dt class="blueprint-spec-label">Active Modules</dt>
+              <dd class="blueprint-spec-val">Core + Symptoms &amp; 1h Triggers</dd>
             </div>
-            <div>
-              <div class="case-metric-label">Waist / Scale</div>
-              <div class="case-metric-val">— cm / — kg</div>
+            <div class="blueprint-spec-row">
+              <dt class="blueprint-spec-label">Nutrition &amp; Logging</dt>
+              <dd class="blueprint-spec-val">Steady protein floor, reusable tolerated meals, and separate bloating vs. visible distention check-ins.</dd>
             </div>
-            <div>
-              <div class="case-metric-label">Adherence</div>
-              <div class="case-metric-val">— % sessions</div>
+            <div class="blueprint-spec-row">
+              <dt class="blueprint-spec-label">Weekly Calibration</dt>
+              <dd class="blueprint-spec-val">Cross-check 1-hour food tags against waist and weight averages before touching calories.</dd>
             </div>
-            <div>
-              <div class="case-metric-label">Toggles</div>
-              <div class="case-metric-val">Symptoms + 1h</div>
-            </div>
-          </div>
+          </dl>
         </article>
 
         <article class="case-card">
           <div class="case-top">
-            <span class="case-id">PROFILE 02</span>
-            <span class="case-status">Cohort 1 Pending</span>
+            <span class="case-id">BLUEPRINT 02</span>
+            <span class="case-status">Core + Cycle</span>
           </div>
-          <h3>Post-Clearance Joint-Friendly Strength + Recomposition</h3>
-          <p class="case-summary">Joint-conscious lower-body exercise substitutions (following physician/physio clearance) with structured calorie pacing.</p>
-          <div class="case-metrics">
-            <div>
-              <div class="case-metric-label">Window</div>
-              <div class="case-metric-val">12–24 wks (—)</div>
+          <h3>Cycle-Aware Recomposition &amp; Lower-Body Focus</h3>
+          <p class="case-summary">
+            Built for women prioritizing glute and lower-body strength while keeping normal cycle water-retention swings from triggering panic cuts.
+          </p>
+          <dl class="blueprint-specs">
+            <div class="blueprint-spec-row">
+              <dt class="blueprint-spec-label">Active Modules</dt>
+              <dd class="blueprint-spec-val">Core + Cycle + Glutes/Lower Volume</dd>
             </div>
-            <div>
-              <div class="case-metric-label">Adherence</div>
-              <div class="case-metric-val">— % sessions</div>
+            <div class="blueprint-spec-row">
+              <dt class="blueprint-spec-label">Training &amp; Pacing</dt>
+              <dd class="blueprint-spec-val">Dedicated posterior lower-body set tracking paired with RIR-calibrated progression and steady energy targets.</dd>
             </div>
-            <div>
-              <div class="case-metric-label">Strength</div>
-              <div class="case-metric-val">+ — % lift gain</div>
+            <div class="blueprint-spec-row">
+              <dt class="blueprint-spec-label">Weekly Calibration</dt>
+              <dd class="blueprint-spec-val">Evaluate four-week rolling trends across cycle phases rather than reacting to single scale spikes.</dd>
             </div>
-            <div>
-              <div class="case-metric-label">Toggles</div>
-              <div class="case-metric-val">Core + Comfort Log</div>
-            </div>
-          </div>
+          </dl>
         </article>
 
         <article class="case-card">
           <div class="case-top">
-            <span class="case-id">PROFILE 03</span>
-            <span class="case-status">Cohort 1 Pending</span>
+            <span class="case-id">BLUEPRINT 03</span>
+            <span class="case-status">Core + Comfort Swaps</span>
           </div>
-          <h3>Cycle-Linked Plateaus + Sustainable Deficit</h3>
-          <p class="case-summary">Four-week rolling trend evaluation alongside cycle-aware macro pacing and consistent resistance volume.</p>
-          <div class="case-metrics">
-            <div>
-              <div class="case-metric-label">Window</div>
-              <div class="case-metric-val">16 wks (—)</div>
+          <h3>Post-Clearance Joint-Friendly Strength &amp; Busy Schedule</h3>
+          <p class="case-summary">
+            Built for professionals returning after physician or physio clearance who need knee-, back-, or shoulder-conscious strength in 40–50 minutes.
+          </p>
+          <dl class="blueprint-specs">
+            <div class="blueprint-spec-row">
+              <dt class="blueprint-spec-label">Active Modules</dt>
+              <dd class="blueprint-spec-val">Core + Comfort Swaps + Compact 3-Day Split</dd>
             </div>
-            <div>
-              <div class="case-metric-label">Waist / Scale</div>
-              <div class="case-metric-val">— cm / — kg</div>
+            <div class="blueprint-spec-row">
+              <dt class="blueprint-spec-label">Training &amp; Equipment</dt>
+              <dd class="blueprint-spec-val">Joint-friendly exercise substitutions and stability-first progressions adapted to commercial gym, home, or travel.</dd>
             </div>
-            <div>
-              <div class="case-metric-label">Protein Avg</div>
-              <div class="case-metric-val">— g / day</div>
+            <div class="blueprint-spec-row">
+              <dt class="blueprint-spec-label">Weekly Calibration</dt>
+              <dd class="blueprint-spec-val">Audit flagged lifts, swap irritating patterns immediately, and scale travel-week volume without losing momentum.</dd>
             </div>
-            <div>
-              <div class="case-metric-label">Toggles</div>
-              <div class="case-metric-val">Cycle + Triggers</div>
-            </div>
-          </div>
-        </article>
-
-        <article class="case-card">
-          <div class="case-top">
-            <span class="case-id">PROFILE 04</span>
-            <span class="case-status">Cohort 1 Pending</span>
-          </div>
-          <h3>Joint Stability Focus + Lean Mass Progression</h3>
-          <p class="case-summary">Stability-first exercise selection inside the Gym Controller with weekly RIR and fatigue calibration.</p>
-          <div class="case-metrics">
-            <div>
-              <div class="case-metric-label">Window</div>
-              <div class="case-metric-val">12–16 wks (—)</div>
-            </div>
-            <div>
-              <div class="case-metric-label">Adherence</div>
-              <div class="case-metric-val">— % sessions</div>
-            </div>
-            <div>
-              <div class="case-metric-label">Strength</div>
-              <div class="case-metric-val">+ — % lift gain</div>
-            </div>
-            <div>
-              <div class="case-metric-label">Toggles</div>
-              <div class="case-metric-val">Symptoms + Cycle</div>
-            </div>
-          </div>
-        </article>
-
-        <article class="case-card">
-          <div class="case-top">
-            <span class="case-id">PROFILE 05</span>
-            <span class="case-status">Cohort 1 Pending</span>
-          </div>
-          <h3>High-Stress Schedule + Gut-Brain Friction</h3>
-          <p class="case-summary">Compact three-day training split paired with evening sleep/stress notes and simplified meal templates.</p>
-          <div class="case-metrics">
-            <div>
-              <div class="case-metric-label">Window</div>
-              <div class="case-metric-val">12 wks (—)</div>
-            </div>
-            <div>
-              <div class="case-metric-label">Waist / Scale</div>
-              <div class="case-metric-val">— cm / — kg</div>
-            </div>
-            <div>
-              <div class="case-metric-label">Sleep Avg</div>
-              <div class="case-metric-val">— hrs / night</div>
-            </div>
-            <div>
-              <div class="case-metric-label">Toggles</div>
-              <div class="case-metric-val">Symptoms + Regimen</div>
-            </div>
-          </div>
-        </article>
-
-        <article class="case-card">
-          <div class="case-top">
-            <span class="case-id">PROFILE 06</span>
-            <span class="case-status">Cohort 1 Pending</span>
-          </div>
-          <h3>Clean Body Recomposition (Core Only)</h3>
-          <p class="case-summary">Zero optional toggles enabled. Pure deterministic progression, macro adherence, and weekly coach recalibration.</p>
-          <div class="case-metrics">
-            <div>
-              <div class="case-metric-label">Window</div>
-              <div class="case-metric-val">12 wks (—)</div>
-            </div>
-            <div>
-              <div class="case-metric-label">Waist / Scale</div>
-              <div class="case-metric-val">— cm / — kg</div>
-            </div>
-            <div>
-              <div class="case-metric-label">Key Lifts</div>
-              <div class="case-metric-val">+ — % e1RM</div>
-            </div>
-            <div>
-              <div class="case-metric-label">Toggles</div>
-              <div class="case-metric-val">Core Only (0)</div>
-            </div>
-          </div>
+          </dl>
         </article>
       </div>
 
       <p class="cases-disclaimer">
-        Individual results vary; verified client metrics are published only from audited records with written client release.
+        Audited Cohort 1 client outcomes publish after week 12 with written client release; individual results vary.
       </p>
     </div>
   </section>
@@ -777,11 +765,18 @@
             <span class="tier-cadence">/ month</span>
           </div>
           <div
-            class="tier-alt-price"
-            data-alt-usd="€189 / mo in EU · 12-week min ($597 / €567 total) · Final price (0% VAT)"
-            data-alt-eur="$199 / mo in US · 12-week min (€567 / $597 total) · Final price (0% VAT)"
+            class="tier-billing-line"
+            data-billing-usd="Billed monthly ($199/mo × 3 months)"
+            data-billing-eur="Billed monthly (€189/mo × 3 months)"
           >
-            €189 / mo in EU · 12-week min ($597 / €567 total) · Final price (0% VAT)
+            Billed monthly ($199/mo × 3 months)
+          </div>
+          <div
+            class="tier-alt-price"
+            data-alt-usd="€189/mo in EU · 12-week min ($597 / €567 total) · Final price (0% VAT)"
+            data-alt-eur="$199/mo in US · 12-week min (€567 / $597 total) · Final price (0% VAT)"
+          >
+            €189/mo in EU · 12-week min ($597 / €567 total) · Final price (0% VAT)
           </div>
           <p class="tier-desc">
             Structured async coaching for self-directed clients who want precise programming, nutrition targets, and weekly coach adjustments without recurring video calls.
@@ -818,11 +813,18 @@
             <span class="tier-cadence">/ month</span>
           </div>
           <div
-            class="tier-alt-price"
-            data-alt-usd="€379 / mo in EU · 12-week min ($1,197 / €1,137 total) · Final price (0% VAT)"
-            data-alt-eur="$399 / mo in US · 12-week min (€1,137 / $1,197 total) · Final price (0% VAT)"
+            class="tier-billing-line"
+            data-billing-usd="Billed monthly ($399/mo × 3 months)"
+            data-billing-eur="Billed monthly (€379/mo × 3 months)"
           >
-            €379 / mo in EU · 12-week min ($1,197 / €1,137 total) · Final price (0% VAT)
+            Billed monthly ($399/mo × 3 months)
+          </div>
+          <div
+            class="tier-alt-price"
+            data-alt-usd="€379/mo in EU · 12-week min ($1,197 / €1,137 total) · Final price (0% VAT)"
+            data-alt-eur="$399/mo in US · 12-week min (€1,137 / $1,197 total) · Final price (0% VAT)"
+          >
+            €379/mo in EU · 12-week min ($1,197 / €1,137 total) · Final price (0% VAT)
           </div>
           <p class="tier-desc">
             High-touch coaching for complex recomposition, joint-conscious progressions, or busy schedules requiring regular live check-ins, weekday logistics access, and doctor-visit summary prep.
@@ -912,7 +914,7 @@
                     <span class="option-indicator" aria-hidden="true"></span>
                     <span>
                       <span class="option-title">Structured strength and lean muscle gain</span>
-                      <span class="option-sub">Deterministic lifting progression paired with controlled nutrition surplus.</span>
+                      <span class="option-sub">Calibrated lifting progression (logged reps &amp; RIR) paired with a controlled nutrition surplus.</span>
                     </span>
                   </label>
                 </div>
@@ -1210,7 +1212,7 @@
           </div>
           <h3 class="outcome-title" tabindex="-1">You are a fit for a 15-minute coaching call.</h3>
           <p class="outcome-copy">
-            Book a short 15-minute call to walk through your training week, confirm Guided vs. Private, and decide which optional modules belong on your Home screen. Already spoke with Drenko? Go straight to EU Stripe 12-week enrollment below.
+            Book a short 15-minute call directly with Aleksandar to walk through your training week, confirm Guided vs. Private, and decide which optional modules belong on your Home screen. Already spoke with Aleksandar? Go straight to EU Stripe 12-week enrollment below.
           </p>
 
           <div class="outcome-summary">
@@ -1220,7 +1222,7 @@
             </div>
             <div class="outcome-summary-row">
               <span class="outcome-summary-label">Billing terms</span>
-              <span class="outcome-summary-val mono" id="sum-price">$199 / mo · 12-week min ($597 total · 0% VAT)</span>
+              <span class="outcome-summary-val mono" id="sum-price">Billed monthly ($199/mo × 3 months · $597 12-wk min · 0% VAT)</span>
             </div>
             <div class="outcome-summary-row">
               <span class="outcome-summary-label">Kickoff preview (browser-only, not sent)</span>
@@ -1306,37 +1308,72 @@
 
       <div class="faq-accordion" aria-label="Frequently asked questions">
         <details>
-          <summary>How does weekly async coaching work in practice?</summary>
+          <summary>1. Who coaches me — do I work directly with Aleksandar, or an assistant/AI?</summary>
           <div class="faq-body">
-            <p>You execute your strength sessions and daily nutrition inside the Xenomere iOS app. Whenever a meal causes bloating, a movement bothers a joint, or your schedule shifts, tap <strong>Flag for Weekly Review</strong> on that day. Every week, your coach reviews your numbers, adjusts targets directly in your app, and posts a concise weekly note on your Home screen.</p>
+            <p>You work directly with <strong>Aleksandar Drenkovski</strong> from kickoff onward. Every program update and weekly review is written personally by Aleksandar — zero junior coaches, zero outsourced assistants, and zero AI auto-replies. Private coaching is capped at 15–20 active clients to protect that standard.</p>
           </div>
         </details>
 
         <details>
-          <summary>Do I need an iPhone to enroll?</summary>
+          <summary>2. What gym equipment, days per week, and session length do I need?</summary>
           <div class="faq-body">
-            <p>Yes. Xenomere’s companion app is built natively for iPhone (iOS 17+) and integrates two-way with Apple Health plus on-device Face ID lock and PDF text extraction. Access is provisioned by email login once coaching begins; there is no public standalone app download.</p>
+            <p>Your program is built around what you actually have — a commercial gym, a home dumbbell or rack setup, or hotel equipment while traveling. Most clients train 2 to 5 days per week for roughly 40 to 60 minutes per session. Both complete beginners and experienced lifters are welcome.</p>
           </div>
         </details>
 
         <details>
-          <summary>How is billing handled, and what does the 12-week minimum cover?</summary>
+          <summary>3. How do exercise form guidance and form checks work?</summary>
           <div class="faq-body">
-            <p>Both Guided ($199 / €189 mo; $597 / €567 12-week total) and Private ($399 / €379 mo; $1,197 / €1,137 12-week total) are billed monthly on the web via Stripe Payments Europe through Xenomere OÜ (0% VAT; final price). EU/EEA consumers retain their statutory 14-day right of withdrawal via <a href="/withdraw/">xenomere.com/withdraw/</a>. After week 12, coaching continues month-to-month and can be cancelled via the Stripe Customer Portal up to 24 hours before your next billing date, or by emailing contact@xenomere.com at least 2 business days before your next billing date.</p>
+            <p>Each movement inside the Xenomere iOS app includes clear execution cues and joint-friendly substitutions when needed. Guided clients can flag any lift directly in the app for Aleksandar’s weekly review, while Private clients also review lift videos live on bi-weekly 25-minute video calls.</p>
           </div>
         </details>
 
         <details>
-          <summary>How does Xenomere work alongside my doctor?</summary>
+          <summary>4. What does structured nutrition look like — is it a rigid meal plan?</summary>
           <div class="faq-body">
-            <p>Xenomere is strictly lifestyle fitness, nutrition, and personal tracking coaching. We never replace your physician or provide clinical care. If you enable the optional Lab Timeline and Symptoms modules inside the app, Xenomere organizes your personal logs and verbatim laboratory reference ranges into an editable Clinician Discussion Summary PDF so your appointments with your doctor are clearer.</p>
+            <p>Never a rigid printed meal sheet. You get clear daily calorie and protein targets plus reusable saved meals built around foods you already enjoy and tolerate well. Restaurants, family dinners, and social meals fit right in, and daily logging takes roughly 3 to 5 minutes.</p>
           </div>
         </details>
 
         <details>
-          <summary>Where is my personal and health data hosted?</summary>
+          <summary>5. How does weekly async coaching work, and what if I have a mid-week question?</summary>
           <div class="faq-body">
-            <p>Primary application data is hosted in the European Union on Hetzner servers in Germany under Xenomere OÜ (Estonia). Sensitive symptom, cycle, regimen, and lab tracking require explicit granular GDPR Article 9 consent inside the iOS app. This public website sets zero cookies and collects zero health data.</p>
+            <p>You log workouts and daily fuel inside Xenomere iOS, and Aleksandar updates your targets alongside a clear Weekly Note on your Home screen each week. Guided clients tap <strong>Flag for Weekly Review</strong> on any day — or email <a href="mailto:contact@xenomere.com">contact@xenomere.com</a> for urgent logistics. Private clients also get a Mon–Fri WhatsApp logistics channel (24–48h Europe/Tallinn target) plus bi-weekly 25-minute calls.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>6. What happens if I travel, get sick, or miss workouts during the 12 weeks?</summary>
+          <div class="faq-body">
+            <p>Real life is built into the plan — zero guilt and zero starting over. Tap <strong>Skip</strong> on a missed session or flag a travel or illness week inside the app, and Aleksandar adjusts your next block with travel-friendly sessions or recovery pacing in your weekly review.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>7. What is the 15-minute fit call like?</summary>
+          <div class="faq-body">
+            <p>It is a calm, straightforward 15-minute conversation directly with Aleksandar to review your schedule, training setup, lifestyle scope, and whether Guided or Private fits best. There is zero high-pressure sales script — if Xenomere is not the right fit, he will tell you honestly.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>8. Do I need an iPhone, and what about Apple Watch, Oura, Whoop, or Garmin?</summary>
+          <div class="faq-body">
+            <p>Yes — the Xenomere companion app runs natively on iPhone (iOS 17+) and is included with active coaching (there is no public standalone download). Apple Watch syncs two-way via Apple Health, and recovery, sleep, or step metrics from Oura, Whoop, or Garmin flow in automatically once synced to Apple Health.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>9. How is billing handled, and what happens to my data after 12 weeks?</summary>
+          <div class="faq-body">
+            <p>Both tiers are billed monthly on the web via Stripe Payments Europe through Xenomere OÜ (Guided: $199 / €189 mo × 3 months = $597 / €567; Private: $399 / €379 mo × 3 months = $1,197 / €1,137; final price, 0% VAT). EU/EEA consumers retain their statutory 14-day right of withdrawal at <a href="/withdraw/">xenomere.com/withdraw/</a>. After week 12, coaching continues month-to-month (cancel up to 24h before renewal via the Stripe Customer Portal or 2 business days before renewal via email), and you can export your full personal history anytime before cancelling.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>10. How does Xenomere work alongside my doctor, and where is my data hosted?</summary>
+          <div class="faq-body">
+            <p>Xenomere stays strictly within lifestyle fitness, nutrition, and personal self-tracking scope — never clinical care or a medical device — and lets you export an editable Clinician Discussion PDF to share with your physician. Application data is hosted in Germany (Hetzner EEA) under Xenomere OÜ with explicit GDPR Article 9 opt-in for optional modules, zero website cookies, and zero third-party AI data sharing.</p>
           </div>
         </details>
       </div>
