@@ -22,6 +22,7 @@
 <header class="site-header site-header--reading">
   <div class="container header-inner">
     <a href="/" class="wordmark" aria-label="Xenomere home">
+      <img src="/assets/xenomere-mark-light.svg" alt="" width="20" height="20" class="brand-mark-icon" aria-hidden="true">
       <span>Xenomere</span>
     </a>
     <nav class="site-nav" aria-label="Primary">
@@ -92,8 +93,9 @@
               <label for="wd-tier">Service tier ordered <span aria-hidden="true">*</span></label>
               <select id="wd-tier" name="tier" required>
                 <option value="">Select coaching tier…</option>
-                <option value="Guided Coaching ($199 / €189 mo)">Guided Coaching ($199 / €189 mo)</option>
-                <option value="Private Coaching ($399 / €379 mo)">Private Coaching ($399 / €379 mo)</option>
+                <option value="guided">Guided Coaching ($199 / €189 mo)</option>
+                <option value="private">Private Coaching ($399 / €379 mo)</option>
+                <option value="other">Other / Unsure</option>
               </select>
             </div>
 
@@ -114,6 +116,10 @@
               <path d="M10 6v4.5M10 13.75h.01"/>
             </svg>
             <span id="wd-error-text"></span>
+          </div>
+
+          <div id="wd-fallback-wrap" class="withdraw-fallback" hidden>
+            <a id="wd-receipt-mailto" class="btn btn-primary-light" href="mailto:contact@xenomere.com" hidden>Send Pre-Filled Withdrawal Notice to contact@xenomere.com</a>
           </div>
 
           <div>
@@ -147,9 +153,6 @@
               <span class="mono" id="wd-receipt-email">—</span>
             </div>
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:0.25rem;">
-            <a id="wd-receipt-mailto" class="btn btn-primary-light" href="mailto:contact@xenomere.com">Send Pre-Filled Withdrawal Notice to contact@xenomere.com</a>
-          </div>
         </section>
 
         <h2>Refund Timing &amp; Proportionate Charge Rule</h2>
@@ -170,7 +173,7 @@
   <div class="container">
     <div class="footer-inner">
       <div>
-        <div class="footer-brand">Xenomere</div>
+        <div class="footer-brand"><img src="/assets/xenomere-mark-dark.svg" alt="" width="20" height="20" class="brand-mark-icon" aria-hidden="true"><span>Xenomere</span></div>
         <div class="footer-entity">Xenomere OÜ · Narva mnt 5, 10117 Tallinn, Estonia · Registry code 17507482 · D-U-N-S 988011860</div>
       </div>
       <div class="footer-links">

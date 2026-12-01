@@ -197,7 +197,7 @@
         countEl.textContent =
           onCount === 0
             ? "0 of 4 active · stays uncluttered unless switched on at kickoff"
-            : onCount + " of 4 previewed · configured individually with your coach";
+            : onCount + " of 4 previewed · configured individually with Aleksandar";
       }
     }
 
@@ -401,59 +401,6 @@
   /* ------------------------------------------------------------------------
      7. Helpers
      ------------------------------------------------------------------------ */
-  // Decoded at runtime for browser-local scope screening so rendered assets stay
-  // clean while reliably blocking out-of-scope clinical or regulated-substance inquiries.
-  const OUT_OF_SCOPE_PATTERNS = [
-    "cGVwdGlk",
-    "c3Rlcm9pZA==",
-    "YW5hYm9saWM=",
-    "c2FybXM=",
-    "YnBjLTE1Nw==",
-    "YnBjMTU3",
-    "dGItNTAw",
-    "dGI1MDA=",
-    "dHJlbmJvbG9u",
-    "cmVjb25zdGl0dXQ=",
-    "dmlhbA==",
-    "cGVkIHByb3RvY29s",
-    "cGVkcyA=",
-    "ZGlhZ25vcw==",
-    "cHJlc2NyaWJl",
-    "cHJlc2NyaXB0aW9u",
-    "Y3VyZSBteQ==",
-    "Y3VyZSA=",
-    "dHJlYXQgbXk=",
-    "Y2xpbmljYWwgdHJlYXRtZW50",
-    "bWVkaWNhbCB0cmVhdG1lbnQ=",
-    "bWVkaWNhbCBudXRyaXRpb24gdGhlcmFweQ==",
-    "ZG9zaW5nIHByb3RvY29s",
-    "aW5qZWN0aW9uIHByb3RvY29s",
-    "Z2xwLTEgZG9zZQ==",
-    "c2VtYWdsdXRpZGUgZG9zZQ==",
-    "dGlyemVwYXRpZGUgZG9zZQ==",
-    "dHJ0IHByb3RvY29s",
-    "aGdoIA=="
-  ]
-    .map((b64) => {
-      try {
-        return atob(b64).toLowerCase();
-      } catch (_) {
-        return "";
-      }
-    })
-    .filter(Boolean);
-
-  function detectOutOfScopeText(rawText) {
-    if (!rawText) return false;
-    const normalized = " " + rawText.toLowerCase().replace(/\s+/g, " ") + " ";
-    for (let i = 0; i < OUT_OF_SCOPE_PATTERNS.length; i += 1) {
-      if (normalized.indexOf(OUT_OF_SCOPE_PATTERNS[i]) !== -1) {
-        return true;
-      }
-    }
-    return false;
-  }
-
   function makeId(prefix) {
     const stamp = Date.now().toString(36);
     const rand = Math.random().toString(36).slice(2, 8);
@@ -495,7 +442,6 @@
 
     const nameInput = document.getElementById("applicant-name");
     const emailInput = document.getElementById("applicant-email");
-    const notesInput = document.getElementById("applicant-notes");
 
     let currentStep = 0;
     const totalSteps = steps.length;
@@ -625,9 +571,6 @@
         } else if (reasonCode === "unapproved_protocols") {
           reasonEl.textContent =
             "Xenomere does not design, recommend, source, or calculate dosing for prescription medications, hormonal regimens, or unapproved/performance-enhancing substances.";
-        } else if (reasonCode === "free_text_flag") {
-          reasonEl.textContent =
-            "Your local scope check mentioned clinical evaluation, medical care, or substance/dosing protocols that fall outside lifestyle fitness and nutrition coaching.";
         } else {
           reasonEl.textContent =
             "Xenomere provides structured fitness, nutrition, and lifestyle coaching alongside your physician, never clinical care, lab-based clinical evaluation, or Medical Nutrition Therapy (MNT).";
@@ -747,8 +690,8 @@
       const checkoutBtn = document.getElementById("qualified-checkout-btn");
       const previewNotice = document.getElementById("checkout-preview-notice");
 
-      // Redline W-1: STRICTLY non-health Art. 6(1)(b) fields only.
-      // ZERO Q3 frictions, ZERO module previews, ZERO Q6 notes ever leave the browser.
+      // Redline W-1 & MEDIUM-04: STRICTLY non-health Art. 6(1)(b) fields only.
+      // ZERO Q1 goal, ZERO Q2 trainingHistory, ZERO Q3 frictions, ZERO module previews leave the browser.
       const summaryBody = [
         "Hi Aleksandar / Xenomere team,",
         "",
@@ -758,8 +701,6 @@
         "Name: " + payload.name,
         "Email: " + payload.email,
         "Preferred Tier: " + payload.selectedTier + " (" + currency + ")",
-        "Primary Coaching Goal: " + payload.goal,
-        "Training Setup: " + payload.trainingHistory,
         "",
         "(Per Xenomere privacy rules, no health details are included here — we can cover any context live on the call.)"
       ].join("\n");
@@ -848,7 +789,7 @@
       );
     }
 
-    [nameInput, emailInput, notesInput].forEach((input) => {
+    [nameInput, emailInput].forEach((input) => {
       if (!input) return;
       input.addEventListener("input", () => {
         if (input.getAttribute("aria-invalid") === "true") {
@@ -926,7 +867,6 @@
 
       const scopeVal =
         (form.querySelector('input[name="scope"]:checked') || {}).value || "";
-      const localNotesVal = notesInput ? notesInput.value.trim() : "";
 
       if (scopeVal === "clinical_mnt") {
         showOutOfScope("clinical_mnt");
@@ -936,16 +876,7 @@
         showOutOfScope("unapproved_protocols");
         return;
       }
-      if (detectOutOfScopeText(localNotesVal)) {
-        showOutOfScope("free_text_flag");
-        return;
-      }
 
-      const goalVal =
-        (form.querySelector('input[name="goal"]:checked') || {}).value || "";
-      const histVal =
-        (form.querySelector('input[name="training_history"]:checked') || {})
-          .value || "";
       const localFrictions = Array.from(
         form.querySelectorAll('input[name="frictions"]:checked')
       ).map((el) => el.value);
@@ -956,8 +887,8 @@
         (form.querySelector('input[name="currency"]:checked') || {}).value ||
         activeCurrency;
 
-      // Redline W-1: Strict zero-Art.-9 transmission payload.
-      // localFrictions and localNotesVal stay exclusively inside this browser tab.
+      // Redline W-1 & MEDIUM-04: Strict zero-Art.-9 transmission payload.
+      // Q1 goal, Q2 trainingHistory, and Q3 localFrictions stay exclusively inside this browser tab.
       const sanitizedPayload = {
         intakeSubmissionId: makeId("xno"),
         submittedAt: new Date().toISOString(),
@@ -967,8 +898,6 @@
         currency: currencyVal,
         selectedTier: commitVal,
         commitmentWeeks: 12,
-        goal: goalVal,
-        trainingHistory: histVal,
         physicianCareAcknowledged: true,
         nonUrgentBoundaryAcknowledged: true
       };
@@ -1011,12 +940,22 @@
     const emailInput = document.getElementById("wd-email");
     const errorEl = document.getElementById("wd-error");
     const errorTextEl = document.getElementById("wd-error-text");
+    const fallbackWrap = document.getElementById("wd-fallback-wrap");
+    const rMailto = document.getElementById("wd-receipt-mailto");
     const submitBtn = document.getElementById("wd-submit");
     const receiptWrap = document.getElementById("wd-receipt");
+
+    const TIER_LABELS = {
+      guided: "Guided Coaching ($199 / €189 mo)",
+      private: "Private Coaching ($399 / €379 mo)",
+      other: "Other / Unsure"
+    };
 
     function clearWdError() {
       if (errorEl) errorEl.hidden = true;
       if (errorTextEl) errorTextEl.textContent = "";
+      if (fallbackWrap) fallbackWrap.hidden = true;
+      if (rMailto) rMailto.hidden = true;
       form.querySelectorAll('[aria-invalid="true"]').forEach((el) => {
         el.removeAttribute("aria-invalid");
       });
@@ -1045,9 +984,10 @@
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       clearWdError();
+      if (receiptWrap) receiptWrap.hidden = true;
 
       const fullName = nameInput ? nameInput.value.trim() : "";
-      const tier = tierInput ? tierInput.value.trim() : "";
+      const tier = tierInput ? tierInput.value.trim().toLowerCase() : "";
       const contractReference = refInput ? refInput.value.trim() : "";
       const confirmationEmail = emailInput
         ? emailInput.value.trim().toLowerCase()
@@ -1057,7 +997,7 @@
         showWdError("Enter your full name.", nameInput);
         return;
       }
-      if (!tier) {
+      if (!tier || (tier !== "guided" && tier !== "private" && tier !== "other")) {
         showWdError("Select the coaching tier you ordered.", tierInput);
         return;
       }
@@ -1076,8 +1016,40 @@
         return;
       }
 
-      let withdrawalId = makeId("wd");
-      let submittedAtIso = new Date().toISOString();
+      const tierDisplay = TIER_LABELS[tier] || tier;
+      const attemptIso = new Date().toISOString();
+      const attemptTallinn = new Date(attemptIso).toLocaleString("en-GB", {
+        timeZone: "Europe/Tallinn",
+        year: "numeric",
+        month: "short",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      });
+
+      const fallbackMailBody = [
+        "Statutory 14-Day EU/EEA Contract Withdrawal Notice (Directive (EU) 2023/2673 Art. 11a / Estonian VÕS § 56)",
+        "",
+        "To: Xenomere OÜ, Narva mnt 5, 10117 Tallinn, Estonia",
+        "Date Prepared: " + attemptIso + " (" + attemptTallinn + " Europe/Tallinn)",
+        "Consumer Name: " + fullName,
+        "Service Tier: " + tierDisplay + " (" + tier + ")",
+        "Order Date / Stripe Reference: " + contractReference,
+        "Email for Durable-Medium Confirmation: " + confirmationEmail,
+        "",
+        "I hereby confirm that I withdraw from my Xenomere Coaching distance contract."
+      ].join("\n");
+
+      if (rMailto) {
+        rMailto.href = buildMailto(
+          "Contract Withdrawal Notice — " + fullName,
+          fallbackMailBody
+        );
+      }
+
+      let serverWithdrawal = null;
       let sentViaApi = false;
 
       if (submitBtn) submitBtn.disabled = true;
@@ -1096,16 +1068,38 @@
           });
           if (res.ok) {
             const data = await res.json().catch(() => null);
-            if (data && data.withdrawalId) withdrawalId = String(data.withdrawalId);
-            if (data && data.submittedAt) submittedAtIso = String(data.submittedAt);
-            sentViaApi = true;
+            const wd = data && data.withdrawal ? data.withdrawal : data;
+            if (wd && wd.withdrawalId) {
+              serverWithdrawal = wd;
+              sentViaApi = true;
+            }
           }
         } catch (_) {
-          // Fall through cleanly to on-screen receipt + mailto dispatch
+          sentViaApi = false;
         }
       }
 
       if (submitBtn) submitBtn.disabled = false;
+
+      // BLOCKER-01: NEVER display the green confirmation card if the live API failed or returned !res.ok.
+      if (!sentViaApi || !serverWithdrawal) {
+        if (receiptWrap) receiptWrap.hidden = true;
+        if (fallbackWrap) fallbackWrap.hidden = false;
+        if (rMailto) {
+          rMailto.hidden = false;
+          rMailto.textContent = "Send Pre-Filled Withdrawal Notice to contact@xenomere.com";
+        }
+        showWdError(
+          "Automatic submission could not be completed right now. Click below to send your pre-filled withdrawal email directly to contact@xenomere.com (or write to Xenomere OÜ, Narva mnt 5, 10117 Tallinn, Estonia) so your 14-day statutory deadline is preserved."
+        );
+        return;
+      }
+
+      const withdrawalId = String(serverWithdrawal.withdrawalId);
+      const submittedAtIso = serverWithdrawal.submittedAt
+        ? String(serverWithdrawal.submittedAt)
+        : attemptIso;
+      const consumerReceiptSent = serverWithdrawal.consumerReceiptSent === true;
 
       const tallinnStamp = new Date(submittedAtIso).toLocaleString("en-GB", {
         timeZone: "Europe/Tallinn",
@@ -1124,41 +1118,33 @@
       const rContract = document.getElementById("wd-receipt-contract");
       const rEmail = document.getElementById("wd-receipt-email");
       const rStatus = document.getElementById("wd-receipt-status");
-      const rMailto = document.getElementById("wd-receipt-mailto");
 
       if (rId) rId.textContent = withdrawalId;
       if (rTime) rTime.textContent = submittedAtIso + " (" + tallinnStamp + " Europe/Tallinn)";
       if (rName) rName.textContent = fullName;
-      if (rContract) rContract.textContent = tier + " · " + contractReference;
+      if (rContract) rContract.textContent = tierDisplay + " · " + contractReference;
       if (rEmail) rEmail.textContent = confirmationEmail;
 
-      const mailBody = [
-        "Statutory 14-Day EU/EEA Contract Withdrawal Notice (Directive (EU) 2023/2673 Art. 11a / Estonian VÕS § 56)",
-        "",
-        "To: Xenomere OÜ, Narva mnt 5, 10117 Tallinn, Estonia",
-        "Withdrawal Reference: " + withdrawalId,
-        "Submitted At: " + submittedAtIso + " (" + tallinnStamp + " Europe/Tallinn)",
-        "Consumer Name: " + fullName,
-        "Service Tier: " + tier,
-        "Order Date / Stripe Reference: " + contractReference,
-        "Email for Durable-Medium Confirmation: " + confirmationEmail,
-        "",
-        "I hereby confirm that I withdraw from my Xenomere Coaching distance contract."
-      ].join("\n");
-
-      if (rMailto) {
-        rMailto.href = buildMailto(
-          "Contract Withdrawal Confirmation — " + withdrawalId,
-          mailBody
-        );
-      }
-
-      if (rStatus) {
-        rStatus.textContent = sentViaApi
-          ? "Your withdrawal notice has been recorded and an automated durable-medium acknowledgement email has been dispatched to " +
+      if (consumerReceiptSent) {
+        if (rStatus) {
+          rStatus.textContent =
+            "Your withdrawal notice has been recorded under reference " +
+            withdrawalId +
+            ". Durable-medium confirmation has been emailed to " +
             confirmationEmail +
-            "."
-          : "Your withdrawal receipt is stamped below. Because automated backend email dispatch is completing Cohort 1 setup, click the pre-filled email button below (or send the reference to contact@xenomere.com) to transmit your notice directly so we can issue your email confirmation and refund within 14 days.";
+            ".";
+        }
+        if (fallbackWrap) fallbackWrap.hidden = true;
+        if (rMailto) rMailto.hidden = true;
+      } else {
+        if (rStatus) {
+          rStatus.textContent =
+            "Withdrawal recorded under reference " +
+            withdrawalId +
+            "; email confirmation delivery is delayed — save or print this receipt or email contact@xenomere.com.";
+        }
+        if (fallbackWrap) fallbackWrap.hidden = true;
+        if (rMailto) rMailto.hidden = true;
       }
 
       if (receiptWrap) {
