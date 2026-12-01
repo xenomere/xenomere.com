@@ -2,95 +2,158 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Legal Imprint — Xenomere</title>
-  <meta name="description" content="Legal imprint for Xenomere OÜ. Company details, registry information, and contact.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23080b10'/><text x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='18' fill='%2361d3a0'>X</text></svg>">
-  <link rel="stylesheet" href="../style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#cfd7e2">
+  <meta name="color-scheme" content="light">
+  <title>Legal Imprint | Xenomere</title>
+  <meta name="description" content="Legal imprint for Xenomere OÜ pursuant to Estonian Commercial Code and Information Society Services Act §4.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="page-reading">
 
-<header class="site-header">
-  <div class="header-inner">
-    <a href="/" class="wordmark">Xenomere</a>
-    <button class="nav-toggle" aria-label="Menu" onclick="document.querySelector('.site-nav').classList.toggle('open')">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
-    </button>
-    <nav class="site-nav">
-      <a href="/">Product</a>
+<a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+<div id="site-status-live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+<header class="site-header site-header--reading">
+  <div class="container header-inner">
+    <a href="/" class="wordmark" aria-label="Xenomere home">
+      <span>Xenomere</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/">Coaching</a>
       <a href="/support/">Support</a>
       <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
     </nav>
+    <div class="header-cta-wrap">
+      <a href="/#intake" class="nav-cta">2-Min Intake</a>
+      <button id="drawer-open" type="button" class="drawer-open-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-drawer">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>
+        <span>Menu</span>
+      </button>
+    </div>
   </div>
 </header>
 
-<main class="site-main">
-  <div class="content">
-
-    <div class="page-header">
-      <h1>Legal Imprint</h1>
-      <p class="meta">Information pursuant to Estonian Commercial Code and Information Society Services Act §4</p>
-    </div>
-
-    <h2>Company</h2>
-    <p><strong>Xenomere OÜ</strong><br>
-    Private limited company (osaühing)</p>
-
-    <h2>Registered office</h2>
-    <p>Narva mnt 5<br>
-    10117 Tallinn, Harju maakond<br>
-    Republic of Estonia</p>
-
-    <h2>Registry</h2>
-    <p>Registry code: <strong>17507482</strong><br>
-    Register: Estonian Business Register (Äriregister)<br>
-    <a href="https://ariregister.rik.ee/ettevotja/17507482" rel="noopener">View in the Estonian Business Register</a></p>
-    <p>D-U-N-S: 988011860</p>
-
-    <h2>VAT</h2>
-    <p>Not registered for VAT.</p>
-
-    <h2>Contact</h2>
-    <p>Email: <a href="mailto:contact@xenomere.com">contact@xenomere.com</a></p>
-
-    <h2>Dispute resolution</h2>
-    <p>The European Commission provides a platform for online dispute resolution (ODR):<br>
-    <a href="https://ec.europa.eu/consumers/odr" rel="noopener">ec.europa.eu/consumers/odr</a></p>
-    <p>We are not obligated to participate in dispute resolution proceedings before a consumer arbitration board, but we encourage you to contact us directly at <a href="mailto:contact@xenomere.com">contact@xenomere.com</a> with any concerns.</p>
-
+<dialog class="Drawer" id="site-drawer" aria-label="Site navigation">
+  <div class="Drawer-scroller">
+    <nav class="Drawer-sheet" aria-label="Mobile">
+      <div class="Drawer-top">
+        <span class="wordmark">Xenomere</span>
+        <button id="drawer-close" type="button" class="Drawer-close" aria-label="Close menu" autofocus>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+        </button>
+      </div>
+      <ul class="Drawer-list">
+        <li><a href="/">Coaching Home</a></li>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Service</a></li>
+        <li><a href="/health-disclaimer/">Health Disclaimer</a></li>
+        <li><a href="/cookies/">Cookie Policy</a></li>
+        <li><a href="/delete-account/">Delete Account</a></li>
+        <li><a href="/withdraw/">Withdraw from contract here</a></li>
+        <li><a href="/#intake" class="drawer-cta">Apply — 2-Min Intake</a></li>
+      </ul>
+      <div class="Drawer-meta">Xenomere OÜ · Tallinn, Estonia</div>
+    </nav>
   </div>
+</dialog>
+
+<main class="site-main">
+  <section class="legal-hero">
+    <div class="container container--reading">
+      <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Corporate Disclosures</span></div>
+      <h1 id="main-content" class="legal-title" tabindex="-1">Legal Imprint</h1>
+      <p class="legal-meta">Information pursuant to the Estonian Commercial Code and Information Society Services Act § 4</p>
+    </div>
+  </section>
+
+  <section class="legal-main">
+    <div class="container container--reading">
+      <div class="legal-card">
+        <h2>Company</h2>
+        <p>
+          <strong>Xenomere OÜ</strong><br>
+          Private limited company (<em>osaühing</em>)
+        </p>
+
+        <h2>Registered Office</h2>
+        <p>
+          Narva mnt 5<br>
+          10117 Tallinn, Harju maakond<br>
+          Republic of Estonia
+        </p>
+
+        <h2>Registry</h2>
+        <p>
+          Registry code: <strong>17507482</strong><br>
+          Register: Estonian Business Register (Äriregister)<br>
+          <a href="https://ariregister.rik.ee/ettevotja/17507482" rel="noopener noreferrer">View in the Estonian Business Register</a>
+        </p>
+        <p>D-U-N-S: 988011860</p>
+
+        <h2>VAT &amp; Pricing Transparency</h2>
+        <p>Not currently registered for VAT in Estonia. All listed coaching prices on <code>xenomere.com</code> are final prices inclusive of any applicable taxes (0% VAT charged; no hidden fees).</p>
+
+        <h2>Contact &amp; Electronic Withdrawal</h2>
+        <p>
+          Email: <a href="mailto:contact@xenomere.com">contact@xenomere.com</a> (direct electronic communication channel, monitored Mon–Fri Europe/Tallinn)<br>
+          Online EU contract withdrawal: <a href="/withdraw/">xenomere.com/withdraw/</a>
+        </p>
+
+        <h2>Consumer Dispute Resolution</h2>
+        <p>Estonian out-of-court consumer dispute body: Consumer Disputes Committee (<em>Tarbijavaidluste komisjon</em>) at the Consumer Protection and Technical Regulatory Authority, Endla 10a, 10122 Tallinn, Estonia · <a href="mailto:avaldus@komisjon.ee">avaldus@komisjon.ee</a> · <a href="https://komisjon.ee" rel="noopener noreferrer">komisjon.ee</a>.</p>
+        <p>We encourage you to contact us directly at <a href="mailto:contact@xenomere.com">contact@xenomere.com</a> with any concerns so we can resolve them promptly.</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
-  <div class="footer-inner">
-    <div>
-      <div class="footer-brand">Xenomere</div>
-      <div class="footer-entity">Xenomere OÜ · Narva mnt 5, 10117 Tallinn, Estonia · Registry code 17507482</div>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Xenomere</div>
+        <div class="footer-entity">Xenomere OÜ · Narva mnt 5, 10117 Tallinn, Estonia · Registry code 17507482 · D-U-N-S 988011860</div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h3>Coaching</h3>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/#intake">2-Min Intake</a></li>
+            <li><a href="/support/">Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal &amp; Privacy</h3>
+          <ul>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Service</a></li>
+            <li><a href="/health-disclaimer/">Health Disclaimer</a></li>
+            <li><a href="/cookies/">Cookie Policy</a></li>
+            <li><a href="/legal/">Imprint</a></li>
+            <li><a href="/delete-account/">Delete Account</a></li>
+            <li><a href="/withdraw/">Withdraw from contract here</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="mailto:contact@xenomere.com">contact@xenomere.com</a></li>
+            <li><a href="/support/">Mon–Fri · Europe/Tallinn</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
-    <div class="footer-links">
-      <div class="footer-col">
-        <h4>Product</h4>
-        <a href="/">Home</a>
-        <a href="/support/">Support</a>
-        <a href="/health-disclaimer/">Health Disclaimer</a>
-      </div>
-      <div class="footer-col">
-        <h4>Legal</h4>
-        <a href="/privacy/">Privacy Policy</a>
-        <a href="/terms/">Terms of Service</a>
-        <a href="/cookies/">Cookie Policy</a>
-        <a href="/legal/">Imprint</a>
-        <a href="/delete-account/">Delete Account</a>
-      </div>
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <a href="mailto:contact@xenomere.com">contact@xenomere.com</a>
-      </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Xenomere OÜ. All rights reserved.</span>
+      <span>Lifestyle fitness &amp; nutrition coaching. Not medical care or a medical device.</span>
     </div>
-  </div>
-  <div class="footer-bottom">
-    <span>&copy; 2026 Xenomere OÜ. All rights reserved.</span>
-    <span>Not a medical device. Not medical advice.</span>
   </div>
 </footer>
 

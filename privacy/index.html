@@ -2,238 +2,311 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy Policy — Xenomere</title>
-  <meta name="description" content="Privacy policy for the Xenomere consumer wellness app. GDPR-grade. Xenomere OÜ, Tallinn, Estonia.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23080b10'/><text x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='18' fill='%2361d3a0'>X</text></svg>">
-  <link rel="stylesheet" href="../style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#cfd7e2">
+  <meta name="color-scheme" content="light">
+  <title>Privacy Policy | Xenomere</title>
+  <meta name="description" content="GDPR privacy policy for Xenomere Coaching and the Xenomere iOS app. EU-hosted on Hetzner Germany under Xenomere OÜ, Tallinn, Estonia.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="page-reading">
 
-<header class="site-header">
-  <div class="header-inner">
-    <a href="/" class="wordmark">Xenomere</a>
-    <button class="nav-toggle" aria-label="Menu" onclick="document.querySelector('.site-nav').classList.toggle('open')">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
-    </button>
-    <nav class="site-nav">
-      <a href="/">Product</a>
+<a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+<div id="site-status-live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+<header class="site-header site-header--reading">
+  <div class="container header-inner">
+    <a href="/" class="wordmark" aria-label="Xenomere home">
+      <span>Xenomere</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/">Coaching</a>
       <a href="/support/">Support</a>
-      <a href="/privacy/">Privacy</a>
+      <a href="/privacy/" aria-current="page">Privacy</a>
+      <a href="/terms/">Terms</a>
     </nav>
+    <div class="header-cta-wrap">
+      <a href="/#intake" class="nav-cta">2-Min Intake</a>
+      <button id="drawer-open" type="button" class="drawer-open-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-drawer">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>
+        <span>Menu</span>
+      </button>
+    </div>
   </div>
 </header>
 
-<main class="site-main">
-  <div class="content">
-
-    <div class="page-header">
-      <h1>Privacy Policy</h1>
-      <p class="meta">Effective: 26 August 2026 · Xenomere OÜ</p>
-    </div>
-
-    <div class="highlight">
-      <p><strong>In short:</strong> Xenomere is a personal wellness notebook. We collect the data you enter or connect, use it to provide the service, and do not sell it or use it for advertising. Health data requires your explicit consent.</p>
-    </div>
-
-    <h2>1. Controller</h2>
-    <p>The data controller is:</p>
-    <p><strong>Xenomere OÜ</strong><br>
-    Narva mnt 5, 10117 Tallinn, Estonia<br>
-    Registry code: 17507482 (Estonian Business Register / Äriregister)<br>
-    D-U-N-S: 988011860<br>
-    VAT: not registered<br>
-    Privacy contact: <a href="mailto:contact@xenomere.com">contact@xenomere.com</a></p>
-    <p>Supervisory authority: Estonian Data Protection Inspectorate (Andmekaitse Inspektsioon), Tatari 39, 10134 Tallinn — <a href="https://www.aki.ee" rel="noopener">aki.ee</a></p>
-
-    <h2>2. What the app is</h2>
-    <p>Xenomere is a consumer wellness and self-tracking application (iOS, Android, and web). It is not a medical device and is not intended to diagnose, treat, cure, or prevent disease.</p>
-
-    <h2>3. Data we collect</h2>
-    <table>
-      <thead>
-        <tr><th>Category</th><th>Data</th><th>Source</th><th>Purpose</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Account</strong></td>
-          <td>Email address, password hash, display name, optional phone number, time zone, plan and entitlement flags</td>
-          <td>You (at registration)</td>
-          <td>Account creation, authentication, service delivery</td>
-        </tr>
-        <tr>
-          <td><strong>Profile &amp; onboarding</strong></td>
-          <td>Age, sex, height, weight, goals, training experience, self-reported conditions, logistics, budget band</td>
-          <td>You (onboarding survey)</td>
-          <td>Personalisation of wellness estimates</td>
-        </tr>
-        <tr>
-          <td><strong>Health &amp; fitness</strong></td>
-          <td>Vitals (HRV, resting heart rate, sleep, steps, respiratory rate, temperature), workouts, nutrition logs, lab panels and marker values (including assay, specimen, fasting flag), body-scan photographs and derived estimates, questionnaire scores (e.g. PHQ-9, GAD-7), life-event and n-of-1 notes, compound/dose/vial notes you type</td>
-          <td>You (manual entry), connected wearables, Apple Health, Health Connect, camera (body scan)</td>
-          <td>Wellness tracking, trend analysis, decision-support estimates</td>
-        </tr>
-        <tr>
-          <td><strong>Device &amp; technical</strong></td>
-          <td>IP address, user-agent, session cookie, optional push token</td>
-          <td>Automatic (browser/app)</td>
-          <td>Security, session management, push notifications</td>
-        </tr>
-        <tr>
-          <td><strong>Payments</strong></td>
-          <td>Subscription status, Stripe customer/subscription IDs (web), Apple/Google original transaction IDs (native)</td>
-          <td>Stripe, Apple, Google</td>
-          <td>Subscription management. We never receive your full card number.</td>
-        </tr>
-      </tbody>
-    </table>
-    <p>We do not collect precise location. We do not use advertising identifiers for tracking.</p>
-
-    <h2 id="choices">4. Special category data (GDPR Art. 9)</h2>
-    <p>Health and fitness data is special-category data under GDPR Article 9. We process it on the basis of your <strong>explicit consent</strong> (Art. 9(2)(a) and Art. 6(1)(a)), collected at onboarding and again before HealthKit connection.</p>
-    <p>You may withdraw consent at any time in Settings. Withdrawal does not erase previously processed data until you delete the account.</p>
-    <p>Other legal bases:</p>
-    <ul>
-      <li><strong>Contract</strong> (Art. 6(1)(b)) — providing your account and syncing your notebook.</li>
-      <li><strong>Legitimate interests</strong> (Art. 6(1)(f)) — security, fraud prevention, and legal claims only. Not used for health analytics.</li>
-      <li><strong>Legal obligation</strong> (Art. 6(1)(c)) — tax and accounting records as required by Estonian law.</li>
-    </ul>
-
-    <h2>5. Apple Health / HealthKit and Health Connect</h2>
-    <p>If you enable Apple Health or Health Connect, we read only the types described in the system permission sheet — typically heart-rate variability, resting heart rate, sleep analysis, step count, active energy, heart rate, and body mass.</p>
-    <p>Purpose: display them to you and compute in-app wellness estimates. We do not write false samples. We do not store HealthKit data in iCloud. Denying permission leaves manual entry available. Health data is never used for advertising.</p>
-
-    <h2>6. Photos and body scans</h2>
-    <p>Body-scan photos are stored to provide body-composition estimates and your visual history. They are deleted with your account.</p>
-    <p>In this version, no personal data is sent to third-party AI providers.</p>
-
-    <h2>7. Compound and dose notes</h2>
-    <p>These are user-generated records. We do not use them to offer substances for sale or to contact suppliers on your behalf.</p>
-
-    <h2>8. Third-party recipients</h2>
-    <table>
-      <thead>
-        <tr><th>Recipient</th><th>Role</th><th>Data shared</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Cloud hosting provider</strong></td>
-          <td>Infrastructure (service provider)</td>
-          <td>All app data stored on the server. EEA region. <em>[TODO: name provider before publish]</em></td>
-        </tr>
-        <tr>
-          <td><strong>Stripe, Inc.</strong></td>
-          <td>Payment processing (service provider)</td>
-          <td>Subscription status, customer ID. Web purchases only. Card numbers never touch our servers.</td>
-        </tr>
-        <tr>
-          <td><strong>Apple Inc.</strong></td>
-          <td>In-app purchase, HealthKit, push notifications (service provider)</td>
-          <td>Transaction IDs, HealthKit data (with your permission), push tokens</td>
-        </tr>
-        <tr>
-          <td><strong>Google LLC</strong></td>
-          <td>In-app purchase, Health Connect, push notifications (service provider)</td>
-          <td>Transaction IDs, Health Connect data (with your permission), push tokens</td>
-        </tr>
-        <tr>
-          <td><strong>Wearable operators</strong></td>
-          <td>Data source (their terms apply)</td>
-          <td>Sync tokens and samples from providers you connect (e.g. Garmin, Oura, Whoop)</td>
-        </tr>
-        <tr>
-          <td><strong>Email delivery provider</strong></td>
-          <td>OTP and transactional email (service provider)</td>
-          <td>Email address. <em>[TODO: name provider when OTP email is wired]</em></td>
-        </tr>
-      </tbody>
-    </table>
-    <p>We require processors to protect data at least to the standard described in this policy, consistent with Apple's third-party protection requirements.</p>
-
-    <h2>9. International transfers</h2>
-    <p>If a processor is located outside the EEA, we use Standard Contractual Clauses (SCCs) approved by the European Commission, or rely on an adequacy decision where applicable.</p>
-
-    <h2>10. Retention</h2>
-    <ul>
-      <li><strong>Active account:</strong> We keep your data for the life of the account.</li>
-      <li><strong>After deletion:</strong> Application records and stored photos are deleted, usually immediately and in any event within 30 days. Waitlist emails are anonymised. Wearable tokens are revoked. Stripe subscriptions we manage are queued for cancellation.</li>
-      <li><strong>Legal retention:</strong> Estonian accounting law may require us to keep invoices for up to 7 years from year-end.</li>
-      <li><strong>Apple/Google subscriptions:</strong> Must be cancelled in their stores; billing continues until you cancel.</li>
-    </ul>
-
-    <h2>11. Your rights</h2>
-    <p>Under GDPR you have the right to:</p>
-    <ul>
-      <li><strong>Access</strong> your personal data</li>
-      <li><strong>Rectify</strong> inaccurate data</li>
-      <li><strong>Erase</strong> your data (right to be forgotten)</li>
-      <li><strong>Restrict</strong> processing</li>
-      <li><strong>Data portability</strong> — receive your data in a structured format</li>
-      <li><strong>Object</strong> to processing based on legitimate interests</li>
-      <li><strong>Withdraw consent</strong> at any time</li>
-    </ul>
-    <p><strong>How to exercise your rights:</strong></p>
-    <ul>
-      <li>In-app: export your data or delete your account via Profile → Account → Delete</li>
-      <li>Web: <a href="/delete-account/">xenomere.com/delete-account</a></li>
-      <li>Email: <a href="mailto:contact@xenomere.com">contact@xenomere.com</a></li>
-    </ul>
-    <p>We may need to verify your identity before processing a request. We respond within 30 days.</p>
-    <p><strong>Complaint:</strong> You have the right to lodge a complaint with the Estonian Data Protection Inspectorate (Andmekaitse Inspektsioon), Tatari 39, 10134 Tallinn — <a href="https://www.aki.ee" rel="noopener">aki.ee</a>.</p>
-
-    <h2>12. Children</h2>
-    <p>Xenomere is for people aged 18 or older. We do not knowingly collect data from anyone under 18. If we learn an account belongs to someone under 18, we delete it.</p>
-
-    <h2>13. Automated estimates</h2>
-    <p>Recovery scores, strain, diet scores, PhenoAge-style estimates, health-area scores, and similar figures are produced from your inputs by documented formulae. They are wellness decision-support estimates — not solely automated decisions producing legal effects under GDPR Article 22. You can ignore them. Methodology is described in-app where each score appears.</p>
-
-    <h2>14. No sale of personal data</h2>
-    <p>We do not sell personal data. We do not use health or fitness data for advertising, marketing, or data-mining.</p>
-
-    <h2>15. Cookies</h2>
-    <p>See our <a href="/cookies/">Cookie Policy</a>. In short: we use only a strictly necessary session cookie. No analytics or tracking cookies.</p>
-
-    <h2>16. Changes</h2>
-    <p>We will post a new effective date on this page. Material changes to health-data uses will ask for consent again.</p>
-
-    <h2>17. Contact</h2>
-    <p><strong>Xenomere OÜ</strong><br>
-    Narva mnt 5, 10117 Tallinn, Estonia<br>
-    Email: <a href="mailto:contact@xenomere.com">contact@xenomere.com</a></p>
-
+<dialog class="Drawer" id="site-drawer" aria-label="Site navigation">
+  <div class="Drawer-scroller">
+    <nav class="Drawer-sheet" aria-label="Mobile">
+      <div class="Drawer-top">
+        <span class="wordmark">Xenomere</span>
+        <button id="drawer-close" type="button" class="Drawer-close" aria-label="Close menu" autofocus>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+        </button>
+      </div>
+      <ul class="Drawer-list">
+        <li><a href="/">Coaching Home</a></li>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="/privacy/" aria-current="page">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Service</a></li>
+        <li><a href="/health-disclaimer/">Health Disclaimer</a></li>
+        <li><a href="/cookies/">Cookie Policy</a></li>
+        <li><a href="/delete-account/">Delete Account</a></li>
+        <li><a href="/withdraw/">Withdraw from contract here</a></li>
+        <li><a href="/#intake" class="drawer-cta">Apply — 2-Min Intake</a></li>
+      </ul>
+      <div class="Drawer-meta">Xenomere OÜ · Tallinn, Estonia</div>
+    </nav>
   </div>
+</dialog>
+
+<main class="site-main">
+  <section class="legal-hero">
+    <div class="container container--reading">
+      <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>GDPR &amp; Data Protection</span></div>
+      <h1 id="main-content" class="legal-title" tabindex="-1">Privacy Policy</h1>
+      <p class="legal-meta">Effective: 1 December 2026 · Xenomere OÜ (Tallinn, Estonia)</p>
+    </div>
+  </section>
+
+  <section class="legal-main">
+    <div class="container container--reading">
+      <div class="legal-card">
+        <div class="legal-callout">
+          <p><strong>Summary:</strong> Xenomere OÜ operates lifestyle fitness and nutrition coaching alongside the private Xenomere iOS app. Primary application data is hosted in Germany (EU/EEA) on Hetzner infrastructure. The public website (<code>xenomere.com</code>) sets zero cookies and collects zero health data. Inside the iOS app, optional health-related tracking runs only with your explicit GDPR Article 9 consent. We never sell personal data, never run ads, and never send your health logs to third-party AI providers.</p>
+        </div>
+
+        <h2>1. Data Controller &amp; Supervisory Authority</h2>
+        <p>The data controller under the EU General Data Protection Regulation (GDPR) is:</p>
+        <p>
+          <strong>Xenomere OÜ</strong><br>
+          Narva mnt 5, 10117 Tallinn, Estonia<br>
+          Registry code: 17507482 (Estonian Business Register / Äriregister)<br>
+          D-U-N-S: 988011860<br>
+          VAT: not registered<br>
+          Privacy contact: <a href="mailto:contact@xenomere.com">contact@xenomere.com</a>
+        </p>
+        <p>Lead supervisory authority: Estonian Data Protection Inspectorate (<em>Andmekaitse Inspektsioon</em>, AKI), Tatari 39, 10134 Tallinn, Estonia (<a href="https://www.aki.ee" rel="noopener noreferrer">aki.ee</a>, <code>info@aki.ee</code>). Under <strong>GDPR Article 77(1)</strong>, you also have the right to lodge a complaint with the data protection supervisory authority in the EU/EEA Member State of your habitual residence, place of work, or place of the alleged infringement.</p>
+        <p><strong>Data Protection Officer (GDPR Art. 37):</strong> Xenomere OÜ is not currently required to designate a statutory Data Protection Officer given our boutique client roster. All privacy inquiries and rights requests are handled directly at <a href="mailto:contact@xenomere.com">contact@xenomere.com</a>.</p>
+
+        <h2>2. Scope of Service</h2>
+        <p>This policy covers the public website at <code>xenomere.com</code>, coaching intake, fit-call scheduling, statutory contract withdrawal requests, and the login-only Xenomere iOS companion application provided to active coaching clients. Xenomere is not a medical device and does not provide medical care or Medical Nutrition Therapy (MNT).</p>
+
+        <h2>3. Data We Collect</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>Personal data categories, sources, and processing purposes</caption>
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Data</th>
+                <th scope="col">Source</th>
+                <th scope="col">Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Public intake &amp; inquiries</strong></td>
+                <td>Full name, email address, preferred tier and billing currency, primary coaching goal, and iOS setup confirmation. <em>Step 3 friction selections and Step 6 local scope checks remain strictly inside your browser and are never transmitted or stored by <code>xenomere.com</code>.</em></td>
+                <td>You (2-minute scope check or email; out-of-scope submissions are blocked locally and not stored)</td>
+                <td>Pre-contractual fit evaluation and scheduling your 15-minute fit call (GDPR Art. 6(1)(b); zero Art. 9 data collected on the public website)</td>
+              </tr>
+              <tr>
+                <td><strong>Account &amp; profile</strong></td>
+                <td>Email address, display name, time zone, coaching tier, entitlement dates, enabled app module flags, height, weight, age (18+), sex, training history</td>
+                <td>You, Stripe checkout metadata, and kickoff call setup</td>
+                <td>Account provisioning, passwordless OTP authentication, coaching delivery</td>
+              </tr>
+              <tr>
+                <td><strong>Core fitness &amp; nutrition</strong></td>
+                <td>Workout logs (exercises, sets, reps, weight, RIR, session notes), daily nutrition and meal logs, body-weight/waist trends, “Flag for Weekly Review” notes, Coach Weekly Notes</td>
+                <td>You (manual entry) and your coach via the Xenomere admin console</td>
+                <td>Delivering strength programming, nutrition adjustments, and weekly async reviews</td>
+              </tr>
+              <tr>
+                <td><strong>Optional special-category logs (Art. 9, iOS app only)</strong></td>
+                <td>Only for optional modules switched on with your explicit in-app consent: daily symptom/comfort/bloating/mood check-ins, 1-hour post-meal trigger tags, cycle entries, user-entered personal regimen adherence logs, and user-confirmed lab marker entries with verbatim laboratory reference ranges</td>
+                <td>You (in-app entry; lab PDF OCR runs 100% on-device via Apple PDFKit/Vision before you confirm saving)</td>
+                <td>Personal self-tracking timelines, coaching habit context, and user-exported Clinician Discussion Summary PDFs</td>
+              </tr>
+              <tr>
+                <td><strong>Apple Health &amp; optional wearables</strong></td>
+                <td>Authorized HealthKit metrics (such as workouts, sleep, steps, resting heart rate, HRV, body mass) and optional wearable sync tokens you explicitly connect</td>
+                <td>Apple HealthKit or connected wearable provider</td>
+                <td>Displaying your metrics alongside training trends and writing completed Xenomere workouts back to Apple Health when enabled</td>
+              </tr>
+              <tr>
+                <td><strong>Billing, payments &amp; withdrawal</strong></td>
+                <td>Stripe customer ID, subscription ID, tier, currency, billing status, invoice/country tax details, and statutory withdrawal notices submitted via <code>/withdraw/</code></td>
+                <td>You and Stripe Payments Europe (web checkout only; card numbers never touch Xenomere servers)</td>
+                <td>Managing coaching subscriptions, 12-week commitment terms, 14-day EU withdrawals, and Estonian accounting duties</td>
+              </tr>
+              <tr>
+                <td><strong>Technical &amp; security</strong></td>
+                <td>IP address, HTTP request headers, strictly necessary session credentials, optional Apple push notification (APNs) token, consent records, and non-PII admin audit metadata</td>
+                <td>Automatic (app / server / static hosting)</td>
+                <td>Authentication, rate limiting, security, and verifiable GDPR compliance</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>We do not collect precise GPS location, do not run advertising SDKs, and do not track you across third-party websites. Fonts on <code>xenomere.com</code> are self-hosted so your browser never sends IP addresses to external font CDNs.</p>
+
+        <h2 id="choices">4. Legal Bases &amp; GDPR Article 9 Explicit Consent</h2>
+        <p>Optional symptom, cycle, personal regimen, laboratory, and connected health-metric records inside the Xenomere iOS app qualify as special-category personal data under <strong>GDPR Article 9</strong>. We process these records strictly on the basis of your <strong>explicit, granular consent</strong> (Art. 9(2)(a) and Art. 6(1)(a)), recorded with timestamp and policy version in our <code>UserConsent</code> table before you enter sensitive logs and separately before linking Apple Health.</p>
+        <p>You can withdraw Article 9 consent at any time inside the app settings or by emailing <a href="mailto:contact@xenomere.com">contact@xenomere.com</a>. Withdrawing consent stops further collection of optional sensitive records and does not affect prior lawful processing; to erase previously saved records, revoke with erasure in-app, delete your account, or email a deletion request.</p>
+        <p>Other legal bases:</p>
+        <ul>
+          <li><strong>Contract (Art. 6(1)(b)):</strong> Scheduling your fit call, delivering coaching services, provisioning your iOS account, and maintaining core workout and nutrition logs.</li>
+          <li><strong>Legal obligation (Art. 6(1)(c)):</strong> Processing statutory 14-day EU withdrawal notices and retaining billing/tax invoices under Estonian accounting law.</li>
+          <li><strong>Legitimate interests (Art. 6(1)(f)):</strong> Secure static website delivery, authentication rate limiting, abuse prevention, and system integrity (never used for health profiling or advertising).</li>
+        </ul>
+
+        <h3>Requirement to Provide Data &amp; Automated Decision-Making (GDPR Art. 13(2)(e)–(f))</h3>
+        <ul>
+          <li><strong>Contractual vs. optional data:</strong> Your name, email address, billing details, and 18+ eligibility confirmation are contractually necessary to enroll in coaching and provision your Xenomere account; without them, we cannot provide the service. Providing optional special-category data inside the iOS app (symptoms, cycle, regimen, lab values, or Apple Health sync) is strictly voluntary—declining or revoking consent never prevents you from using core Fitness and Nutrition coaching.</li>
+          <li><strong>No automated legal decision-making:</strong> Xenomere OÜ does not engage in automated decision-making or profiling that produces legal or similarly significant effects under GDPR Article 22. Training calculations are deterministic formulas reviewed by your human coach.</li>
+        </ul>
+
+        <h2>5. Apple HealthKit &amp; On-Device Processing</h2>
+        <p>If you grant Apple Health permission on iOS, Xenomere reads only the specific health categories you approve in the iOS system sheet and optionally writes completed workout sessions back to Apple Health with duplicate protection. HealthKit data is never used for advertising, marketing, or data brokerage, is not stored in iCloud by Xenomere, and is not shared with third parties except our EU hosting infrastructure required to sync your account.</p>
+        <p>Optional lab PDF text extraction uses Apple’s native on-device PDFKit and Vision frameworks directly on your iPhone. Original lab PDFs are never uploaded to external OCR APIs; only the structured marker values you review and save are stored in your account.</p>
+
+        <h2>6. Zero Third-Party AI Processing</h2>
+        <p>In the current release of Xenomere, we do <strong>not</strong> send your personal profile, meals, symptoms, regimen logs, or laboratory results to third-party AI model providers. All coaching notes are authored by your human coach, and in-app training and trend calculations run deterministically.</p>
+
+        <h2>7. EU Hosting, Data Processors &amp; International Transfers</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>Infrastructure hosts and service processors</caption>
+            <thead>
+              <tr>
+                <th scope="col">Processor / Party</th>
+                <th scope="col">Role &amp; Location</th>
+                <th scope="col">Data Handled</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Hetzner Online GmbH</strong></td>
+                <td>Primary server &amp; database hosting (Germany, EU/EEA)</td>
+                <td>Encrypted application database, core coaching records, and opted-in Art. 9 app records stored inside the European Union</td>
+              </tr>
+              <tr>
+                <td><strong>GitHub, Inc. / GitHub B.V.</strong></td>
+                <td>Static website hosting for <code>xenomere.com</code> via GitHub Pages (US / Global CDN — EU–US DPF &amp; SCCs)</td>
+                <td>Visitor IP address and standard HTTP request headers required to serve static web pages</td>
+              </tr>
+              <tr>
+                <td><strong>Cloudflare, Inc.</strong></td>
+                <td>DNS, TLS termination, and network routing (EEA edge / EU–US DPF &amp; SCCs)</td>
+                <td>Network connection metadata and encrypted transit traffic</td>
+              </tr>
+              <tr>
+                <td><strong>Google Ireland Limited</strong></td>
+                <td>Google Workspace business email for <code>contact@xenomere.com</code> (EEA / EU–US DPF &amp; SCCs)</td>
+                <td>Support inquiries, withdrawal/deletion requests, and pre-contractual fit-call emails you send</td>
+              </tr>
+              <tr>
+                <td><strong>Stripe Payments Europe, Limited</strong></td>
+                <td>Web checkout &amp; subscription billing (Ireland, EEA; acts as processor and independent controller for AML/fraud, with EU–US DPF &amp; SCCs for US sub-processors)</td>
+                <td>Billing details, payment method (handled solely by Stripe), subscription tier and status</td>
+              </tr>
+              <tr>
+                <td><strong>Cal.com EU (<code>cal.eu</code>)</strong></td>
+                <td>15-minute fit-call scheduling (EU/EEA hosted)</td>
+                <td>Name, email address, time zone, and chosen call slot when booking is active</td>
+              </tr>
+              <tr>
+                <td><strong>Resend (Plus Five Five, Inc.) — United States</strong></td>
+                <td>Transactional login OTP, contract confirmation, and withdrawal receipt emails (United States — SCCs)</td>
+                <td>Email address and transactional message content (strictly zero health logs included)</td>
+              </tr>
+              <tr>
+                <td><strong>Apple Inc. / Apple Distribution International Ltd.</strong></td>
+                <td>iOS distribution, optional HealthKit permissions, and optional APNs push delivery (Ireland / US — SCCs)</td>
+                <td>Push device token (when enabled); HealthKit access governed by iOS system permissions</td>
+              </tr>
+              <tr>
+                <td><strong>WhatsApp (Meta Platforms Ireland Limited)</strong></td>
+                <td>Optional Private-tier weekday scheduling &amp; logistics channel (Ireland / EEA + EU–US DPF &amp; SCCs)</td>
+                <td>Strictly non-urgent scheduling and training/nutrition logistics only. <strong>Do not send lab reports, medical records, or sensitive health details via WhatsApp</strong>; record all health logs exclusively inside the EU-hosted Xenomere iOS app.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Where any processor transfers personal data outside the EEA, transfers rely on an EU adequacy decision under GDPR Article 45 (such as the EU–US Data Privacy Framework, Implementing Decision (EU) 2023/1795) or European Commission Standard Contractual Clauses under GDPR Article 46(2)(c) (Implementing Decision (EU) 2021/914). Under <strong>GDPR Article 13(1)(f)</strong>, you may inspect vendor safeguards via each provider’s published DPA or request a copy of applicable transfer safeguards by emailing <a href="mailto:contact@xenomere.com">contact@xenomere.com</a>.</p>
+
+        <h2>8. Data Retention &amp; Deletion Behavior</h2>
+        <ul>
+          <li><strong>Active accounts:</strong> Retained while your coaching account remains active so multi-month training and progress history stays intact. Unconverted fit-call inquiries are erased within 6 months of last contact.</li>
+          <li><strong>Account deletion &amp; <code>UserConsent</code> cascade:</strong> Deleting your account in-app via <code>DELETE /api/me</code> immediately deletes active application records—and active in-app <code>UserConsent</code> rows cascade and are permanently deleted on <code>DELETE /api/me</code>. Email deletion requests are completed within 30 days (usually within 2 business days). Encrypted rolling backups expire automatically on their fixed rotation cycle.</li>
+          <li><strong>Internal admin audit logs:</strong> Immutable internal admin audit logs retain only non-PII action metadata (opaque IDs and action types); any client rollback snapshots cascade immediately on <code>DELETE /api/me</code>.</li>
+          <li><strong>Accounting, billing &amp; withdrawal records:</strong> Invoices, Stripe payment records, and statutory withdrawal notices are kept for up to 7 years from the end of the financial year as required by the Estonian Accounting Act § 12.</li>
+        </ul>
+
+        <h2>9. Your GDPR &amp; US Privacy Rights</h2>
+        <p>Depending on your residence, you have the right to access, rectify, export (data portability), restrict, object to processing, withdraw GDPR Article 9 consent at any time, and erase your personal data. We do not sell personal information or share it for cross-context behavioral advertising under US state privacy laws (such as CCPA/CPRA).</p>
+        <ul>
+          <li><strong>In-app:</strong> Export your data or delete your account under Settings / Profile.</li>
+          <li><strong>Web instructions:</strong> <a href="/delete-account/">xenomere.com/delete-account</a></li>
+          <li><strong>Direct email:</strong> <a href="mailto:contact@xenomere.com">contact@xenomere.com</a> (we verify identity and respond within 30 days).</li>
+        </ul>
+
+        <h2>10. Adults Only (18+)</h2>
+        <p>Xenomere coaching and the Xenomere iOS app are strictly for adults aged <strong>18 and older</strong>. We do not knowingly collect data from minors.</p>
+
+        <h2>11. Changes &amp; Contact</h2>
+        <p>We update the effective date above when this policy changes. Any material expansion in how special-category health data is processed requires fresh explicit consent inside the iOS app. Questions: <a href="mailto:contact@xenomere.com">contact@xenomere.com</a>.</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
-  <div class="footer-inner">
-    <div>
-      <div class="footer-brand">Xenomere</div>
-      <div class="footer-entity">Xenomere OÜ · Narva mnt 5, 10117 Tallinn, Estonia · Registry code 17507482</div>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Xenomere</div>
+        <div class="footer-entity">Xenomere OÜ · Narva mnt 5, 10117 Tallinn, Estonia · Registry code 17507482 · D-U-N-S 988011860</div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h3>Coaching</h3>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/#intake">2-Min Intake</a></li>
+            <li><a href="/support/">Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal &amp; Privacy</h3>
+          <ul>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Service</a></li>
+            <li><a href="/health-disclaimer/">Health Disclaimer</a></li>
+            <li><a href="/cookies/">Cookie Policy</a></li>
+            <li><a href="/legal/">Imprint</a></li>
+            <li><a href="/delete-account/">Delete Account</a></li>
+            <li><a href="/withdraw/">Withdraw from contract here</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="mailto:contact@xenomere.com">contact@xenomere.com</a></li>
+            <li><a href="/support/">Mon–Fri · Europe/Tallinn</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
-    <div class="footer-links">
-      <div class="footer-col">
-        <h4>Product</h4>
-        <a href="/">Home</a>
-        <a href="/support/">Support</a>
-        <a href="/health-disclaimer/">Health Disclaimer</a>
-      </div>
-      <div class="footer-col">
-        <h4>Legal</h4>
-        <a href="/privacy/">Privacy Policy</a>
-        <a href="/terms/">Terms of Service</a>
-        <a href="/cookies/">Cookie Policy</a>
-        <a href="/legal/">Imprint</a>
-        <a href="/delete-account/">Delete Account</a>
-      </div>
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <a href="mailto:contact@xenomere.com">contact@xenomere.com</a>
-      </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Xenomere OÜ. All rights reserved.</span>
+      <span>Lifestyle fitness &amp; nutrition coaching. Not medical care or a medical device.</span>
     </div>
-  </div>
-  <div class="footer-bottom">
-    <span>&copy; 2026 Xenomere OÜ. All rights reserved.</span>
-    <span>Not a medical device. Not medical advice.</span>
   </div>
 </footer>
 

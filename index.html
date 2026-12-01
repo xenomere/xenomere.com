@@ -2,137 +2,1395 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Xenomere — Personal Health Tracking</title>
-  <meta name="description" content="Xenomere is a personal wellness notebook. Track training, recovery, nutrition, labs, and notes. Not a medical device.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23080b10'/><text x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='18' fill='%2361d3a0'>X</text></svg>">
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#13181e">
+  <meta name="color-scheme" content="dark">
+  <title>Xenomere Coaching | Complex Body Recomposition</title>
+  <meta name="description" content="High-precision fitness and nutrition coaching for bodies standard programs fail. Deterministic training, structured nutrition, and weekly 1:1 coach adjustments inside the Xenomere iOS app.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-mono-latin-400-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/assets/config.js" defer></script>
+  <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="page-studio">
 
-<header class="site-header">
-  <div class="header-inner">
-    <a href="/" class="wordmark">Xenomere</a>
-    <button class="nav-toggle" aria-label="Menu" onclick="document.querySelector('.site-nav').classList.toggle('open')">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
-    </button>
-    <nav class="site-nav">
-      <a href="/">Product</a>
-      <a href="/support/">Support</a>
-      <a href="/privacy/">Privacy</a>
+<a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+<div id="site-status-live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+<header class="site-header site-header--studio">
+  <div class="container header-inner">
+    <a href="/" class="wordmark" aria-label="Xenomere home">
+      <span>Xenomere</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#method">Method</a>
+      <a href="#app">The App</a>
+      <a href="#results">Results</a>
+      <a href="#pricing">Pricing</a>
     </nav>
+
+    <div class="header-cta-wrap">
+      <a href="#intake" class="nav-cta">Apply — 2-Min Intake</a>
+      <button
+        id="drawer-open"
+        type="button"
+        class="drawer-open-btn"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="site-drawer"
+      >
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M3 5.5h14M3 10h14M3 14.5h14"/>
+        </svg>
+        <span>Menu</span>
+      </button>
+    </div>
   </div>
 </header>
 
+<dialog class="Drawer" id="site-drawer" aria-label="Site navigation">
+  <div class="Drawer-scroller">
+    <nav class="Drawer-sheet" aria-label="Mobile">
+      <div class="Drawer-top">
+        <span class="wordmark">Xenomere</span>
+        <button id="drawer-close" type="button" class="Drawer-close" aria-label="Close menu" autofocus>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15"/>
+          </svg>
+        </button>
+      </div>
+      <ul class="Drawer-list">
+        <li><a href="#method">Method</a></li>
+        <li><a href="#app">The App</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="/withdraw/">Withdraw from contract here</a></li>
+        <li><a href="#intake" class="drawer-cta">Apply — 2-Min Intake</a></li>
+      </ul>
+      <div class="Drawer-meta">
+        Xenomere OÜ · Tallinn, Estonia<br>
+        Lifestyle fitness &amp; nutrition coaching. Not medical care.
+      </div>
+    </nav>
+  </div>
+</dialog>
+
 <main class="site-main">
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-badge">Wellness &amp; Self-Tracking</div>
-    <h1>Track training, recovery, and the numbers you already measure.</h1>
-    <p>Xenomere is a personal wellness notebook. Log workouts and meals. Connect a wearable if you want. Keep lab results in one place. Look at trends over time.</p>
-    <div class="store-badges">
-      <a href="#" class="store-badge" aria-label="Download on the App Store">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-        App Store
-      </a>
-      <a href="#" class="store-badge" aria-label="Get it on Google Play">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199l2.302 2.302-2.302 2.302L15.396 12l2.302-2.492zM5.864 2.658L16.801 8.99l-2.302 2.303L5.864 2.658z"/></svg>
-        Google Play
-      </a>
+  <!-- 1. HERO (Direction A Verbatim + 3-Phone Floating Hardware Stack) -->
+  <section class="hero-studio">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Complex Body Recomposition · EU &amp; US</span>
+          </div>
+
+          <h1 id="main-content" class="hero-title" tabindex="-1">
+            Coaching for<br>bodies standard<br>programs fail.
+          </h1>
+
+          <p class="hero-lede">
+            Deterministic training, structured nutrition, and weekly 1:1 coach adjustments inside the Xenomere iOS app.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#intake" class="btn btn-obsidian">Apply — 2-Min Intake</a>
+
+            <div class="calibrated-ruler" aria-hidden="true">
+              <span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick major"></span>
+              <span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick major"></span>
+              <span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick major"></span>
+              <span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick major"></span>
+              <span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick needle"></span><span class="ruler-tick"></span>
+              <span class="ruler-tick major"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span>
+              <span class="ruler-tick major"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Phone Floating Hardware Stack (Lead: Home, Left: Program, Right: Progress) -->
+        <div class="hero-phone-stage" aria-label="Xenomere iOS app hardware preview">
+          <div class="hero-phone-halo" aria-hidden="true"></div>
+          <div class="hero-phone-stack">
+            <figure class="hero-phone hero-phone--left">
+              <div class="iphone-chassis">
+                <div class="iphone-screen">
+                  <img
+                    src="/assets/screens/miro-program.webp"
+                    alt="Xenomere iOS Program screen showing mesocycle calendar and scheduled training split"
+                    width="600"
+                    height="1305"
+                    decoding="async"
+                  >
+                </div>
+              </div>
+            </figure>
+
+            <figure class="hero-phone hero-phone--center">
+              <div class="iphone-chassis">
+                <div class="iphone-screen">
+                  <img
+                    src="/assets/screens/miro-home-upper.webp"
+                    alt="Xenomere iOS Home screen showing sculpted backlit obsidian anatomy map, weekly chest set targets, and calibrated session ruler"
+                    width="600"
+                    height="1305"
+                    fetchpriority="high"
+                    decoding="async"
+                  >
+                </div>
+              </div>
+            </figure>
+
+            <figure class="hero-phone hero-phone--right">
+              <div class="iphone-chassis">
+                <div class="iphone-screen">
+                  <img
+                    src="/assets/screens/miro-progress.webp"
+                    alt="Xenomere iOS Progress screen showing strength distribution curve, lift benchmarks, and muscle percentile ruler"
+                    width="600"
+                    height="1305"
+                    decoding="async"
+                  >
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Frosted Glass Summary Strip (Direction A Verbatim) -->
+      <div class="hero-summary-bar" role="region" aria-label="Coaching offer summary">
+        <span>$199 / €189 Guided</span>
+        <span class="summary-sep" aria-hidden="true">·</span>
+        <span>$399 / €379 Private</span>
+        <span class="summary-sep" aria-hidden="true">·</span>
+        <span>12-week min</span>
+        <span class="summary-sep" aria-hidden="true">·</span>
+        <span>iOS App Included</span>
+      </div>
     </div>
   </section>
 
-  <!-- Features -->
-  <section class="features">
-    <div class="feature-card">
-      <div class="feature-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 6.5h11M6.5 17.5h11M4 12h16M8 6.5V4M16 6.5V4M8 17.5v2.5M16 17.5v2.5"/></svg>
-      </div>
-      <h3>Workout Programs</h3>
-      <p>Log sessions, track load, and follow adaptive progression. Your training history, always with you.</p>
-    </div>
+  <!-- 2. SECTION 2: DIRECTION D 3-WIDGET SPATIAL BENTO ROW (Directly Below Fold) -->
+  <section class="studio-band studio-band--tight-top" aria-label="Core system, optional modules, and pricing summary">
+    <div class="container">
+      <div class="bento-grid">
+        <!-- Bento Widget 1: Always-On Core -->
+        <article class="bento-widget">
+          <div class="bento-head">
+            <h2 class="bento-title">Always-On Core</h2>
+          </div>
 
-    <div class="feature-card">
-      <div class="feature-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M12 6v6l4 2"/></svg>
-      </div>
-      <h3>Nutrition &amp; Food Database</h3>
-      <p>Log meals in seconds with a real food database — 8,000+ foods, including a full Macedonian catalogue.</p>
-    </div>
+          <ul class="bento-core-list">
+            <li class="bento-core-item">
+              <span class="bento-icon-box" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M3 8v4M5.5 6.5v7M14.5 6.5v7M17 8v4M5.5 10h9"/>
+                </svg>
+              </span>
+              <span>Deterministic Training</span>
+            </li>
+            <li class="bento-core-item">
+              <span class="bento-icon-box" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M10 5.5c2.2-1.8 5.2-.6 5.2 2.7 0 3.7-2.2 6.8-5.2 6.8s-5.2-3.1-5.2-6.8C4.8 4.9 7.8 3.7 10 5.5Z"/>
+                  <path d="M10 5.5c.2-1.4 1.1-2.4 2.4-2.8"/>
+                </svg>
+              </span>
+              <span>Structured Nutrition</span>
+            </li>
+            <li class="bento-core-item">
+              <span class="bento-icon-box" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3.5" y="4.5" width="13" height="12" rx="2.5"/>
+                  <path d="M7 3v3M13 3v3M3.5 8.5h13"/>
+                </svg>
+              </span>
+              <span>Weekly Coach Review</span>
+            </li>
+          </ul>
 
-    <div class="feature-card">
-      <div class="feature-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z"/></svg>
-      </div>
-      <h3>Wearables &amp; Apple Health</h3>
-      <p>Pull overnight HRV, sleep, and resting heart rate from Apple Health, Health Connect, or a wearable you authorise — or type them in manually.</p>
-    </div>
+          <div class="bento-ruler-wrap" aria-hidden="true">
+            <div class="calibrated-ruler calibrated-ruler--wide">
+              <span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick major"></span>
+              <span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick major"></span>
+              <span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick major"></span>
+              <span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick major"></span>
+              <span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick needle"></span>
+              <span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick major"></span>
+              <span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick"></span><span class="ruler-tick major"></span>
+            </div>
+          </div>
+        </article>
 
-    <div class="feature-card">
-      <div class="feature-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
-      </div>
-      <h3>Lab Result Tracking</h3>
-      <p>Photograph or type in marker values from any panel. Watch your trends over months and years.</p>
-    </div>
+        <!-- Bento Widget 2: 4 Optional Specialist Toggles -->
+        <article class="bento-widget">
+          <div class="bento-head">
+            <h2 class="bento-title">4 Optional Specialist Toggles</h2>
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+          </div>
 
-    <div class="feature-card">
-      <div class="feature-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
-      </div>
-      <h3>N-of-1 Experiments</h3>
-      <p>Change one thing, track what happens. Find out what actually works for you.</p>
-    </div>
+          <div class="bento-toggle-tray">
+            <div class="bento-toggle-row">
+              <span class="bento-toggle-label" id="lbl-t1">Bloating &amp; 1h Triggers</span>
+              <button type="button" class="ios-switch" role="switch" aria-checked="false" aria-labelledby="lbl-t1" data-preview-toggle="symptoms"></button>
+            </div>
+            <div class="bento-toggle-row">
+              <span class="bento-toggle-label" id="lbl-t2">Cycle</span>
+              <button type="button" class="ios-switch" role="switch" aria-checked="false" aria-labelledby="lbl-t2" data-preview-toggle="cycle"></button>
+            </div>
+            <div class="bento-toggle-row">
+              <span class="bento-toggle-label" id="lbl-t3">Regimen Log</span>
+              <button type="button" class="ios-switch" role="switch" aria-checked="false" aria-labelledby="lbl-t3" data-preview-toggle="regimen"></button>
+            </div>
+            <div class="bento-toggle-row">
+              <span class="bento-toggle-label" id="lbl-t4">Lab Timeline</span>
+              <button type="button" class="ios-switch" role="switch" aria-checked="false" aria-labelledby="lbl-t4" data-preview-toggle="labs"></button>
+            </div>
+          </div>
+          <div id="bento-toggle-status" class="bento-toggle-note">0 of 4 active · stays uncluttered unless switched on at kickoff</div>
+        </article>
 
-    <div class="feature-card">
-      <div class="feature-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <!-- Bento Widget 3: Coaching Tiers · 12-Week Min -->
+        <article class="bento-widget">
+          <div class="bento-head">
+            <h2 class="bento-title">Coaching Tiers <span class="bento-sub-inline">· 12-Week Min</span></h2>
+          </div>
+
+          <div class="bento-tiers-stack">
+            <div class="bento-tier-line">
+              <span class="bento-tier-num">$199 / €189</span>
+              <span class="bento-tier-meta">Guided</span>
+              <span class="bento-tier-total">12-wk total: $597 / €567 · 0% VAT</span>
+            </div>
+            <div class="bento-tier-line">
+              <span class="bento-tier-num">$399 / €379</span>
+              <span class="bento-tier-meta">Private · Cap 15–20</span>
+              <span class="bento-tier-total">12-wk total: $1,197 / €1,137 · 0% VAT</span>
+            </div>
+          </div>
+
+          <a href="#intake" class="btn btn-obsidian btn-full">Apply — 2-Min Intake</a>
+        </article>
       </div>
-      <h3>Guided Health Paths</h3>
-      <p>Structured check-ins and trend analysis that turn your data into clear next steps.</p>
     </div>
   </section>
 
-  <!-- Data ownership -->
-  <section class="section" style="text-align:center; max-width:640px; margin-left:auto; margin-right:auto;">
-    <div class="section-label">Your Data</div>
-    <h2>Your data stays under your account.</h2>
-    <p>Export it anytime. Delete the account from the app or from <a href="/delete-account/">xenomere.com/delete-account</a>. We do not sell personal data and we do not use health data for advertising.</p>
+  <!-- 3. THE XENOMERE iOS APP SHOWCASE (Male/Female Interactive + Sprint A Strip) -->
+  <section id="app" class="studio-band studio-band--bordered studio-band--mist">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Included With Every Coaching Tier</span>
+        </div>
+        <h2 class="section-title">One clean iOS core. Specialist modules switched on only if needed.</h2>
+        <p class="section-lede">
+          If you only want high-precision strength training and daily nutrition, your app stays uncluttered. If you deal with gut friction, cycle shifts, joint constraints, or longitudinal labs, your coach enables those exact modules at kickoff after explicit in-app consent.
+        </p>
+      </div>
+
+      <!-- Interactive Male / Female / Lower Body Home Anatomy Spotlight -->
+      <div class="app-spotlight">
+        <div class="spotlight-stage">
+          <div class="segmented-control" role="group" aria-label="Switch Home anatomy preview">
+            <button type="button" class="segmented-btn" data-screen-switch="male" aria-pressed="true">Male</button>
+            <button type="button" class="segmented-btn" data-screen-switch="female" aria-pressed="false">Female</button>
+            <button type="button" class="segmented-btn" data-screen-switch="lower" aria-pressed="false">Lower</button>
+            <button type="button" class="segmented-btn" data-screen-switch="female_glutes" aria-pressed="false">Glutes</button>
+          </div>
+
+          <div class="spotlight-phone">
+            <div class="iphone-chassis">
+              <div class="iphone-screen">
+                <img
+                  id="app-spotlight-img"
+                  src="/assets/screens/miro-home-upper.webp"
+                  alt="Xenomere iOS Home screen showing sculpted male upper-body volume map, calibrated session ruler, and weekly set targets"
+                  width="600"
+                  height="1305"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+            </div>
+          </div>
+
+          <div id="app-spotlight-caption" class="gallery-hint">Home · Male Upper Front · Weekly Set Reticle &amp; Coach Note</div>
+        </div>
+
+        <div class="spotlight-copy">
+          <h3>Every weekly decision lives in one calm instrument.</h3>
+          <p>
+            No spreadsheets, no scattered PDFs, and no noisy chat feed. Your deterministic training split, saved meals, Apple Health biometrics, and Coach Weekly Note sit on a single Home screen.
+          </p>
+          <p>
+            When a meal causes bloating or a lift bothers a joint, tap <strong>Flag for Weekly Review</strong> directly on that day. On-device lab PDF extraction keeps raw files on your iPhone while displaying your laboratory’s verbatim reference range and personal-history timeline.
+          </p>
+          <div class="spotlight-pills">
+            <span class="meta-pill">iOS 17+ Native</span>
+            <span class="meta-pill">Face ID Privacy Lock</span>
+            <span class="meta-pill">On-Device PDF OCR</span>
+            <span class="meta-pill">Two-Way Apple Health</span>
+            <span class="meta-pill">Hetzner DE (EU)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Swipeable Sprint A & Miro v2 Screen Strip -->
+      <div class="gallery-header">
+        <h3>Inside the Sprint A coaching workflow</h3>
+        <span class="gallery-hint">Swipe horizontally to inspect all screens →</span>
+      </div>
+
+      <div class="screen-strip" aria-label="Xenomere iOS Sprint A screenshots">
+        <figure class="screen-card">
+          <div class="screen-frame">
+            <img src="/assets/screens/miro-female-upper.webp" alt="Xenomere iOS Home screen displaying female upper-body anatomy map and weekly volume reticle" width="600" height="1305" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="screen-caption">
+            <div class="screen-caption-top">
+              <span class="screen-title">Female anatomy map</span>
+              <span class="screen-tag">Home · Upper</span>
+            </div>
+            <span class="screen-desc">Tailored male and female upper/lower reticles tracking weekly working sets per muscle group.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="screen-card">
+          <div class="screen-frame">
+            <img src="/assets/screens/miro-female-lower-back.webp" alt="Xenomere iOS Home screen displaying female posterior lower-body anatomy map highlighting weekly glutes volume target and Lower A session" width="600" height="1305" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="screen-caption">
+            <div class="screen-caption-top">
+              <span class="screen-title">Female glutes &amp; lower back</span>
+              <span class="screen-tag">Home · Glutes</span>
+            </div>
+            <span class="screen-desc">Dedicated posterior lower-body set tracking for glutes, hamstrings, and calves alongside Lower A programming.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="screen-card">
+          <div class="screen-frame">
+            <img src="/assets/screens/miro-home-lower.webp" alt="Xenomere iOS Home screen displaying lower-body muscle map and weekly session cadence" width="600" height="1305" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="screen-caption">
+            <div class="screen-caption-top">
+              <span class="screen-title">Lower-body volume</span>
+              <span class="screen-tag">Home · Lower</span>
+            </div>
+            <span class="screen-desc">Clear weekly lower-body set counts and joint-conscious movement swaps without clutter.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="screen-card">
+          <div class="screen-frame">
+            <img src="/assets/screens/miro-nutrition.webp" alt="Xenomere iOS Daily Fuel screen showing calorie and macro ruler, saved meals, and 1-hour post-meal check-in" width="600" height="1305" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="screen-caption">
+            <div class="screen-caption-top">
+              <span class="screen-title">Daily Fuel &amp; 1h check-in</span>
+              <span class="screen-tag">Core · Nutrition</span>
+            </div>
+            <span class="screen-desc">Calibrated macro ruler, reusable saved meals, and optional 1-hour post-meal trigger prompts.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="screen-card">
+          <div class="screen-frame">
+            <img src="/assets/screens/miro-symptoms.webp" alt="Xenomere iOS optional symptoms screen showing bloating vs. visible distention sliders and food trigger tags" width="600" height="1305" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="screen-caption">
+            <div class="screen-caption-top">
+              <span class="screen-title">Symptoms &amp; triggers</span>
+              <span class="screen-tag">Optional · Art. 9</span>
+            </div>
+            <span class="screen-desc">Bloating tracked separately from visible distention, plus food tags. Unlogged days stay blank.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="screen-card">
+          <div class="screen-frame">
+            <img src="/assets/screens/miro-labs.webp" alt="Xenomere iOS descriptive lab timeline screen showing verbatim reference ranges and clinician discussion summary export" width="600" height="1305" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="screen-caption">
+            <div class="screen-caption-top">
+              <span class="screen-title">Descriptive lab timeline</span>
+              <span class="screen-tag">Optional · On-Device</span>
+            </div>
+            <span class="screen-desc">On-device PDF text extraction, verbatim lab ranges, and editable Clinician Discussion PDF.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="screen-card">
+          <div class="screen-frame">
+            <img src="/assets/screens/miro-workout.webp" alt="Xenomere iOS Active Workout screen showing live superset logging, RIR guidance, and calibrated rest timer" width="600" height="1305" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="screen-caption">
+            <div class="screen-caption-top">
+              <span class="screen-title">Active workout controller</span>
+              <span class="screen-tag">Core · Session</span>
+            </div>
+            <span class="screen-desc">Live superset logging, plain-language RIR targets, and a calibrated rest ruler.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="app-access-strip">
+        <span><strong>Platform notice:</strong> Xenomere is a private, login-only iOS 17+ companion app included with active coaching. There is no standalone public download or non-iOS version.</span>
+        <a href="#intake" class="btn btn-obsidian">Check Eligibility</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. METHOD / WHY STANDARD PROGRAMS FAIL -->
+  <section id="method" class="studio-band studio-band--bordered">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>The Coaching Method</span>
+        </div>
+        <h2 class="section-title">Why generic templates stall on complex bodies.</h2>
+        <p class="section-lede">
+          Every Xenomere client runs a concrete strength program and structured nutrition plan. The difference is adjusting those two levers against the real-world friction points that break rigid spreadsheets.
+        </p>
+      </div>
+
+      <div class="method-grid">
+        <ul class="friction-list">
+          <li>
+            <h3>Unpredictable post-meal bloating and food friction</h3>
+            <p>Cutting calories harder while half your meals trigger visible distention ruins consistency. Tracking bloating separately from visible distention and tagging 1-hour post-meal responses surfaces patterns your coach can act on.</p>
+          </li>
+          <li>
+            <h3>Cycle and PCOS-related swings in output and appetite</h3>
+            <p>Flat weekly expectations punish predictable luteal-phase shifts in water retention, sleep, and hunger. Cycle-aware logging keeps normal scale noise from causing panic calorie drops.</p>
+          </li>
+          <li>
+            <h3>Joint constraints, hypermobility, or post-clearance return to lifting</h3>
+            <p>Knee, neck, shoulder, or back limits derail generic barbell templates within three weeks. Joint-conscious exercise substitutions (following physician or physio clearance) keep training progression steady.</p>
+          </li>
+          <li>
+            <h3>Scattered personal logs nobody reads beside your training</h3>
+            <p>Supplements, clinician-prescribed schedules, and past blood panels sit in separate folders while workouts sit in another app. Putting personal logs on one timeline gives your weekly review real context.</p>
+          </li>
+        </ul>
+
+        <div class="loop-ledger">
+          <div class="loop-ledger-title">How Weekly Execution Works (12-Week Minimum)</div>
+          <ol class="loop-steps">
+            <li class="loop-step">
+              <span class="loop-num">01</span>
+              <div>
+                <h3>30-Minute Kickoff Call</h3>
+                <p>We review training history, daily logistics, and friction points. Your coach builds your deterministic program, sets initial macro targets, and enables only the 0 to 4 optional tracking modules you choose.</p>
+              </div>
+            </li>
+            <li class="loop-step">
+              <span class="loop-num">02</span>
+              <div>
+                <h3>Daily Execution in Xenomere iOS</h3>
+                <p>Log workouts with clear RIR targets and daily meals in one calm interface. If a meal triggers bloating or a movement feels off, tap <strong>Flag for Weekly Review</strong> directly on that day.</p>
+              </div>
+            </li>
+            <li class="loop-step">
+              <span class="loop-num">03</span>
+              <div>
+                <h3>Structured Weekly Coach Review</h3>
+                <p>Each week, your coach audits session adherence, scale and waist trends, flagged days, and active modules. Updated targets and a concise weekly coaching note land straight on your Home screen.</p>
+              </div>
+            </li>
+            <li class="loop-step">
+              <span class="loop-num">04</span>
+              <div>
+                <h3>Compounding Adjustments Over 12+ Weeks</h3>
+                <p>No reactive daily panic tweaks and no 24/7 chat noise. Decisions follow recorded trends across multi-week blocks, with Private clients adding bi-weekly calls and doctor-visit summary prep.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FOUNDER CREDIBILITY & EXAMPLE COACHING PROFILES (W-6 COMPLIANT) -->
+  <section id="results" class="studio-band studio-band--bordered studio-band--mist">
+    <div class="container">
+      <div class="founder-block">
+        <div class="founder-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Founder &amp; Practice Background</span>
+          </div>
+          <h2 class="section-title">12+ years coaching real people in a booked-out studio.</h2>
+          <p>
+            Before opening online EU and US enrollment through Xenomere OÜ, I spent over twelve years running a full-capacity flagship training studio and coaching hybrid clients through body recomposition, stubborn fat-loss stalls, recurring bloating, cycle-linked plateaus, and post-clearance joint-friendly strength training.
+          </p>
+          <p>
+            Most coaching rosters degrade past 25 clients because client context is scattered across spreadsheets, PDFs, and chats. Xenomere turns the exact weekly decision process from that studio into one focused iOS workflow, so your coach spends time on real programming and nutrition calls.
+          </p>
+        </div>
+
+        <div class="founder-facts" aria-label="Practice credentials">
+          <div class="founder-fact">
+            <span class="founder-fact-label">In-person studio tenure</span>
+            <span class="founder-fact-val">12+ years</span>
+          </div>
+          <div class="founder-fact">
+            <span class="founder-fact-label">Primary specialty</span>
+            <span class="founder-fact-val">Complex recomposition</span>
+          </div>
+          <div class="founder-fact">
+            <span class="founder-fact-label">Private tier roster cap</span>
+            <span class="founder-fact-val">15–20 active clients</span>
+          </div>
+          <div class="founder-fact">
+            <span class="founder-fact-label">Operating entity</span>
+            <span class="founder-fact-val">Xenomere OÜ (Estonia)</span>
+          </div>
+          <div class="founder-fact">
+            <span class="founder-fact-label">Hosting &amp; privacy</span>
+            <span class="founder-fact-val">Hetzner DE · GDPR Art. 9</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cases-header">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Example Coaching Profiles</span>
+          </div>
+          <h2 class="section-title">How we structure complex 12-week blocks</h2>
+        </div>
+        <div class="cases-note">Cohort 1 audited metrics publishing after week 12</div>
+      </div>
+
+      <div class="cases-grid">
+        <article class="case-card">
+          <div class="case-top">
+            <span class="case-id">PROFILE 01</span>
+            <span class="case-status">Cohort 1 Pending</span>
+          </div>
+          <h3>Stubborn Fat-Loss Plateau + Post-Meal Bloating</h3>
+          <p class="case-summary">Core training and protein floor paired with bloating vs. distention logging and 1-hour post-meal trigger tags.</p>
+          <div class="case-metrics">
+            <div>
+              <div class="case-metric-label">Window</div>
+              <div class="case-metric-val">12–16 wks (—)</div>
+            </div>
+            <div>
+              <div class="case-metric-label">Waist / Scale</div>
+              <div class="case-metric-val">— cm / — kg</div>
+            </div>
+            <div>
+              <div class="case-metric-label">Adherence</div>
+              <div class="case-metric-val">— % sessions</div>
+            </div>
+            <div>
+              <div class="case-metric-label">Toggles</div>
+              <div class="case-metric-val">Symptoms + 1h</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-top">
+            <span class="case-id">PROFILE 02</span>
+            <span class="case-status">Cohort 1 Pending</span>
+          </div>
+          <h3>Post-Clearance Joint-Friendly Strength + Recomposition</h3>
+          <p class="case-summary">Joint-conscious lower-body exercise substitutions (following physician/physio clearance) with structured calorie pacing.</p>
+          <div class="case-metrics">
+            <div>
+              <div class="case-metric-label">Window</div>
+              <div class="case-metric-val">12–24 wks (—)</div>
+            </div>
+            <div>
+              <div class="case-metric-label">Adherence</div>
+              <div class="case-metric-val">— % sessions</div>
+            </div>
+            <div>
+              <div class="case-metric-label">Strength</div>
+              <div class="case-metric-val">+ — % lift gain</div>
+            </div>
+            <div>
+              <div class="case-metric-label">Toggles</div>
+              <div class="case-metric-val">Core + Comfort Log</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-top">
+            <span class="case-id">PROFILE 03</span>
+            <span class="case-status">Cohort 1 Pending</span>
+          </div>
+          <h3>Cycle-Linked Plateaus + Sustainable Deficit</h3>
+          <p class="case-summary">Four-week rolling trend evaluation alongside cycle-aware macro pacing and consistent resistance volume.</p>
+          <div class="case-metrics">
+            <div>
+              <div class="case-metric-label">Window</div>
+              <div class="case-metric-val">16 wks (—)</div>
+            </div>
+            <div>
+              <div class="case-metric-label">Waist / Scale</div>
+              <div class="case-metric-val">— cm / — kg</div>
+            </div>
+            <div>
+              <div class="case-metric-label">Protein Avg</div>
+              <div class="case-metric-val">— g / day</div>
+            </div>
+            <div>
+              <div class="case-metric-label">Toggles</div>
+              <div class="case-metric-val">Cycle + Triggers</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-top">
+            <span class="case-id">PROFILE 04</span>
+            <span class="case-status">Cohort 1 Pending</span>
+          </div>
+          <h3>Joint Stability Focus + Lean Mass Progression</h3>
+          <p class="case-summary">Stability-first exercise selection inside the Gym Controller with weekly RIR and fatigue calibration.</p>
+          <div class="case-metrics">
+            <div>
+              <div class="case-metric-label">Window</div>
+              <div class="case-metric-val">12–16 wks (—)</div>
+            </div>
+            <div>
+              <div class="case-metric-label">Adherence</div>
+              <div class="case-metric-val">— % sessions</div>
+            </div>
+            <div>
+              <div class="case-metric-label">Strength</div>
+              <div class="case-metric-val">+ — % lift gain</div>
+            </div>
+            <div>
+              <div class="case-metric-label">Toggles</div>
+              <div class="case-metric-val">Symptoms + Cycle</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-top">
+            <span class="case-id">PROFILE 05</span>
+            <span class="case-status">Cohort 1 Pending</span>
+          </div>
+          <h3>High-Stress Schedule + Gut-Brain Friction</h3>
+          <p class="case-summary">Compact three-day training split paired with evening sleep/stress notes and simplified meal templates.</p>
+          <div class="case-metrics">
+            <div>
+              <div class="case-metric-label">Window</div>
+              <div class="case-metric-val">12 wks (—)</div>
+            </div>
+            <div>
+              <div class="case-metric-label">Waist / Scale</div>
+              <div class="case-metric-val">— cm / — kg</div>
+            </div>
+            <div>
+              <div class="case-metric-label">Sleep Avg</div>
+              <div class="case-metric-val">— hrs / night</div>
+            </div>
+            <div>
+              <div class="case-metric-label">Toggles</div>
+              <div class="case-metric-val">Symptoms + Regimen</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-top">
+            <span class="case-id">PROFILE 06</span>
+            <span class="case-status">Cohort 1 Pending</span>
+          </div>
+          <h3>Clean Body Recomposition (Core Only)</h3>
+          <p class="case-summary">Zero optional toggles enabled. Pure deterministic progression, macro adherence, and weekly coach recalibration.</p>
+          <div class="case-metrics">
+            <div>
+              <div class="case-metric-label">Window</div>
+              <div class="case-metric-val">12 wks (—)</div>
+            </div>
+            <div>
+              <div class="case-metric-label">Waist / Scale</div>
+              <div class="case-metric-val">— cm / — kg</div>
+            </div>
+            <div>
+              <div class="case-metric-label">Key Lifts</div>
+              <div class="case-metric-val">+ — % e1RM</div>
+            </div>
+            <div>
+              <div class="case-metric-label">Toggles</div>
+              <div class="case-metric-val">Core Only (0)</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="cases-disclaimer">
+        Individual results vary; verified client metrics are published only from audited records with written client release.
+      </p>
+    </div>
+  </section>
+
+  <!-- 6. TRANSPARENT 2-TIER EU/US PRICING (W-2 & W-3 COMPLIANT) -->
+  <section id="pricing" class="studio-band studio-band--bordered">
+    <div class="container">
+      <div class="pricing-top">
+        <div class="section-head" style="margin-bottom:0;">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Transparent EU &amp; US Tiers</span>
+          </div>
+          <h2 class="section-title">Two coaching tiers. 12-week minimum.</h2>
+          <p class="section-lede">
+            Every enrollment includes the Xenomere iOS app, a 30-minute kickoff call, and weekly coach adjustments. All prices below are final prices (0% VAT; Xenomere OÜ is not VAT-registered).
+          </p>
+        </div>
+
+        <div class="currency-switch" role="group" aria-label="Display currency">
+          <button type="button" class="currency-btn" data-currency-btn="USD" aria-pressed="true">USD ($)</button>
+          <button type="button" class="currency-btn" data-currency-btn="EUR" aria-pressed="false">EUR (€)</button>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Tier 1: Guided -->
+        <article class="tier-card">
+          <div class="tier-header">
+            <h3 class="tier-name">Guided</h3>
+            <span class="tier-badge">Core Coaching</span>
+          </div>
+          <div class="tier-price-row">
+            <span class="tier-price" data-price-usd="$199" data-price-eur="€189">$199</span>
+            <span class="tier-cadence">/ month</span>
+          </div>
+          <div
+            class="tier-alt-price"
+            data-alt-usd="€189 / mo in EU · 12-week min ($597 / €567 total) · Final price (0% VAT)"
+            data-alt-eur="$199 / mo in US · 12-week min (€567 / $597 total) · Final price (0% VAT)"
+          >
+            €189 / mo in EU · 12-week min ($597 / €567 total) · Final price (0% VAT)
+          </div>
+          <p class="tier-desc">
+            Structured async coaching for self-directed clients who want precise programming, nutrition targets, and weekly coach adjustments without recurring video calls.
+          </p>
+          <ul class="tier-features">
+            <li>
+              <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
+              <span><strong>Xenomere iOS app included</strong> (Fitness + Nutrition Core + 0 to 4 optional specialist toggles)</span>
+            </li>
+            <li>
+              <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
+              <span><strong>30-minute 1:1 kickoff call</strong> to lock training split, macros, and optional tracking modules</span>
+            </li>
+            <li>
+              <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
+              <span><strong>Weekly async coach review</strong> of training logs, nutrition, trends, and flagged days</span>
+            </li>
+            <li>
+              <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
+              <span><strong>Coach Weekly Note + live target updates</strong> pushed directly to your Home screen</span>
+            </li>
+          </ul>
+          <a href="#intake" class="btn btn-glass" data-select-tier="GUIDED">Apply for Guided</a>
+        </article>
+
+        <!-- Tier 2: Private -->
+        <article class="tier-card tier-card--featured">
+          <div class="tier-header">
+            <h3 class="tier-name">Private</h3>
+            <span class="tier-badge">Capped · 15–20 Clients</span>
+          </div>
+          <div class="tier-price-row">
+            <span class="tier-price" data-price-usd="$399" data-price-eur="€379">$399</span>
+            <span class="tier-cadence">/ month</span>
+          </div>
+          <div
+            class="tier-alt-price"
+            data-alt-usd="€379 / mo in EU · 12-week min ($1,197 / €1,137 total) · Final price (0% VAT)"
+            data-alt-eur="$399 / mo in US · 12-week min (€1,137 / $1,197 total) · Final price (0% VAT)"
+          >
+            €379 / mo in EU · 12-week min ($1,197 / €1,137 total) · Final price (0% VAT)
+          </div>
+          <p class="tier-desc">
+            High-touch coaching for complex recomposition, joint-conscious progressions, or busy schedules requiring regular live check-ins, weekday logistics access, and doctor-visit summary prep.
+          </p>
+          <ul class="tier-features">
+            <li>
+              <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
+              <span><strong>Everything in Guided</strong> (Xenomere iOS app, kickoff call, weekly async review, and updates)</span>
+            </li>
+            <li>
+              <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
+              <span><strong>Bi-weekly 25-minute 1:1 live video call</strong> to review lifts, travel, nutrition, and pattern logs</span>
+            </li>
+            <li>
+              <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
+              <span><strong>Mon–Fri WhatsApp channel for scheduling &amp; logistics</strong> (24–48h Europe/Tallinn target; health logs stay inside Xenomere iOS)</span>
+            </li>
+            <li>
+              <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
+              <span><strong>Doctor-visit summary prep</strong> using your neutral timeline and editable Clinician Discussion PDF</span>
+            </li>
+          </ul>
+          <a href="#intake" class="btn btn-platinum" data-select-tier="PRIVATE">Apply for Private</a>
+        </article>
+      </div>
+
+      <div class="pricing-footnote">
+        <span><strong>Web-only EU Stripe billing:</strong> Billed via Stripe Payments Europe through Xenomere OÜ (Estonia). Zero in-app checkout inside iOS. 14-day EU statutory withdrawal right applies.</span>
+        <span><a href="/terms/">Billing &amp; 12-week terms</a> · <a href="/withdraw/">Withdraw from contract here</a> · <a href="/health-disclaimer/">Non-medical scope</a></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. INTERACTIVE 2-MINUTE INTAKE & COMPLIANCE GATE (W-1 ZERO ART. 9 TRANSMITTED) -->
+  <section id="intake" class="studio-band studio-band--bordered studio-band--mist">
+    <div class="container">
+      <div class="section-head" style="margin-inline:auto; max-width:48rem;">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Step 1 · Qualification &amp; Scope Check</span>
+        </div>
+        <h2 class="section-title">2-Minute Coaching Intake</h2>
+        <p class="section-lede">
+          Complete six short questions to confirm scope and iOS fit before unlocking the 15-minute fit call and EU Stripe enrollment step.
+        </p>
+      </div>
+
+      <div class="intake-shell">
+        <div id="intake-form-wrap">
+          <div class="intake-progress-head">
+            <span id="intake-step-counter" class="intake-step-counter">Question 01 / 06</span>
+            <span class="intake-time-note">~2 min · No card required</span>
+          </div>
+          <progress id="intake-progress" class="intake-progress" value="1" max="6"></progress>
+
+          <form id="intake-form" aria-labelledby="intake-heading" novalidate>
+            <h3 id="intake-heading" class="visually-hidden">Xenomere 6-question coaching intake</h3>
+
+            <!-- Q1: Primary Goal -->
+            <fieldset class="intake-fieldset" data-intake-step="1" data-step-type="radio" data-field-name="goal">
+              <legend class="intake-legend" tabindex="-1">1. What is your primary goal over the next 12 to 24 weeks?</legend>
+              <p class="intake-hint">Pick the single outcome that matters most right now.</p>
+              <div class="option-stack">
+                <div class="option-item">
+                  <input class="option-input visually-hidden" type="radio" id="goal-recomp" name="goal" value="body_recomposition" required>
+                  <label class="option-label" for="goal-recomp">
+                    <span class="option-indicator" aria-hidden="true"></span>
+                    <span>
+                      <span class="option-title">Complex body recomposition</span>
+                      <span class="option-sub">Drop body fat while maintaining or building lean muscle and strength.</span>
+                    </span>
+                  </label>
+                </div>
+                <div class="option-item">
+                  <input class="option-input visually-hidden" type="radio" id="goal-plateau" name="goal" value="plateau_fat_loss">
+                  <label class="option-label" for="goal-plateau">
+                    <span class="option-indicator" aria-hidden="true"></span>
+                    <span>
+                      <span class="option-title">Break a stubborn fat-loss plateau</span>
+                      <span class="option-sub">You train and watch food intake, yet waist and scale trends stopped moving.</span>
+                    </span>
+                  </label>
+                </div>
+                <div class="option-item">
+                  <input class="option-input visually-hidden" type="radio" id="goal-strength" name="goal" value="strength_muscle">
+                  <label class="option-label" for="goal-strength">
+                    <span class="option-indicator" aria-hidden="true"></span>
+                    <span>
+                      <span class="option-title">Structured strength and lean muscle gain</span>
+                      <span class="option-sub">Deterministic lifting progression paired with controlled nutrition surplus.</span>
+                    </span>
+                  </label>
+                </div>
+                <div class="option-item">
+                  <input class="option-input visually-hidden" type="radio" id="goal-joint" name="goal" value="joint_friendly_return">
+                  <label class="option-label" for="goal-joint">
+                    <span class="option-indicator" aria-hidden="true"></span>
+                    <span>
+                      <span class="option-title">Return to consistent lifting with joint-conscious adjustments</span>
+                      <span class="option-sub">Post-clearance strength and body composition around knee, neck, back, or mobility limits.</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Q2: Training History & Platform -->
+            <fieldset class="intake-fieldset" data-intake-step="2" data-step-type="radio" data-field-name="training_history" hidden>
+              <legend class="intake-legend" tabindex="-1">2. What is your current training background and phone setup?</legend>
+              <p class="intake-hint">The companion app runs natively on iPhone (iOS 17+) and is included with coaching.</p>
+              <div class="option-stack">
+                <div class="option-item">
+                  <input class="option-input visually-hidden" type="radio" id="hist-exp" name="training_history" value="consistent_ios" required>
+                  <label class="option-label" for="hist-exp">
+                    <span class="option-indicator" aria-hidden="true"></span>
+                    <span>
+                      <span class="option-title">Consistent lifter (1+ years) · I use an iPhone</span>
+                      <span class="option-sub">Comfortable with basic gym equipment and ready for RIR-guided progression.</span>
+                    </span>
+                  </label>
+                </div>
+                <div class="option-item">
+                  <input class="option-input visually-hidden" type="radio" id="hist-return" name="training_history" value="returning_ios">
+                  <label class="option-label" for="hist-return">
+                    <span class="option-indicator" aria-hidden="true"></span>
+                    <span>
+                      <span class="option-title">Returning after time off (post-clearance) · I use an iPhone</span>
+                      <span class="option-sub">Have trained before and need a structured, joint-friendly ramp back up.</span>
+                    </span>
+                  </label>
+                </div>
+                <div class="option-item">
+                  <input class="option-input visually-hidden" type="radio" id="hist-begin" name="training_history" value="beginner_ios">
+                  <label class="option-label" for="hist-begin">
+                    <span class="option-indicator" aria-hidden="true"></span>
+                    <span>
+                      <span class="option-title">New to structured lifting · I use an iPhone</span>
+                      <span class="option-sub">Ready to train 2 to 4 days per week with clear exercise progression.</span>
+                    </span>
+                  </label>
+                </div>
+                <div class="option-item">
+                  <input class="option-input visually-hidden" type="radio" id="hist-no-ios" name="training_history" value="no_iphone">
+                  <label class="option-label" for="hist-no-ios">
+                    <span class="option-indicator" aria-hidden="true"></span>
+                    <span>
+                      <span class="option-title">I do not use an iPhone</span>
+                      <span class="option-sub">Check platform availability before proceeding.</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Q3: Browser-Local Friction Preview (W-1: NEVER transmitted off-device) -->
+            <fieldset class="intake-fieldset" data-intake-step="3" data-step-type="checkbox" data-field-name="frictions" hidden>
+              <legend class="intake-legend" tabindex="-1">3. Which friction points complicate standard plans for you?</legend>
+              <p class="intake-hint">Browser-local preview only: these selections stay inside your browser to preview optional kickoff toggles and are never transmitted or stored by this website.</p>
+              <div class="option-stack">
+                <div class="option-item">
+                  <input class="option-input visually-hidden" type="checkbox" id="fric-gut" name="frictions" value="bloating_triggers">
+                  <label class="option-label" for="fric-gut">
+                    <span class="option-indicator option-indicator--checkbox" aria-hidden="true"></span>
+                    <span>
+                      <span class="option-title">Post-meal bloating, visible distention, or food-trigger unpredictability</span>
+                      <span class="option-sub">Pairs meal logging with 1-hour post-meal check-ins and food-group tags.</span>
+                    </span>
+                  </label>
+                </div>
+                <div class="option-item">
+                  <input class="option-input visually-hidden" type="checkbox" id="fric-cycle" name="frictions" value="cycle_pcos">
+                  <label class="option-label" for="fric-cycle">
+                    <span class="option-indicator option-indicator--checkbox" aria-hidden="true"></span>
+                    <span>
+                      <span class="option-title">Cycle-related swings, PCOS lifestyle friction, or hormonal plateaus</span>
+                      <span class="option-sub">Adds cycle visibility alongside multi-week trend analysis.</span>
+                    </span>
+                  </label>
+                </div>
+                <div class="option-item">
+                  <input class="option-input visually-hidden" type="checkbox" id="fric-joint" name="frictions" value="joint_limits">
+                  <label class="option-label" for="fric-joint">
+                    <span class="option-indicator option-indicator--checkbox" aria-hidden="true"></span>
+                    <span>
+                      <span class="option-title">Knee, neck, back, or joint movement limits (post-clearance)</span>
+                      <span class="option-sub">Adds joint-conscious movement substitutions and optional comfort tracking.</span>
+                    </span>
+                  </label>
+                </div>
+                <div class="option-item">
+                  <input class="option-input visually-hidden" type="checkbox" id="fric-plateau" name="frictions" value="adherence_plateau">
+                  <label class="option-label" for="fric-plateau">
+                    <span class="option-indicator option-indicator--checkbox" aria-hidden="true"></span>
+                    <span>
+                      <span class="option-title">Busy travel/work schedule or stalled weight and strength trends</span>
+                      <span class="option-sub">Focused macro accountability and weekly coach adjustments.</span>
+                    </span>
+                  </label>
+                </div>
+                <div class="option-item">
+                  <input class="option-input visually-hidden" type="checkbox" id="fric-none" name="frictions" value="clean_core_only">
+                  <label class="option-label" for="fric-none">
+                    <span class="option-indicator option-indicator--checkbox" aria-hidden="true"></span>
+                    <span>
+                      <span class="option-title">None of the above: clean fitness and nutrition structure only</span>
+                      <span class="option-sub">Keeps all optional modules switched off.</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Q4: 12-Week Commitment & Tier Preference -->
+            <fieldset class="intake-fieldset" data-intake-step="4" data-step-type="radio" data-field-name="commitment_tier" hidden>
+              <legend class="intake-legend" tabindex="-1">4. Are you ready for a 12-week minimum coaching commitment?</legend>
+              <p class="intake-hint">Both tiers require 12 weeks so weekly adjustments reflect real multi-week trends. Final prices include 0% VAT.</p>
+              <div class="option-stack">
+                <div class="option-item">
+                  <input class="option-input visually-hidden" type="radio" id="tier-guided" name="commitment_tier" value="GUIDED" required>
+                  <label class="option-label" for="tier-guided">
+                    <span class="option-indicator" aria-hidden="true"></span>
+                    <span>
+                      <span class="option-title">Yes: Guided ($199 / €189 mo · $597 / €567 12-week total)</span>
+                      <span class="option-sub">Xenomere iOS app, kickoff call, and weekly async review with updates.</span>
+                    </span>
+                  </label>
+                </div>
+                <div class="option-item">
+                  <input class="option-input visually-hidden" type="radio" id="tier-private" name="commitment_tier" value="PRIVATE">
+                  <label class="option-label" for="tier-private">
+                    <span class="option-indicator" aria-hidden="true"></span>
+                    <span>
+                      <span class="option-title">Yes: Private ($399 / €379 mo · $1,197 / €1,137 12-week total)</span>
+                      <span class="option-sub">Adds bi-weekly 25-min calls, weekday WhatsApp logistics channel, and doctor-visit prep.</span>
+                    </span>
+                  </label>
+                </div>
+                <div class="option-item">
+                  <input class="option-input visually-hidden" type="radio" id="tier-undecided" name="commitment_tier" value="UNDECIDED">
+                  <label class="option-label" for="tier-undecided">
+                    <span class="option-indicator" aria-hidden="true"></span>
+                    <span>
+                      <span class="option-title">Yes: ready for 12 weeks, help me pick Guided vs. Private on the fit call</span>
+                      <span class="option-sub">We will match the tier to your support needs in 15 minutes.</span>
+                    </span>
+                  </label>
+                </div>
+                <div class="option-item">
+                  <input class="option-input visually-hidden" type="radio" id="tier-not-ready" name="commitment_tier" value="not_ready">
+                  <label class="option-label" for="tier-not-ready">
+                    <span class="option-indicator" aria-hidden="true"></span>
+                    <span>
+                      <span class="option-title">No: I am not ready for a 12-week commitment right now</span>
+                      <span class="option-sub">Looking for a one-off plan or short-term trial instead.</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Q5: Physician Care & Non-Urgent Boundary Acknowledgment -->
+            <fieldset class="intake-fieldset" data-intake-step="5" data-step-type="radio" data-field-name="physician_ack" hidden>
+              <legend class="intake-legend" tabindex="-1">5. Physician care and non-urgent communication acknowledgment</legend>
+              <p class="intake-hint">Xenomere is lifestyle coaching alongside your physician. Coaching channels are never monitored for emergencies.</p>
+              <div class="option-stack">
+                <div class="option-item">
+                  <input class="option-input visually-hidden" type="radio" id="phys-yes" name="physician_ack" value="acknowledged" required>
+                  <label class="option-label" for="phys-yes">
+                    <span class="option-indicator" aria-hidden="true"></span>
+                    <span>
+                      <span class="option-title">I understand and confirm</span>
+                      <span class="option-sub">I have (or will consult) a licensed physician for any medical care, and I understand Xenomere is non-urgent lifestyle coaching, never emergency support.</span>
+                    </span>
+                  </label>
+                </div>
+                <div class="option-item">
+                  <input class="option-input visually-hidden" type="radio" id="phys-no" name="physician_ack" value="needs_medical_supervision">
+                  <label class="option-label" for="phys-no">
+                    <span class="option-indicator" aria-hidden="true"></span>
+                    <span>
+                      <span class="option-title">I need medical supervision or urgent symptom monitoring</span>
+                      <span class="option-sub">I am looking for a clinician to oversee an active medical condition or urgent symptoms.</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Q6: Scope Verification + Contact Details + GDPR Art. 13 Notice -->
+            <fieldset class="intake-fieldset" data-intake-step="6" data-step-type="final" hidden>
+              <legend class="intake-legend" tabindex="-1">6. Confirm your coaching scope and contact details</legend>
+              <p class="intake-hint">We strictly separate lifestyle coaching from clinical practice and regulated substances.</p>
+
+              <div class="option-stack">
+                <div class="option-item">
+                  <input class="option-input visually-hidden" type="radio" id="scope-ok" name="scope" value="lifestyle_coaching" required>
+                  <label class="option-label" for="scope-ok">
+                    <span class="option-indicator" aria-hidden="true"></span>
+                    <span>
+                      <span class="option-title">Structured fitness, nutrition, and lifestyle coaching</span>
+                      <span class="option-sub">Strength programming, nutrition targets, habit tracking, and personal logs alongside my physician.</span>
+                    </span>
+                  </label>
+                </div>
+                <div class="option-item">
+                  <input class="option-input visually-hidden" type="radio" id="scope-clinical" name="scope" value="clinical_mnt">
+                  <label class="option-label" for="scope-clinical">
+                    <span class="option-indicator" aria-hidden="true"></span>
+                    <span>
+                      <span class="option-title">Clinical evaluation, medical care, or Medical Nutrition Therapy (MNT)</span>
+                      <span class="option-sub">Clinical interpretation of blood work or disease-specific clinical protocols.</span>
+                    </span>
+                  </label>
+                </div>
+                <div class="option-item">
+                  <input class="option-input visually-hidden" type="radio" id="scope-substances" name="scope" value="unapproved_protocols">
+                  <label class="option-label" for="scope-substances">
+                    <span class="option-indicator" aria-hidden="true"></span>
+                    <span>
+                      <span class="option-title">Prescription, enhancement, or unapproved compound protocols</span>
+                      <span class="option-sub">Dosing guidance, sourcing, or cycling protocols for regulated or unapproved agents.</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="contact-grid">
+                <div class="field">
+                  <label for="applicant-name">Full name <span aria-hidden="true">*</span></label>
+                  <input type="text" id="applicant-name" name="full_name" autocomplete="name" maxlength="100" enterkeyhint="next" required>
+                </div>
+                <div class="field">
+                  <label for="applicant-email">Email address <span aria-hidden="true">*</span></label>
+                  <input type="email" id="applicant-email" name="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" required>
+                </div>
+                <div class="field field--full">
+                  <span class="field-helper" id="currency-help">Billing currency preference</span>
+                  <div class="currency-inline-group">
+                    <label class="currency-inline-opt">
+                      <input type="radio" name="currency" value="USD" checked>
+                      <span>USD ($199 / $399 mo)</span>
+                    </label>
+                    <label class="currency-inline-opt">
+                      <input type="radio" name="currency" value="EUR">
+                      <span>EUR (€189 / €379 mo)</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="field field--full">
+                  <label for="applicant-notes">Optional local scope check (browser-only, never transmitted)</label>
+                  <span id="notes-help" class="field-helper">Checked locally inside your browser to confirm scope before scheduling. Never sent in emails or stored by this site.</span>
+                  <textarea id="applicant-notes" name="notes" maxlength="400" rows="2" aria-describedby="notes-help"></textarea>
+                </div>
+                <div class="field field--full">
+                  <div class="privacy-micro-box">
+                    <strong>Privacy notice (GDPR Art. 13):</strong> Controller: Xenomere OÜ (Tallinn, Estonia, reg. 17507482). Your name, email, and tier preference are processed under GDPR Art. 6(1)(b) (pre-contractual steps at your request) to schedule your fit call. Providing name and email is required to schedule. Your Step 3 friction selections and Step 6 scope check stay strictly in your browser and are <strong>never transmitted or stored</strong> by this website (zero Art. 9 health data collected here). Read our <a href="/privacy/">Privacy Policy</a> and <a href="/health-disclaimer/">Health Disclaimer</a>.
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <div id="intake-error" class="form-error" role="alert" hidden>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="flex-shrink:0; margin-top:2px;">
+                <circle cx="10" cy="10" r="8"/>
+                <path d="M10 6v4.5M10 13.75h.01"/>
+              </svg>
+              <span id="intake-error-text"></span>
+            </div>
+
+            <div class="intake-nav">
+              <button id="intake-back" type="button" class="btn btn-glass" enterkeyhint="previous" hidden>Back</button>
+              <div class="intake-nav-right">
+                <button id="intake-next" type="button" class="btn btn-obsidian" enterkeyhint="next">Continue</button>
+                <button id="intake-submit" type="submit" class="btn btn-platinum" enterkeyhint="done" hidden>Complete Scope Check</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- OUTCOME A: QUALIFIED (Hidden until all 6 questions & compliance gate pass) -->
+        <div id="outcome-qualified" class="outcome-card" hidden>
+          <div class="outcome-banner outcome-banner--ok">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
+            <span>Scope Confirmed · Qualified for Next Step</span>
+          </div>
+          <h3 class="outcome-title" tabindex="-1">You are a fit for a 15-minute coaching call.</h3>
+          <p class="outcome-copy">
+            Book a short 15-minute call to walk through your training week, confirm Guided vs. Private, and decide which optional modules belong on your Home screen. Already spoke with Drenko? Go straight to EU Stripe 12-week enrollment below.
+          </p>
+
+          <div class="outcome-summary">
+            <div class="outcome-summary-row">
+              <span class="outcome-summary-label">Selected tier</span>
+              <span class="outcome-summary-val" id="sum-tier">Guided Coaching</span>
+            </div>
+            <div class="outcome-summary-row">
+              <span class="outcome-summary-label">Billing terms</span>
+              <span class="outcome-summary-val mono" id="sum-price">$199 / mo · 12-week min ($597 total · 0% VAT)</span>
+            </div>
+            <div class="outcome-summary-row">
+              <span class="outcome-summary-label">Kickoff preview (browser-only, not sent)</span>
+              <span class="outcome-summary-val" id="sum-modules">Clean Fitness + Nutrition Core</span>
+            </div>
+            <div class="outcome-summary-row">
+              <span class="outcome-summary-label">Intake reference</span>
+              <span class="outcome-summary-val mono" id="sum-ref">—</span>
+            </div>
+          </div>
+
+          <div class="outcome-actions">
+            <a id="qualified-book-btn" class="btn btn-platinum" href="/support/">Book 15-Minute Fit Call</a>
+            <a id="qualified-checkout-btn" class="btn btn-glass" href="/support/">Proceed to EU Stripe Checkout</a>
+          </div>
+
+          <div id="checkout-preview-notice" class="outcome-notice" hidden>
+            <strong>Enrollment links activating shortly:</strong> Live EU Stripe Checkout Links and instant Cal.com EU booking are finishing Cohort 1 setup. Clicking either button above opens a pre-filled request straight to <strong>contact@xenomere.com</strong> containing only your name, email, tier preference, and reference ID (zero health details).
+          </div>
+
+          <div class="outcome-reset">
+            <span>After Stripe checkout completes, your Xenomere iOS account is provisioned automatically.</span>
+            <button type="button" class="btn btn-ghost-dark" data-intake-restart>Edit answers</button>
+          </div>
+        </div>
+
+        <!-- OUTCOME B: OUT-OF-SCOPE / SPEAK WITH YOUR PHYSICIAN -->
+        <div id="outcome-out-of-scope" class="outcome-card" hidden>
+          <div class="outcome-banner outcome-banner--scope">
+            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <circle cx="10" cy="10" r="8"/>
+              <path d="M10 6v4.5M10 13.75h.01"/>
+            </svg>
+            <span>Out of Scope · Speak With Your Physician</span>
+          </div>
+          <h3 class="outcome-title" tabindex="-1">Xenomere is not the right service for this request.</h3>
+          <p id="out-of-scope-reason" class="outcome-copy"></p>
+          <p class="outcome-copy">
+            Please work directly with a licensed physician, specialist, or registered dietitian for clinical care. If you are experiencing severe or urgent symptoms, contact your local emergency services immediately (112 in the EU, 911 in the US).
+          </p>
+          <div class="outcome-notice">
+            <strong>Why booking and checkout are hidden:</strong> To protect clients and uphold strict EU/US lifestyle coaching boundaries, Xenomere screens out clinical-care and regulated-substance inquiries locally before scheduling or billing. Nothing was transmitted.
+          </div>
+          <div class="outcome-reset">
+            <a href="/health-disclaimer/">Read our full Health Disclaimer</a>
+            <button type="button" class="btn btn-glass" data-intake-reset>Selected by mistake? Start over</button>
+          </div>
+        </div>
+
+        <!-- OUTCOME C: TIMING / PLATFORM NOTICE -->
+        <div id="outcome-timing" class="outcome-card" hidden>
+          <div class="outcome-banner outcome-banner--scope">
+            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <circle cx="10" cy="10" r="8"/>
+              <path d="M10 6v4.5M10 13.75h.01"/>
+            </svg>
+            <span>Eligibility Notice</span>
+          </div>
+          <h3 id="timing-title" class="outcome-title" tabindex="-1">Not the right fit right now.</h3>
+          <p id="timing-copy" class="outcome-copy"></p>
+          <div class="outcome-actions">
+            <a id="timing-contact-link" class="btn btn-glass" href="mailto:contact@xenomere.com">Email contact@xenomere.com</a>
+          </div>
+          <div class="outcome-reset">
+            <span>You have not been added to a mailing list.</span>
+            <button type="button" class="btn btn-ghost-dark" data-intake-restart>Review answers</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CONCISE COACHING FAQ -->
+  <section id="faq" class="studio-band studio-band--bordered">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Common Questions</span>
+        </div>
+        <h2 class="section-title">Clear answers before we get on a call.</h2>
+      </div>
+
+      <div class="faq-accordion" aria-label="Frequently asked questions">
+        <details>
+          <summary>How does weekly async coaching work in practice?</summary>
+          <div class="faq-body">
+            <p>You execute your strength sessions and daily nutrition inside the Xenomere iOS app. Whenever a meal causes bloating, a movement bothers a joint, or your schedule shifts, tap <strong>Flag for Weekly Review</strong> on that day. Every week, your coach reviews your numbers, adjusts targets directly in your app, and posts a concise weekly note on your Home screen.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Do I need an iPhone to enroll?</summary>
+          <div class="faq-body">
+            <p>Yes. Xenomere’s companion app is built natively for iPhone (iOS 17+) and integrates two-way with Apple Health plus on-device Face ID lock and PDF text extraction. Access is provisioned by email login once coaching begins; there is no public standalone app download.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>How is billing handled, and what does the 12-week minimum cover?</summary>
+          <div class="faq-body">
+            <p>Both Guided ($199 / €189 mo; $597 / €567 12-week total) and Private ($399 / €379 mo; $1,197 / €1,137 12-week total) are billed monthly on the web via Stripe Payments Europe through Xenomere OÜ (0% VAT; final price). EU/EEA consumers retain their statutory 14-day right of withdrawal via <a href="/withdraw/">xenomere.com/withdraw/</a>. After week 12, coaching continues month-to-month and can be cancelled via the Stripe Customer Portal up to 24 hours before your next billing date, or by emailing contact@xenomere.com at least 2 business days before your next billing date.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>How does Xenomere work alongside my doctor?</summary>
+          <div class="faq-body">
+            <p>Xenomere is strictly lifestyle fitness, nutrition, and personal tracking coaching. We never replace your physician or provide clinical care. If you enable the optional Lab Timeline and Symptoms modules inside the app, Xenomere organizes your personal logs and verbatim laboratory reference ranges into an editable Clinician Discussion Summary PDF so your appointments with your doctor are clearer.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Where is my personal and health data hosted?</summary>
+          <div class="faq-body">
+            <p>Primary application data is hosted in the European Union on Hetzner servers in Germany under Xenomere OÜ (Estonia). Sensitive symptom, cycle, regimen, and lab tracking require explicit granular GDPR Article 9 consent inside the iOS app. This public website sets zero cookies and collects zero health data.</p>
+          </div>
+        </details>
+      </div>
+    </div>
   </section>
 
 </main>
 
 <footer class="site-footer">
-  <div class="footer-inner">
-    <div>
-      <div class="footer-brand">Xenomere</div>
-      <div class="footer-entity">Xenomere OÜ · Narva mnt 5, 10117 Tallinn, Estonia · Registry code 17507482</div>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Xenomere</div>
+        <div class="footer-entity">
+          Xenomere OÜ · Narva mnt 5, 10117 Tallinn, Estonia · Registry code 17507482 · D-U-N-S 988011860
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h3>Coaching</h3>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/#intake">2-Min Intake</a></li>
+            <li><a href="/support/">Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal &amp; Privacy</h3>
+          <ul>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Service</a></li>
+            <li><a href="/health-disclaimer/">Health Disclaimer</a></li>
+            <li><a href="/cookies/">Cookie Policy</a></li>
+            <li><a href="/legal/">Imprint</a></li>
+            <li><a href="/delete-account/">Delete Account</a></li>
+            <li><a href="/withdraw/">Withdraw from contract here</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="mailto:contact@xenomere.com">contact@xenomere.com</a></li>
+            <li><a href="/support/">Mon–Fri · Europe/Tallinn</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
-    <div class="footer-links">
-      <div class="footer-col">
-        <h4>Product</h4>
-        <a href="/">Home</a>
-        <a href="/support/">Support</a>
-        <a href="/health-disclaimer/">Health Disclaimer</a>
-      </div>
-      <div class="footer-col">
-        <h4>Legal</h4>
-        <a href="/privacy/">Privacy Policy</a>
-        <a href="/terms/">Terms of Service</a>
-        <a href="/cookies/">Cookie Policy</a>
-        <a href="/legal/">Imprint</a>
-        <a href="/delete-account/">Delete Account</a>
-      </div>
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <a href="mailto:contact@xenomere.com">contact@xenomere.com</a>
-      </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Xenomere OÜ. All rights reserved.</span>
+      <span>Lifestyle fitness &amp; nutrition coaching. Not medical care or a medical device.</span>
     </div>
-  </div>
-  <div class="footer-bottom">
-    <span>&copy; 2026 Xenomere OÜ. All rights reserved.</span>
-    <span>Not a medical device. Not medical advice.</span>
   </div>
 </footer>
 

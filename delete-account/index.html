@@ -2,135 +2,171 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Delete Account — Xenomere</title>
-  <meta name="description" content="Delete your Xenomere account. In-app deletion or email request. Your data, your choice.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23080b10'/><text x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='18' fill='%2361d3a0'>X</text></svg>">
-  <link rel="stylesheet" href="../style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#cfd7e2">
+  <meta name="color-scheme" content="light">
+  <title>Delete Account | Xenomere</title>
+  <meta name="description" content="How to delete your Xenomere account and personal data from the iOS app or by email without reinstalling.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="page-reading">
 
-<header class="site-header">
-  <div class="header-inner">
-    <a href="/" class="wordmark">Xenomere</a>
-    <button class="nav-toggle" aria-label="Menu" onclick="document.querySelector('.site-nav').classList.toggle('open')">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
-    </button>
-    <nav class="site-nav">
-      <a href="/">Product</a>
+<a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+<div id="site-status-live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+<header class="site-header site-header--reading">
+  <div class="container header-inner">
+    <a href="/" class="wordmark" aria-label="Xenomere home">
+      <span>Xenomere</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/">Coaching</a>
       <a href="/support/">Support</a>
       <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
     </nav>
+    <div class="header-cta-wrap">
+      <a href="/#intake" class="nav-cta">2-Min Intake</a>
+      <button id="drawer-open" type="button" class="drawer-open-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-drawer">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>
+        <span>Menu</span>
+      </button>
+    </div>
   </div>
 </header>
 
-<main class="site-main">
-  <div class="content">
-
-    <div class="page-header">
-      <h1>Delete Your Xenomere Account</h1>
-      <p class="meta">App: Xenomere · Developer: Xenomere OÜ</p>
-    </div>
-
-    <div class="highlight">
-      <p>You can delete your account and personal data at any time. Choose the method that works best for you.</p>
-    </div>
-
-    <h2>Option A — In the app (recommended)</h2>
-    <ol>
-      <li>Open <strong>Profile</strong>.</li>
-      <li>Scroll to <strong>Danger Zone</strong> and tap <strong>Delete Account</strong>.</li>
-      <li>Read the warning and tap <strong>Delete Account</strong> again to confirm. This cannot be undone.</li>
-      <li>This removes your account and the personal data we are not legally required to keep.</li>
-    </ol>
-    <p>In-app deletion is immediate for application records.</p>
-
-    <h2>Option B — By email (no app required)</h2>
-    <p>If you have already uninstalled the app or prefer not to reinstall:</p>
-    <ol>
-      <li>Send an email to <a href="mailto:contact@xenomere.com">contact@xenomere.com</a> from the <strong>same email address</strong> you registered with.</li>
-      <li>Use the subject line: <strong>Delete my Xenomere account</strong></li>
-      <li>We will match the account, delete it within 30 days (usually faster), and email you when it is done.</li>
-    </ol>
-    <p>You do not need to reinstall the app.</p>
-
-    <h2>What we delete</h2>
-    <ul>
-      <li>Account record and profile</li>
-      <li>Wearable samples we stored</li>
-      <li>Lab results and marker values</li>
-      <li>Body-scan photos and derived estimates</li>
-      <li>Journal entries and dose/compound notes</li>
-      <li>Coach chat transcripts</li>
-      <li>Questionnaire responses (PHQ-9, GAD-7, etc.)</li>
-      <li>Findings and analysis records</li>
-      <li>Life events and n-of-1 experiment logs</li>
-      <li>Protocol and workout data</li>
-      <li>Waitlist identity (anonymised)</li>
-    </ul>
-
-    <h2>What we may be required to keep</h2>
-    <ul>
-      <li><strong>Tax invoices:</strong> Estonian accounting law may require retention for up to 7 years.</li>
-      <li><strong>Security logs:</strong> Limited retention for fraud prevention and legal claims.</li>
-    </ul>
-
-    <h2>What we cannot cancel for you</h2>
-    <div class="warn">
-      <p><strong>Apple or Google subscriptions</strong> keep billing until you cancel them in your store account settings:</p>
-      <ul>
-        <li>Apple: <a href="https://apps.apple.com/account/subscriptions" rel="noopener">apps.apple.com/account/subscriptions</a></li>
-        <li>Google Play: Open Play Store → tap your profile icon → Payments &amp; subscriptions → Subscriptions</li>
+<dialog class="Drawer" id="site-drawer" aria-label="Site navigation">
+  <div class="Drawer-scroller">
+    <nav class="Drawer-sheet" aria-label="Mobile">
+      <div class="Drawer-top">
+        <span class="wordmark">Xenomere</span>
+        <button id="drawer-close" type="button" class="Drawer-close" aria-label="Close menu" autofocus>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+        </button>
+      </div>
+      <ul class="Drawer-list">
+        <li><a href="/">Coaching Home</a></li>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Service</a></li>
+        <li><a href="/health-disclaimer/">Health Disclaimer</a></li>
+        <li><a href="/cookies/">Cookie Policy</a></li>
+        <li><a href="/delete-account/" aria-current="page">Delete Account</a></li>
+        <li><a href="/withdraw/">Withdraw from contract here</a></li>
+        <li><a href="/#intake" class="drawer-cta">Apply — 2-Min Intake</a></li>
       </ul>
-      <p><strong>Wearable accounts</strong> (Oura, Garmin, etc.) stay yours — we only revoke our access token. We cannot delete your account with the wearable provider.</p>
-    </div>
-
-    <div class="warn">
-      <p><strong>Important:</strong> Deleting the Xenomere app from your phone is <strong>not</strong> the same as deleting your account. Auto-renewing subscriptions continue until cancelled in Apple or Google settings.</p>
-    </div>
-
-    <h2>Timeline</h2>
-    <ul>
-      <li><strong>In-app deletion:</strong> Immediate for application records.</li>
-      <li><strong>Email request:</strong> Within 30 days, usually faster. You will receive a confirmation email.</li>
-    </ul>
-
-    <h2>Questions</h2>
-    <p>If you have questions about account deletion or data retention, contact us at <a href="mailto:contact@xenomere.com">contact@xenomere.com</a>.</p>
-
+      <div class="Drawer-meta">Xenomere OÜ · Tallinn, Estonia</div>
+    </nav>
   </div>
+</dialog>
+
+<main class="site-main">
+  <section class="legal-hero">
+    <div class="container container--reading">
+      <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>GDPR Erasure &amp; Portability</span></div>
+      <h1 id="main-content" class="legal-title" tabindex="-1">Delete Your Xenomere Account</h1>
+      <p class="legal-meta">App: Xenomere (iOS) · Operator: Xenomere OÜ</p>
+    </div>
+  </section>
+
+  <section class="legal-main">
+    <div class="container container--reading">
+      <div class="legal-card">
+        <div class="legal-callout">
+          <p>You can delete your Xenomere account and associated personal data at any time, either inside the iOS app or by email without reinstalling.</p>
+        </div>
+
+        <h2>Option A: Delete inside the Xenomere iOS app (immediate)</h2>
+        <ol>
+          <li>Open the Xenomere iOS app and tap the <strong>Settings</strong> gear on Home.</li>
+          <li>Export any training, nutrition, or timeline records you want to keep before deleting.</li>
+          <li>Scroll to <strong>Delete Account</strong>, review the confirmation notice, and confirm deletion (you may be asked to re-authenticate for security).</li>
+          <li>Active application records are deleted immediately via <code>DELETE /api/me</code> and cannot be recovered.</li>
+        </ol>
+
+        <h2>Option B: Delete by email (no app required)</h2>
+        <ol>
+          <li>Send an email to <a href="mailto:contact@xenomere.com?subject=Delete%20my%20Xenomere%20account">contact@xenomere.com</a> from the <strong>email address registered to your account</strong>.</li>
+          <li>Use the subject line: <strong>Delete my Xenomere account</strong>.</li>
+          <li>Do not attach passwords, payment details, or medical records.</li>
+          <li>We verify account ownership, delete your account within 30 days (usually within 2 business days), and send written confirmation.</li>
+        </ol>
+
+        <h2>What deletion removes</h2>
+        <ul>
+          <li>Account credentials, profile details, module configuration, and active in-app <code>UserConsent</code> rows (all active <code>UserConsent</code> records cascade and are permanently deleted on <code>DELETE /api/me</code>)</li>
+          <li>Workout programs, exercise logs, and strength history</li>
+          <li>Nutrition logs, saved meals, and body-composition trends</li>
+          <li>Optional symptom check-ins, 1-hour post-meal trigger logs, and cycle entries</li>
+          <li>Optional personal regimen adherence logs and saved lab timeline marker rows</li>
+          <li>Flagged review items, coach weekly notes, admin rollback payloads, and synced wearable tokens (revoked)</li>
+        </ul>
+
+        <h2>What we are legally required to retain</h2>
+        <ul>
+          <li><strong>Tax, billing &amp; withdrawal records:</strong> Invoices, Stripe payment records, and statutory withdrawal notices are retained for up to 7 years from the end of the financial year under the Estonian Accounting Act § 12.</li>
+          <li><strong>Non-PII admin audit metadata:</strong> Immutable internal admin audit logs retain only non-PII action metadata (opaque IDs and action types; all client rollback snapshots cascade on deletion).</li>
+          <li><strong>Rolling encrypted backups:</strong> Overwritten automatically on their fixed backup rotation schedule.</li>
+        </ul>
+
+        <h2>Coaching billing &amp; external services</h2>
+        <div class="legal-callout legal-callout--caution">
+          <p><strong>Uninstalling the iOS app does not delete your account or cancel billing.</strong></p>
+          <p>Paid coaching subscriptions are billed on the web through Stripe Payments Europe under your 12-week minimum agreement (subject to your <a href="/withdraw/">14-day EU statutory withdrawal right</a>). To stop future renewals after week 12, cancel via the Stripe Customer Portal up to <strong>24 hours</strong> before your next billing date, or email <a href="mailto:contact@xenomere.com">contact@xenomere.com</a> at least <strong>2 business days</strong> before your next billing date.</p>
+          <p>Connected external accounts (Apple Health or third-party wearables) remain under your control; deleting Xenomere revokes our access token but does not erase data stored inside Apple Health or your wearable provider’s app.</p>
+        </div>
+
+        <h2>Questions</h2>
+        <p>Need help exporting your records or confirming deletion? Contact <a href="mailto:contact@xenomere.com">contact@xenomere.com</a> or read our <a href="/privacy/">Privacy Policy</a>.</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
-  <div class="footer-inner">
-    <div>
-      <div class="footer-brand">Xenomere</div>
-      <div class="footer-entity">Xenomere OÜ · Narva mnt 5, 10117 Tallinn, Estonia · Registry code 17507482</div>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Xenomere</div>
+        <div class="footer-entity">Xenomere OÜ · Narva mnt 5, 10117 Tallinn, Estonia · Registry code 17507482 · D-U-N-S 988011860</div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h3>Coaching</h3>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/#intake">2-Min Intake</a></li>
+            <li><a href="/support/">Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal &amp; Privacy</h3>
+          <ul>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Service</a></li>
+            <li><a href="/health-disclaimer/">Health Disclaimer</a></li>
+            <li><a href="/cookies/">Cookie Policy</a></li>
+            <li><a href="/legal/">Imprint</a></li>
+            <li><a href="/delete-account/">Delete Account</a></li>
+            <li><a href="/withdraw/">Withdraw from contract here</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="mailto:contact@xenomere.com">contact@xenomere.com</a></li>
+            <li><a href="/support/">Mon–Fri · Europe/Tallinn</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
-    <div class="footer-links">
-      <div class="footer-col">
-        <h4>Product</h4>
-        <a href="/">Home</a>
-        <a href="/support/">Support</a>
-        <a href="/health-disclaimer/">Health Disclaimer</a>
-      </div>
-      <div class="footer-col">
-        <h4>Legal</h4>
-        <a href="/privacy/">Privacy Policy</a>
-        <a href="/terms/">Terms of Service</a>
-        <a href="/cookies/">Cookie Policy</a>
-        <a href="/legal/">Imprint</a>
-        <a href="/delete-account/">Delete Account</a>
-      </div>
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <a href="mailto:contact@xenomere.com">contact@xenomere.com</a>
-      </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Xenomere OÜ. All rights reserved.</span>
+      <span>Lifestyle fitness &amp; nutrition coaching. Not medical care or a medical device.</span>
     </div>
-  </div>
-  <div class="footer-bottom">
-    <span>&copy; 2026 Xenomere OÜ. All rights reserved.</span>
-    <span>Not a medical device. Not medical advice.</span>
   </div>
 </footer>
 

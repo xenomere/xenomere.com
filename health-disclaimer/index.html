@@ -2,111 +2,162 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Health Disclaimer — Xenomere</title>
-  <meta name="description" content="Xenomere is not a medical device. Not medical advice. Consult a healthcare professional.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23080b10'/><text x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='18' fill='%2361d3a0'>X</text></svg>">
-  <link rel="stylesheet" href="../style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#cfd7e2">
+  <meta name="color-scheme" content="light">
+  <title>Health Disclaimer | Xenomere</title>
+  <meta name="description" content="Xenomere provides lifestyle fitness and nutrition coaching plus personal self-tracking software. Not a medical device, not medical care, and not Medical Nutrition Therapy.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="page-reading">
 
-<header class="site-header">
-  <div class="header-inner">
-    <a href="/" class="wordmark">Xenomere</a>
-    <button class="nav-toggle" aria-label="Menu" onclick="document.querySelector('.site-nav').classList.toggle('open')">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
-    </button>
-    <nav class="site-nav">
-      <a href="/">Product</a>
+<a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+<div id="site-status-live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+<header class="site-header site-header--reading">
+  <div class="container header-inner">
+    <a href="/" class="wordmark" aria-label="Xenomere home">
+      <span>Xenomere</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/">Coaching</a>
       <a href="/support/">Support</a>
       <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
     </nav>
+    <div class="header-cta-wrap">
+      <a href="/#intake" class="nav-cta">2-Min Intake</a>
+      <button id="drawer-open" type="button" class="drawer-open-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-drawer">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>
+        <span>Menu</span>
+      </button>
+    </div>
   </div>
 </header>
 
-<main class="site-main">
-  <div class="content">
-
-    <div class="page-header">
-      <h1>Health Disclaimer</h1>
-      <p class="meta">Effective: 26 August 2026 · Xenomere OÜ</p>
-    </div>
-
-    <div class="warn">
-      <p><strong>Xenomere is not a medical device and does not diagnose, treat, cure, or prevent any medical condition.</strong> Consult a healthcare professional for medical advice, diagnosis, or treatment, and before making medical decisions — including changes to medication, supplements, or training.</p>
-    </div>
-
-    <h2>What Xenomere is</h2>
-    <p>Xenomere is a personal wellness and self-tracking application. It helps you log, organise, and review health and fitness data you provide or that you authorise a device to provide. It is software — not a doctor, not a pharmacist, and not a laboratory.</p>
-
-    <h2>Scores and estimates</h2>
-    <p>Numbers in the app — including recovery scores, strain, sleep metrics, "biological age" / PhenoAge-style estimates, lab z-scores, health-area scores, and body-composition estimates from photos — are <strong>wellness decision-support estimates</strong>. They depend on the data you enter or that a third-party device sends. They are not a substitute for clinical measurement.</p>
-    <ul>
-      <li><strong>Photo-based body-fat figures</strong> are estimates with a wide error band. They are not DEXA, Bod Pod, or hydrostatic weighing.</li>
-      <li><strong>PhenoAge-style estimates</strong> are computed from self-reported or device-sourced inputs using published methodology. They are not a clinical diagnosis of biological age.</li>
-      <li><strong>Lab z-scores</strong> show how your values relate to a reference range. They do not constitute a medical interpretation.</li>
-      <li><strong>Recovery and strain scores</strong> are derived from wearable data and self-reported inputs. They are not clinical assessments.</li>
-    </ul>
-
-    <h2>Wearables and connected devices</h2>
-    <p>If you connect a wearable (Apple Health, Health Connect, Garmin, Oura, Whoop, or others), the numbers displayed in Xenomere come from that device and its manufacturer's algorithms. Xenomere does not manufacture wearable sensors and does not validate their clinical accuracy.</p>
-
-    <h2>Compound and dose notes</h2>
-    <p>If you log notes about compounds, supplements, or doses, those are your personal records. Xenomere does not verify the identity, purity, legality, or safety of anything you log. These notes are not prescriptions and not medical recommendations.</p>
-
-    <h2>N-of-1 experiments</h2>
-    <p>The n-of-1 tools in Xenomere help you record what you changed and what you observed. These are personal notes, not clinical trials. They are not IRB-approved research and should not be used as the basis for medical decisions without consulting a clinician.</p>
-
-    <h2>AI coach</h2>
-    <p>The AI coach provides general wellness information based on the data you share. It is not a doctor, therapist, or medical professional. Its responses are not medical advice. Always verify health information with a qualified healthcare provider.</p>
-
-    <h2>Emergency</h2>
-    <p>If you think you are having a medical emergency, use your local emergency services. Do not use Xenomere for emergency situations.</p>
-
-    <h2>When to see a clinician</h2>
-    <p>If something in the app worries you, if a metric persistently seems wrong, or if you are considering changes to your health regimen — talk to a licensed healthcare professional. Xenomere is a tool for tracking, not a replacement for medical care.</p>
-
-    <h2>Regulatory status</h2>
-    <p>Xenomere is not registered as a medical device with any regulatory authority (including the FDA, EMA, or national competent authorities). It has not been evaluated for diagnostic or therapeutic use.</p>
-
-    <h2>Contact</h2>
-    <p>Questions about this disclaimer? Contact us at <a href="mailto:contact@xenomere.com">contact@xenomere.com</a>.</p>
-
-    <p class="muted" style="margin-top:32px; font-size:13px;">Last updated: 26 August 2026 · Xenomere OÜ</p>
-
+<dialog class="Drawer" id="site-drawer" aria-label="Site navigation">
+  <div class="Drawer-scroller">
+    <nav class="Drawer-sheet" aria-label="Mobile">
+      <div class="Drawer-top">
+        <span class="wordmark">Xenomere</span>
+        <button id="drawer-close" type="button" class="Drawer-close" aria-label="Close menu" autofocus>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+        </button>
+      </div>
+      <ul class="Drawer-list">
+        <li><a href="/">Coaching Home</a></li>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Service</a></li>
+        <li><a href="/health-disclaimer/" aria-current="page">Health Disclaimer</a></li>
+        <li><a href="/cookies/">Cookie Policy</a></li>
+        <li><a href="/delete-account/">Delete Account</a></li>
+        <li><a href="/withdraw/">Withdraw from contract here</a></li>
+        <li><a href="/#intake" class="drawer-cta">Apply — 2-Min Intake</a></li>
+      </ul>
+      <div class="Drawer-meta">Xenomere OÜ · Tallinn, Estonia</div>
+    </nav>
   </div>
+</dialog>
+
+<main class="site-main">
+  <section class="legal-hero">
+    <div class="container container--reading">
+      <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Non-Medical Boundary</span></div>
+      <h1 id="main-content" class="legal-title" tabindex="-1">Health Disclaimer</h1>
+      <p class="legal-meta">Effective: 1 December 2026 · Xenomere OÜ (Tallinn, Estonia)</p>
+    </div>
+  </section>
+
+  <section class="legal-main">
+    <div class="container container--reading">
+      <div class="legal-card">
+        <div class="legal-callout legal-callout--caution">
+          <p><strong>Important Notice:</strong> Xenomere is a lifestyle fitness and nutrition coaching service paired with personal self-tracking software. Xenomere is <strong>not</strong> a medical device, does <strong>not</strong> provide medical advice, clinical assessment, or Medical Nutrition Therapy (MNT), and is not intended to identify, manage, resolve, or prevent any disease or medical condition. Always consult a licensed physician before making medical decisions or changing medications, supplements, diet, or exercise routines.</p>
+        </div>
+
+        <h2>1. Lifestyle Coaching vs. Clinical Care</h2>
+        <p>Xenomere OÜ and its coaches provide strength programming, general macro and meal habit coaching, and structured personal tracking. We are not medical doctors (MDs/DOs), registered dietitians (RDs), licensed physical therapists, or psychotherapists.</p>
+        <p>If you live with a medical condition (including gastrointestinal conditions, PCOS, endometriosis, autoimmune conditions, musculoskeletal injuries, or mood conditions), your licensed clinician manages your medical care. Xenomere helps you organize lifestyle training, food habits, and personal observations alongside that care.</p>
+
+        <h2>2. Descriptive Lab Timeline &amp; Clinician Discussion PDF</h2>
+        <p>If you choose to enable the optional Lab Timeline module, Xenomere displays only:</p>
+        <ul>
+          <li>Marker values you manually enter or confirm after on-device PDF text extraction</li>
+          <li>The verbatim reference range printed on your original laboratory report</li>
+          <li>Neutral descriptive percent change across your own historical entries, overlaid with your timeline notes</li>
+        </ul>
+        <p>Xenomere generates <strong>zero</strong> automated clinical alerts, deficiency flags, or clinical interpretations. The editable Clinician Discussion Summary PDF exists solely to help you bring organized notes and questions to your licensed physician.</p>
+
+        <h2>3. Personal Regimen Log</h2>
+        <p>If you enable the optional Personal Regimen Log, any supplements or clinician-prescribed medications you record are strictly personal adherence reminders. Xenomere never prescribes, recommends, supplies, verifies, or calculates dosing for any medication, hormone, or unapproved substance.</p>
+
+        <h2>4. Symptoms, Meal Triggers &amp; Mood Notes</h2>
+        <p>Optional daily tracking for bloating, visible distention, bowel patterns, joint comfort, skin, sleep, energy, or mood is personal self-journaling to support lifestyle habit conversations. It is not clinical monitoring, psychological therapy, or crisis counseling.</p>
+
+        <h2>5. Non-Urgent Communication &amp; Medical Emergencies</h2>
+        <p>Xenomere does not offer real-time monitoring or urgent clinical support. In-app review flags are reviewed weekly, and Private-tier weekday WhatsApp logistics messages are strictly non-urgent.</p>
+        <div class="legal-callout legal-callout--caution">
+          <p><strong>Medical Emergency:</strong> If you experience severe, sudden, or worsening symptoms, chest pain, breathing difficulty, or a mental health crisis, stop using Xenomere immediately and contact your local emergency services (<strong>112</strong> in the EU, <strong>911</strong> in the US) or go to the nearest emergency department.</p>
+        </div>
+
+        <h2>6. Apple Health &amp; Connected Wearables</h2>
+        <p>Metrics synced from Apple Health or optional third-party wearables originate from those devices and their manufacturers’ algorithms. Xenomere does not manufacture sensors and does not validate wearable outputs for clinical accuracy.</p>
+
+        <h2>7. Regulatory Status</h2>
+        <p>Xenomere is general lifestyle and well-being coaching software and is not registered, cleared, or approved as a medical device, IVD device, or software as a medical device (SaMD / MDSW) under Regulation (EU) 2017/745 (EU MDR), Regulation (EU) 2017/746 (EU IVDR), or U.S. Food and Drug Administration (FDA) medical device regulations.</p>
+
+        <h2>8. Contact</h2>
+        <p>Questions about coaching boundaries or this disclaimer: <a href="mailto:contact@xenomere.com">contact@xenomere.com</a>.</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
-  <div class="footer-inner">
-    <div>
-      <div class="footer-brand">Xenomere</div>
-      <div class="footer-entity">Xenomere OÜ · Narva mnt 5, 10117 Tallinn, Estonia · Registry code 17507482</div>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Xenomere</div>
+        <div class="footer-entity">Xenomere OÜ · Narva mnt 5, 10117 Tallinn, Estonia · Registry code 17507482 · D-U-N-S 988011860</div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h3>Coaching</h3>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/#intake">2-Min Intake</a></li>
+            <li><a href="/support/">Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal &amp; Privacy</h3>
+          <ul>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Service</a></li>
+            <li><a href="/health-disclaimer/">Health Disclaimer</a></li>
+            <li><a href="/cookies/">Cookie Policy</a></li>
+            <li><a href="/legal/">Imprint</a></li>
+            <li><a href="/delete-account/">Delete Account</a></li>
+            <li><a href="/withdraw/">Withdraw from contract here</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="mailto:contact@xenomere.com">contact@xenomere.com</a></li>
+            <li><a href="/support/">Mon–Fri · Europe/Tallinn</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
-    <div class="footer-links">
-      <div class="footer-col">
-        <h4>Product</h4>
-        <a href="/">Home</a>
-        <a href="/support/">Support</a>
-        <a href="/health-disclaimer/">Health Disclaimer</a>
-      </div>
-      <div class="footer-col">
-        <h4>Legal</h4>
-        <a href="/privacy/">Privacy Policy</a>
-        <a href="/terms/">Terms of Service</a>
-        <a href="/cookies/">Cookie Policy</a>
-        <a href="/legal/">Imprint</a>
-        <a href="/delete-account/">Delete Account</a>
-      </div>
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <a href="mailto:contact@xenomere.com">contact@xenomere.com</a>
-      </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Xenomere OÜ. All rights reserved.</span>
+      <span>Lifestyle fitness &amp; nutrition coaching. Not medical care or a medical device.</span>
     </div>
-  </div>
-  <div class="footer-bottom">
-    <span>&copy; 2026 Xenomere OÜ. All rights reserved.</span>
-    <span>Not a medical device. Not medical advice.</span>
   </div>
 </footer>
 

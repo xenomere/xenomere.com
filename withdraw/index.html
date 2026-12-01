@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#cfd7e2">
+  <meta name="color-scheme" content="light">
+  <title>Withdraw From Contract | Xenomere</title>
+  <meta name="description" content="Online statutory 14-day EU/EEA contract withdrawal function for Xenomere Coaching pursuant to Directive (EU) 2023/2673 Art. 11a and Estonian VÕS § 56.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/assets/config.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body class="page-reading">
+
+<a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+<div id="site-status-live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+<header class="site-header site-header--reading">
+  <div class="container header-inner">
+    <a href="/" class="wordmark" aria-label="Xenomere home">
+      <span>Xenomere</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/">Coaching</a>
+      <a href="/support/">Support</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </nav>
+    <div class="header-cta-wrap">
+      <a href="/#intake" class="nav-cta">2-Min Intake</a>
+      <button id="drawer-open" type="button" class="drawer-open-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-drawer">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>
+        <span>Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog class="Drawer" id="site-drawer" aria-label="Site navigation">
+  <div class="Drawer-scroller">
+    <nav class="Drawer-sheet" aria-label="Mobile">
+      <div class="Drawer-top">
+        <span class="wordmark">Xenomere</span>
+        <button id="drawer-close" type="button" class="Drawer-close" aria-label="Close menu" autofocus>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+        </button>
+      </div>
+      <ul class="Drawer-list">
+        <li><a href="/">Coaching Home</a></li>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Service</a></li>
+        <li><a href="/health-disclaimer/">Health Disclaimer</a></li>
+        <li><a href="/cookies/">Cookie Policy</a></li>
+        <li><a href="/delete-account/">Delete Account</a></li>
+        <li><a href="/withdraw/" aria-current="page">Withdraw from contract here</a></li>
+        <li><a href="/#intake" class="drawer-cta">Apply — 2-Min Intake</a></li>
+      </ul>
+      <div class="Drawer-meta">Xenomere OÜ · Tallinn, Estonia</div>
+    </nav>
+  </div>
+</dialog>
+
+<main class="site-main">
+  <section class="legal-hero">
+    <div class="container container--reading">
+      <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Directive (EU) 2023/2673 Art. 11a</span></div>
+      <h1 id="main-content" class="legal-title" tabindex="-1">Withdraw from contract here</h1>
+      <p class="legal-meta">Statutory 14-day EU/EEA distance contract withdrawal · No login required · Xenomere OÜ</p>
+    </div>
+  </section>
+
+  <section class="legal-main">
+    <div class="container container--reading">
+      <div class="legal-card">
+        <div class="legal-callout">
+          <p><strong>14-Day Right of Withdrawal:</strong> EU/EEA consumers may withdraw from a Xenomere Coaching distance contract within <strong>14 calendar days</strong> of contract conclusion without giving any reason (Estonian Law of Obligations Act (VÕS) § 56; Directive 2011/83/EU Art. 9 &amp; Art. 11a). Complete the four fields below and click <strong>Confirm withdrawal</strong>.</p>
+        </div>
+
+        <form id="withdrawal-form" class="withdraw-form" novalidate>
+          <div class="withdraw-grid">
+            <div class="field">
+              <label for="wd-name">Full name <span aria-hidden="true">*</span></label>
+              <input type="text" id="wd-name" name="fullName" autocomplete="name" maxlength="120" required>
+            </div>
+
+            <div class="field">
+              <label for="wd-tier">Service tier ordered <span aria-hidden="true">*</span></label>
+              <select id="wd-tier" name="tier" required>
+                <option value="">Select coaching tier…</option>
+                <option value="Guided Coaching ($199 / €189 mo)">Guided Coaching ($199 / €189 mo)</option>
+                <option value="Private Coaching ($399 / €379 mo)">Private Coaching ($399 / €379 mo)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="wd-ref">Order date or Stripe receipt / reference <span aria-hidden="true">*</span></label>
+              <input type="text" id="wd-ref" name="contractReference" placeholder="e.g. 2026-12-01 or Stripe receipt #…" maxlength="160" required>
+            </div>
+
+            <div class="field">
+              <label for="wd-email">Email address for confirmation <span aria-hidden="true">*</span></label>
+              <input type="email" id="wd-email" name="confirmationEmail" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" required>
+            </div>
+          </div>
+
+          <div id="wd-error" class="form-error" role="alert" hidden>
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="flex-shrink:0; margin-top:2px;">
+              <circle cx="10" cy="10" r="8"/>
+              <path d="M10 6v4.5M10 13.75h.01"/>
+            </svg>
+            <span id="wd-error-text"></span>
+          </div>
+
+          <div>
+            <button id="wd-submit" type="submit" class="btn btn-primary-light">Confirm withdrawal</button>
+          </div>
+        </form>
+
+        <section id="wd-receipt" class="withdraw-receipt" aria-live="polite" hidden>
+          <span class="withdraw-receipt-badge">Withdrawal Confirmation Recorded</span>
+          <h2 tabindex="-1" style="margin:0; padding:0; border:0; font-size:1.3rem;">Acknowledgement of your withdrawal notice</h2>
+          <p id="wd-receipt-status" style="margin:0;"></p>
+          <div class="withdraw-receipt-dl">
+            <div class="withdraw-receipt-row">
+              <strong>Reference ID</strong>
+              <span class="mono" id="wd-receipt-id">—</span>
+            </div>
+            <div class="withdraw-receipt-row">
+              <strong>Date &amp; time submitted</strong>
+              <span class="mono" id="wd-receipt-time">—</span>
+            </div>
+            <div class="withdraw-receipt-row">
+              <strong>Consumer name</strong>
+              <span id="wd-receipt-name">—</span>
+            </div>
+            <div class="withdraw-receipt-row">
+              <strong>Contract details</strong>
+              <span id="wd-receipt-contract">—</span>
+            </div>
+            <div class="withdraw-receipt-row">
+              <strong>Confirmation email</strong>
+              <span class="mono" id="wd-receipt-email">—</span>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:0.25rem;">
+            <a id="wd-receipt-mailto" class="btn btn-primary-light" href="mailto:contact@xenomere.com">Send Pre-Filled Withdrawal Notice to contact@xenomere.com</a>
+          </div>
+        </section>
+
+        <h2>Refund Timing &amp; Proportionate Charge Rule</h2>
+        <ul>
+          <li><strong>Reimbursement within 14 days (VÕS § 56¹):</strong> We reimburse all payments received from you without undue delay and no later than 14 calendar days from receiving your withdrawal notice, using your original Stripe payment method without fees.</li>
+          <li><strong>Proportionate fee only upon express prior start request (VÕS § 55(3) &amp; § 56²(5)):</strong> If you expressly requested at checkout that coaching onboarding, kickoff scheduling, and Xenomere iOS app access begin during the 14-day withdrawal period, only the proportionate amount corresponding to services actually delivered up to your withdrawal notice is deducted pro rata against the 12-week contract total.</li>
+          <li><strong>Alternative notice methods:</strong> You may also withdraw by emailing <a href="mailto:contact@xenomere.com">contact@xenomere.com</a> or writing to <strong>Xenomere OÜ, Narva mnt 5, 10117 Tallinn, Estonia</strong>. Full statutory wording and the EU Annex I(B) Model Withdrawal Form appear in <a href="/terms/">Terms of Service § 3.1</a>.</li>
+        </ul>
+
+        <h2>After Week 12 (Standard Subscription Cancellation)</h2>
+        <p>If more than 14 days have elapsed and you wish to cancel monthly renewal after your 12-week minimum term, use the Stripe Customer Portal up to 24 hours before your next billing date, or email <a href="mailto:contact@xenomere.com">contact@xenomere.com</a> at least 2 business days before your next billing date.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Xenomere</div>
+        <div class="footer-entity">Xenomere OÜ · Narva mnt 5, 10117 Tallinn, Estonia · Registry code 17507482 · D-U-N-S 988011860</div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h3>Coaching</h3>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/#intake">2-Min Intake</a></li>
+            <li><a href="/support/">Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal &amp; Privacy</h3>
+          <ul>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Service</a></li>
+            <li><a href="/health-disclaimer/">Health Disclaimer</a></li>
+            <li><a href="/cookies/">Cookie Policy</a></li>
+            <li><a href="/legal/">Imprint</a></li>
+            <li><a href="/delete-account/">Delete Account</a></li>
+            <li><a href="/withdraw/">Withdraw from contract here</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="mailto:contact@xenomere.com">contact@xenomere.com</a></li>
+            <li><a href="/support/">Mon–Fri · Europe/Tallinn</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Xenomere OÜ. All rights reserved.</span>
+      <span>Lifestyle fitness &amp; nutrition coaching. Not medical care or a medical device.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

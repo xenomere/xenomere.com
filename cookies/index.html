@@ -2,110 +2,167 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cookie Policy — Xenomere</title>
-  <meta name="description" content="Cookie policy for Xenomere. Strictly necessary session cookies only. No analytics or tracking.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23080b10'/><text x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='18' fill='%2361d3a0'>X</text></svg>">
-  <link rel="stylesheet" href="../style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#cfd7e2">
+  <meta name="color-scheme" content="light">
+  <title>Cookie Policy | Xenomere</title>
+  <meta name="description" content="Cookie policy for xenomere.com and Xenomere services. Zero cookies, zero analytics, and zero third-party trackers on xenomere.com.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="page-reading">
 
-<header class="site-header">
-  <div class="header-inner">
-    <a href="/" class="wordmark">Xenomere</a>
-    <button class="nav-toggle" aria-label="Menu" onclick="document.querySelector('.site-nav').classList.toggle('open')">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
-    </button>
-    <nav class="site-nav">
-      <a href="/">Product</a>
+<a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+<div id="site-status-live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+<header class="site-header site-header--reading">
+  <div class="container header-inner">
+    <a href="/" class="wordmark" aria-label="Xenomere home">
+      <span>Xenomere</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/">Coaching</a>
       <a href="/support/">Support</a>
       <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
     </nav>
+    <div class="header-cta-wrap">
+      <a href="/#intake" class="nav-cta">2-Min Intake</a>
+      <button id="drawer-open" type="button" class="drawer-open-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-drawer">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>
+        <span>Menu</span>
+      </button>
+    </div>
   </div>
 </header>
 
-<main class="site-main">
-  <div class="content">
-
-    <div class="page-header">
-      <h1>Cookie Policy</h1>
-      <p class="meta">Effective: 26 August 2026 · Xenomere OÜ</p>
-    </div>
-
-    <div class="highlight">
-      <p><strong>In short:</strong> This website uses no cookies at all. The Xenomere app uses one strictly necessary session cookie. No analytics, no tracking, no advertising cookies.</p>
-    </div>
-
-    <h2>1. Cookies on this website (xenomere.com)</h2>
-    <p>This marketing and legal website does <strong>not</strong> use any cookies. There are no analytics scripts, no tracking pixels, no advertising tags, and no third-party cookies.</p>
-
-    <h2>2. Cookies in the Xenomere app</h2>
-    <p>The Xenomere application (iOS, Android, and web) uses a single cookie:</p>
-    <table>
-      <thead>
-        <tr><th>Cookie</th><th>Purpose</th><th>Duration</th><th>Type</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><code>xenomere_session</code></td>
-          <td>Maintains your authenticated session. HTTP-only, first-party, Secure flag set.</td>
-          <td>Session (expires when you close the browser or sign out)</td>
-          <td>Strictly necessary</td>
-        </tr>
-      </tbody>
-    </table>
-    <p>This cookie is essential for the app to function. It does not track you across websites and is not used for advertising or analytics.</p>
-
-    <h2>3. No analytics or tracking</h2>
-    <p>We do not use Google Analytics, Meta Pixel, Hotjar, or any other analytics or tracking tool on this website or in the app. We do not use advertising identifiers.</p>
-
-    <h2>4. Managing cookies</h2>
-    <p>Since this website uses no cookies, there is nothing to manage here. For the app's session cookie:</p>
-    <ul>
-      <li><strong>Browser:</strong> You can clear cookies in your browser settings. This will sign you out of the web app.</li>
-      <li><strong>iOS / Android:</strong> The app uses secure storage, not browser cookies. Clearing the app's data or uninstalling removes the session.</li>
-    </ul>
-
-    <h2>5. Changes</h2>
-    <p>If we introduce additional cookies in the future, we will update this policy and, where required by law, obtain your consent before setting non-essential cookies.</p>
-
-    <h2>6. Contact</h2>
-    <p>Questions about this policy? Contact us at <a href="mailto:contact@xenomere.com">contact@xenomere.com</a>.</p>
-    <p>See also our <a href="/privacy/">Privacy Policy</a>.</p>
-
+<dialog class="Drawer" id="site-drawer" aria-label="Site navigation">
+  <div class="Drawer-scroller">
+    <nav class="Drawer-sheet" aria-label="Mobile">
+      <div class="Drawer-top">
+        <span class="wordmark">Xenomere</span>
+        <button id="drawer-close" type="button" class="Drawer-close" aria-label="Close menu" autofocus>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+        </button>
+      </div>
+      <ul class="Drawer-list">
+        <li><a href="/">Coaching Home</a></li>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Service</a></li>
+        <li><a href="/health-disclaimer/">Health Disclaimer</a></li>
+        <li><a href="/cookies/" aria-current="page">Cookie Policy</a></li>
+        <li><a href="/delete-account/">Delete Account</a></li>
+        <li><a href="/withdraw/">Withdraw from contract here</a></li>
+        <li><a href="/#intake" class="drawer-cta">Apply — 2-Min Intake</a></li>
+      </ul>
+      <div class="Drawer-meta">Xenomere OÜ · Tallinn, Estonia</div>
+    </nav>
   </div>
+</dialog>
+
+<main class="site-main">
+  <section class="legal-hero">
+    <div class="container container--reading">
+      <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>ePrivacy &amp; Terminal Storage</span></div>
+      <h1 id="main-content" class="legal-title" tabindex="-1">Cookie Policy</h1>
+      <p class="legal-meta">Effective: 1 December 2026 · Xenomere OÜ</p>
+    </div>
+  </section>
+
+  <section class="legal-main">
+    <div class="container container--reading">
+      <div class="legal-card">
+        <div class="legal-callout">
+          <p><strong>Summary:</strong> This public website (<code>xenomere.com</code>) sets zero cookies, uses zero <code>localStorage</code> or <code>sessionStorage</code>, loads zero external font CDNs, and runs zero analytics or advertising trackers. No cookie consent banner is required under EU ePrivacy Directive Art. 5(3) and Estonian Electronic Communications Act § 102(4).</p>
+        </div>
+
+        <h2>1. Cookies on xenomere.com</h2>
+        <p>This static website does <strong>not</strong> set first-party or third-party cookies. We do not load Google Analytics, Meta Pixel, Hotjar, advertising tags, or third-party font servers. All typography and scripts are self-hosted directly on <code>xenomere.com</code>.</p>
+
+        <h2>2. Authenticated App &amp; Admin Sessions</h2>
+        <p>Both the native Xenomere iOS app (via Apple’s sandboxed <code>HTTPCookieStorage</code>) and authenticated web endpoints on our backend use strictly necessary, first-party <code>HttpOnly; Secure</code> cookies solely to keep you signed in and protect account security. Under EU ePrivacy Directive Article 5(3) and Estonian Electronic Communications Act § 102(4), strictly necessary authentication cookies do not require a consent banner.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Strictly necessary authentication and security cookies on backend API/admin hosts</caption>
+            <thead>
+              <tr>
+                <th scope="col">Cookie</th>
+                <th scope="col">Purpose</th>
+                <th scope="col">Duration</th>
+                <th scope="col">Category</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>xenomere_session</code></td>
+                <td>Maintains an authenticated client session (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code>).</td>
+                <td>Up to 30 days (cleared immediately on sign-out or session revocation)</td>
+                <td>Strictly necessary</td>
+              </tr>
+              <tr>
+                <td><code>xenomere_admin_session</code>, <code>xenomere_admin_gate</code>, <code>xenomere_admin_bootstrap</code></td>
+                <td>Coach-only internal console authentication and edge security (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Strict</code>; never set for clients).</td>
+                <td>5 minutes to 12 hours</td>
+                <td>Strictly necessary (staff only)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. Stripe Checkout &amp; Billing Portal</h2>
+        <p>When a qualified coaching client follows an enrollment link to <code>checkout.stripe.com</code> or manages billing on <code>billing.stripe.com</code>, Stripe sets its own strictly necessary fraud-prevention and payment cookies on Stripe’s domains in accordance with Stripe’s cookie policy.</p>
+
+        <h2>4. Changes &amp; Contact</h2>
+        <p>If we ever introduce optional analytics or non-essential cookies, we will update this policy and ask for prior consent under EU ePrivacy rules. Questions: <a href="mailto:contact@xenomere.com">contact@xenomere.com</a>. See also our <a href="/privacy/">Privacy Policy</a>.</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
-  <div class="footer-inner">
-    <div>
-      <div class="footer-brand">Xenomere</div>
-      <div class="footer-entity">Xenomere OÜ · Narva mnt 5, 10117 Tallinn, Estonia · Registry code 17507482</div>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Xenomere</div>
+        <div class="footer-entity">Xenomere OÜ · Narva mnt 5, 10117 Tallinn, Estonia · Registry code 17507482 · D-U-N-S 988011860</div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h3>Coaching</h3>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/#intake">2-Min Intake</a></li>
+            <li><a href="/support/">Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal &amp; Privacy</h3>
+          <ul>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Service</a></li>
+            <li><a href="/health-disclaimer/">Health Disclaimer</a></li>
+            <li><a href="/cookies/">Cookie Policy</a></li>
+            <li><a href="/legal/">Imprint</a></li>
+            <li><a href="/delete-account/">Delete Account</a></li>
+            <li><a href="/withdraw/">Withdraw from contract here</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="mailto:contact@xenomere.com">contact@xenomere.com</a></li>
+            <li><a href="/support/">Mon–Fri · Europe/Tallinn</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
-    <div class="footer-links">
-      <div class="footer-col">
-        <h4>Product</h4>
-        <a href="/">Home</a>
-        <a href="/support/">Support</a>
-        <a href="/health-disclaimer/">Health Disclaimer</a>
-      </div>
-      <div class="footer-col">
-        <h4>Legal</h4>
-        <a href="/privacy/">Privacy Policy</a>
-        <a href="/terms/">Terms of Service</a>
-        <a href="/cookies/">Cookie Policy</a>
-        <a href="/legal/">Imprint</a>
-        <a href="/delete-account/">Delete Account</a>
-      </div>
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <a href="mailto:contact@xenomere.com">contact@xenomere.com</a>
-      </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Xenomere OÜ. All rights reserved.</span>
+      <span>Lifestyle fitness &amp; nutrition coaching. Not medical care or a medical device.</span>
     </div>
-  </div>
-  <div class="footer-bottom">
-    <span>&copy; 2026 Xenomere OÜ. All rights reserved.</span>
-    <span>Not a medical device. Not medical advice.</span>
   </div>
 </footer>
 
