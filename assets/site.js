@@ -1,8 +1,7 @@
 /**
- * Xenomere Coaching — Client Interaction, Local Compliance Gate & Withdrawal Script
+ * Xenomere Coaching — Client Interaction, Coaching Application & Withdrawal Script
  * Strict CSP-friendly (zero inline handlers), XSS-safe (textContent only).
- * GDPR Art. 9 Hygiene (Redline W-1): Step 3 health frictions and Step 6 scope check
- * stay 100% browser-local and are NEVER transmitted via mailto:, URL params, or fetch().
+ * Step 3 module preview selections stay 100% browser-local and are NEVER transmitted.
  */
 (function () {
   "use strict";
@@ -182,7 +181,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Direction D Bento Widget: Local iOS Specialist Toggle Preview
+     4. Direction D Bento Widget: Local Specialist Toggle Preview
      ------------------------------------------------------------------------ */
   function initPreviewToggles() {
     const switches = Array.from(document.querySelectorAll("[data-preview-toggle]"));
@@ -213,7 +212,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. #app Showcase: Interactive 8-View iPhone Body Explorer
+     5. #app Showcase: Interactive 8-View Body Explorer
      ------------------------------------------------------------------------ */
   function initAppScreenSwitcher() {
     const sexButtons = Array.from(document.querySelectorAll("[data-body-sex]"));
@@ -229,42 +228,42 @@
     const views = {
       "male-upper-front": {
         src: "/assets/screens/miro-male-upper-front.webp",
-        alt: "Xenomere iOS Home screen showing male upper-body front anatomy map, weekly chest set target, and Upper B workout queue",
+        alt: "Xenomere app Home screen showing male upper-body front anatomy map, weekly chest set target, and Upper B workout queue",
         label: "Male · Upper Front"
       },
       "male-upper-back": {
         src: "/assets/screens/miro-male-upper-back.webp",
-        alt: "Xenomere iOS Home screen showing male upper-body back anatomy map, weekly upper-back set targets, and Upper B workout queue",
+        alt: "Xenomere app Home screen showing male upper-body back anatomy map, weekly upper-back set targets, and Upper B workout queue",
         label: "Male · Upper Back"
       },
       "male-lower-front": {
         src: "/assets/screens/miro-male-lower-front.webp",
-        alt: "Xenomere iOS Home screen showing male lower-body front anatomy map, weekly quads set target, and active workout queue",
+        alt: "Xenomere app Home screen showing male lower-body front anatomy map, weekly quads set target, and active workout queue",
         label: "Male · Lower Front"
       },
       "male-lower-back": {
         src: "/assets/screens/miro-male-lower-back.webp",
-        alt: "Xenomere iOS Home screen showing male lower-body back anatomy map, posterior chain weekly set targets, and active workout queue",
+        alt: "Xenomere app Home screen showing male lower-body back anatomy map, posterior chain weekly set targets, and active workout queue",
         label: "Male · Lower Back"
       },
       "female-upper-front": {
         src: "/assets/screens/miro-female-upper-front.webp",
-        alt: "Xenomere iOS Home screen showing female upper-body front anatomy map, weekly set reticle, and session targets",
+        alt: "Xenomere app Home screen showing female upper-body front anatomy map, weekly set reticle, and session targets",
         label: "Female · Upper Front"
       },
       "female-upper-back": {
         src: "/assets/screens/miro-female-upper-back.webp",
-        alt: "Xenomere iOS Home screen showing female upper-body back anatomy map, posterior shoulder and back set reticle, and session targets",
+        alt: "Xenomere app Home screen showing female upper-body back anatomy map, posterior shoulder and back set reticle, and session targets",
         label: "Female · Upper Back"
       },
       "female-lower-front": {
         src: "/assets/screens/miro-female-lower-front.webp",
-        alt: "Xenomere iOS Home screen showing female lower-body front anatomy map, weekly quads set reticle, and Lower A workout queue",
+        alt: "Xenomere app Home screen showing female lower-body front anatomy map, weekly quads set reticle, and Lower A workout queue",
         label: "Female · Lower Front"
       },
       "female-lower-back": {
         src: "/assets/screens/miro-female-lower-back.webp",
-        alt: "Xenomere iOS Home screen showing female lower-body back anatomy map, weekly glutes set target, and Lower A workout queue",
+        alt: "Xenomere app Home screen showing female lower-body back anatomy map, weekly glutes set target, and Lower A workout queue",
         label: "Female · Lower Back"
       }
     };
@@ -327,7 +326,7 @@
         " — tap Front/Back or Upper/Lower inside the phone";
       if (caption) caption.textContent = captionText;
       if (shouldAnnounce) {
-        announceStatus("iPhone Body Explorer updated to " + view.label + ".");
+        announceStatus("Body Explorer updated to " + view.label + ".");
       }
     }
 
@@ -420,7 +419,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. Interactive 2-Minute Intake & Local Compliance Gate (Zero Art. 9 Sent)
+     8. Interactive 2-Minute Coaching Application (4 Steps, Local Preview Only)
      ------------------------------------------------------------------------ */
   function initIntakeGate() {
     const form = document.getElementById("intake-form");
@@ -435,9 +434,9 @@
     const nextBtn = document.getElementById("intake-next");
     const submitBtn = document.getElementById("intake-submit");
     const formWrap = document.getElementById("intake-form-wrap");
+    const contactGrid = document.getElementById("intake-contact-grid");
 
     const panelQualified = document.getElementById("outcome-qualified");
-    const panelOutOfScope = document.getElementById("outcome-out-of-scope");
     const panelTiming = document.getElementById("outcome-timing");
 
     const nameInput = document.getElementById("applicant-name");
@@ -466,6 +465,17 @@
       announceStatus("Error: " + message);
     }
 
+    function syncContactVisibility() {
+      const tierChecked = form.querySelector('input[name="commitment_tier"]:checked');
+      const isNotReady = Boolean(tierChecked && tierChecked.value === "not_ready");
+      if (contactGrid) {
+        contactGrid.hidden = isNotReady;
+      }
+      if (submitBtn) {
+        submitBtn.textContent = isNotReady ? "Continue" : "Continue to Booking";
+      }
+    }
+
     function renderStep(index, shouldFocus) {
       currentStep = index;
       clearError();
@@ -486,6 +496,7 @@
       if (backBtn) backBtn.hidden = currentStep === 0;
       if (nextBtn) nextBtn.hidden = currentStep === totalSteps - 1;
       if (submitBtn) submitBtn.hidden = currentStep !== totalSteps - 1;
+      syncContactVisibility();
 
       if (shouldFocus) {
         const legend = steps[currentStep].querySelector(".intake-legend");
@@ -522,15 +533,16 @@
       }
 
       if (stepType === "final") {
-        const scopeChecked = stepEl.querySelector('input[name="scope"]:checked');
-        if (!scopeChecked) {
-          const first = stepEl.querySelector('input[name="scope"]');
-          showError("Confirm the coaching scope option before submitting.", first);
+        const tierChecked = stepEl.querySelector(
+          'input[name="commitment_tier"]:checked'
+        );
+        if (!tierChecked) {
+          const first = stepEl.querySelector('input[name="commitment_tier"]');
+          showError("Select one option to continue.", first);
           return false;
         }
 
-        // Route out-of-scope selections immediately without collecting name/email
-        if (scopeChecked.value !== "lifestyle_coaching") {
+        if (tierChecked.value === "not_ready") {
           return true;
         }
 
@@ -554,44 +566,10 @@
 
     function hideAllOutcomes() {
       if (panelQualified) panelQualified.hidden = true;
-      if (panelOutOfScope) panelOutOfScope.hidden = true;
       if (panelTiming) panelTiming.hidden = true;
     }
 
-    function showOutOfScope(reasonCode) {
-      formWrap.hidden = true;
-      hideAllOutcomes();
-      if (!panelOutOfScope) return;
-
-      const reasonEl = document.getElementById("out-of-scope-reason");
-      if (reasonEl) {
-        if (reasonCode === "physician_supervision") {
-          reasonEl.textContent =
-            "You indicated that you need medical supervision, urgent symptom monitoring, or a substitute for a physician. Xenomere provides non-urgent lifestyle training and nutrition coaching only.";
-        } else if (reasonCode === "unapproved_protocols") {
-          reasonEl.textContent =
-            "Xenomere does not design, recommend, source, or calculate dosing for prescription medications, hormonal regimens, or unapproved/performance-enhancing substances.";
-        } else {
-          reasonEl.textContent =
-            "Xenomere provides structured fitness, nutrition, and lifestyle coaching alongside your physician, never clinical care, lab-based clinical evaluation, or Medical Nutrition Therapy (MNT).";
-        }
-      }
-
-      // Guarantee zero booking or checkout links exist in the DOM when blocked
-      const bookingLink = document.getElementById("qualified-book-btn");
-      const checkoutLink = document.getElementById("qualified-checkout-btn");
-      if (bookingLink) bookingLink.removeAttribute("href");
-      if (checkoutLink) checkoutLink.removeAttribute("href");
-
-      panelOutOfScope.hidden = false;
-      const heading = panelOutOfScope.querySelector("h3");
-      if (heading) heading.focus();
-      announceStatus(
-        "Out of scope. Xenomere cannot provide clinical care or regulated substance protocols. Please speak with a licensed physician."
-      );
-    }
-
-    function showTimingScreen(reason) {
+    function showTimingScreen() {
       formWrap.hidden = true;
       hideAllOutcomes();
       if (!panelTiming) return;
@@ -601,22 +579,14 @@
       const mailtoEl = document.getElementById("timing-contact-link");
 
       if (titleEl && copyEl) {
-        if (reason === "no_iphone") {
-          titleEl.textContent = "Xenomere currently requires an iPhone (iOS 17+).";
-          copyEl.textContent =
-            "All weekly programming, nutrition logging, and optional tracking modules run inside the native Xenomere iOS app. We do not offer a web or non-iOS client app right now. If you switch to an iPhone or want updates if platform support changes, email us directly.";
-        } else {
-          titleEl.textContent = "Not the right window for a 12-week commitment yet.";
-          copyEl.textContent =
-            "Complex body recomposition, trigger pattern tracking, and progressive training require at least 12 weeks of structured execution to yield reliable adjustments. Return whenever you have a clear 12-week runway.";
-        }
+        titleEl.textContent = "Not the right window for a 12-week commitment yet.";
+        copyEl.textContent =
+          "Complex body recomposition, trigger pattern tracking, and progressive training require at least 12 weeks of structured execution to yield reliable adjustments. Return whenever you have a clear 12-week runway.";
       }
 
       if (mailtoEl) {
         mailtoEl.href = buildMailto(
-          reason === "no_iphone"
-            ? "Xenomere platform availability note"
-            : "Xenomere Coaching — Future cohort inquiry",
+          "Xenomere Coaching — Future cohort inquiry",
           "Hi Xenomere team,\n\nSharing a quick note regarding future availability.\n"
         );
       }
@@ -624,7 +594,7 @@
       panelTiming.hidden = false;
       const heading = panelTiming.querySelector("h3");
       if (heading) heading.focus();
-      announceStatus("Intake review complete. See timing and eligibility details.");
+      announceStatus("Application review complete. See timing details.");
     }
 
     // Browser-local preview only — NEVER transmitted off-device
@@ -633,7 +603,7 @@
       if (localFrictions.includes("bloating_triggers")) {
         modules.push("Symptoms & 1h Post-Meal Triggers");
       }
-      if (localFrictions.includes("cycle_pcos")) {
+      if (localFrictions.includes("cycle_shifts")) {
         modules.push("Cycle Awareness");
       }
       if (localFrictions.includes("joint_limits")) {
@@ -690,19 +660,15 @@
       const checkoutBtn = document.getElementById("qualified-checkout-btn");
       const previewNotice = document.getElementById("checkout-preview-notice");
 
-      // Redline W-1 & MEDIUM-04: STRICTLY non-health Art. 6(1)(b) fields only.
-      // ZERO Q1 goal, ZERO Q2 trainingHistory, ZERO Q3 frictions, ZERO module previews leave the browser.
       const summaryBody = [
         "Hi Aleksandar / Xenomere team,",
         "",
-        "I completed the 2-minute scope check and would like to schedule my 15-minute fit call.",
+        "I completed the coaching application and would like to schedule my 15-minute fit call.",
         "",
         "Reference ID: " + payload.intakeSubmissionId,
         "Name: " + payload.name,
         "Email: " + payload.email,
-        "Preferred Tier: " + payload.selectedTier + " (" + currency + ")",
-        "",
-        "(Per Xenomere privacy rules, no health details are included here — we can cover any context live on the call.)"
+        "Preferred Tier: " + payload.selectedTier + " (" + currency + ")"
       ].join("\n");
 
       if (bookBtn) {
@@ -728,6 +694,12 @@
 
       if (checkoutBtn) {
         const priceLabel = priceCfg ? priceCfg.billingLabel : "";
+        const formattedPrice =
+          priceCfg && priceCfg.formatted
+            ? priceCfg.formatted
+            : currency === "EUR"
+            ? "€189"
+            : "$199";
         const tierName = tierCfg ? tierCfg.name : tierKey;
 
         if (priceCfg && priceCfg.checkoutLive && priceCfg.checkoutUrl) {
@@ -741,12 +713,12 @@
           checkoutBtn.target = "_blank";
           checkoutBtn.rel = "noopener noreferrer";
           checkoutBtn.textContent =
-            "Proceed to EU Stripe Checkout: " + tierName + " (" + priceLabel + ")";
+            "Continue to Checkout — " + tierName + " (" + formattedPrice + "/mo)";
           if (previewNotice) previewNotice.hidden = true;
         } else {
           checkoutBtn.href = buildMailto(
             "Direct Enrollment Request: " + tierName + " (" + priceLabel + ")",
-            "Hi Xenomere team,\n\nI completed the 2-minute scope check (Ref: " +
+            "Hi Xenomere team,\n\nI completed the coaching application (Ref: " +
               payload.intakeSubmissionId +
               ") and am ready for the EU Stripe 12-week checkout link for " +
               tierName +
@@ -761,11 +733,7 @@
           checkoutBtn.removeAttribute("target");
           checkoutBtn.removeAttribute("rel");
           checkoutBtn.textContent =
-            "Request Direct EU Stripe Checkout Link: " +
-            tierName +
-            " (" +
-            priceLabel +
-            ")";
+            "Request Checkout Link — " + tierName + " (" + formattedPrice + "/mo)";
           if (previewNotice) previewNotice.hidden = false;
         }
       }
@@ -785,7 +753,7 @@
       const heading = panelQualified.querySelector("h3");
       if (heading) heading.focus();
       announceStatus(
-        "Scope check complete. You qualify for a 15-minute fit call and coaching enrollment."
+        "Application complete. You can now book a 15-minute fit call or continue to checkout."
       );
     }
 
@@ -813,6 +781,9 @@
       if (event.target && event.target.name === "currency") {
         applyCurrency(event.target.value, false);
       }
+      if (event.target && event.target.name === "commitment_tier") {
+        syncContactVisibility();
+      }
     });
 
     if (backBtn) {
@@ -824,37 +795,6 @@
     if (nextBtn) {
       nextBtn.addEventListener("click", () => {
         if (!validateStep(currentStep)) return;
-
-        if (currentStep === 4) {
-          const physChoice = form.querySelector(
-            'input[name="physician_ack"]:checked'
-          );
-          if (physChoice && physChoice.value === "needs_medical_supervision") {
-            showOutOfScope("physician_supervision");
-            return;
-          }
-        }
-
-        if (currentStep === 1) {
-          const hist = form.querySelector(
-            'input[name="training_history"]:checked'
-          );
-          if (hist && hist.value === "no_iphone") {
-            showTimingScreen("no_iphone");
-            return;
-          }
-        }
-
-        if (currentStep === 3) {
-          const commit = form.querySelector(
-            'input[name="commitment_tier"]:checked'
-          );
-          if (commit && commit.value === "not_ready") {
-            showTimingScreen("not_ready");
-            return;
-          }
-        }
-
         if (currentStep < totalSteps - 1) {
           renderStep(currentStep + 1, true);
         }
@@ -865,30 +805,23 @@
       event.preventDefault();
       if (!validateStep(currentStep)) return;
 
-      const scopeVal =
-        (form.querySelector('input[name="scope"]:checked') || {}).value || "";
+      const commitVal =
+        (form.querySelector('input[name="commitment_tier"]:checked') || {})
+          .value || "GUIDED";
 
-      if (scopeVal === "clinical_mnt") {
-        showOutOfScope("clinical_mnt");
-        return;
-      }
-      if (scopeVal === "unapproved_protocols") {
-        showOutOfScope("unapproved_protocols");
+      if (commitVal === "not_ready") {
+        showTimingScreen();
         return;
       }
 
       const localFrictions = Array.from(
         form.querySelectorAll('input[name="frictions"]:checked')
       ).map((el) => el.value);
-      const commitVal =
-        (form.querySelector('input[name="commitment_tier"]:checked') || {})
-          .value || "GUIDED";
       const currencyVal =
         (form.querySelector('input[name="currency"]:checked') || {}).value ||
         activeCurrency;
 
-      // Redline W-1 & MEDIUM-04: Strict zero-Art.-9 transmission payload.
-      // Q1 goal, Q2 trainingHistory, and Q3 localFrictions stay exclusively inside this browser tab.
+      // Strictly Art. 6(1)(b) fields only; Q1–Q3 stay exclusively inside this browser tab.
       const sanitizedPayload = {
         intakeSubmissionId: makeId("xno"),
         submittedAt: new Date().toISOString(),
@@ -897,9 +830,7 @@
         email: emailInput ? emailInput.value.trim().toLowerCase() : "",
         currency: currencyVal,
         selectedTier: commitVal,
-        commitmentWeeks: 12,
-        physicianCareAcknowledged: true,
-        nonUrgentBoundaryAcknowledged: true
+        commitmentWeeks: 12
       };
 
       const localPreviewModules = deriveLocalPreviewModules(localFrictions);

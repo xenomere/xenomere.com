@@ -9,7 +9,7 @@
 window.XENOMERE_CONFIG = Object.freeze({
   entityName: "Xenomere OÜ",
   contactEmail: "contact@xenomere.com",
-  appPlatformNote: "Xenomere iOS companion app (login-only, included with active coaching)",
+  appPlatformNote: "Xenomere companion app (iOS 17+ & Android, login-only, included with active coaching)",
   defaultCurrency: "USD",
 
   // 15-minute fit call scheduler (Cal.com EU — EEA hosted)

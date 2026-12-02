@@ -1854,10 +1854,11 @@ body.page-reading .eyebrow-dot {
 }
 
 .tier-billing-line {
-  font-size: 0.92rem;
+  font-size: 0.84rem;
   font-weight: 500;
-  color: var(--studio-fg);
-  margin-bottom: 0.3rem;
+  letter-spacing: -0.005em;
+  color: var(--studio-secondary);
+  margin-bottom: 1.2rem;
 }
 
 .tier-alt-price {
