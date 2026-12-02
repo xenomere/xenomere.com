@@ -1,9 +1,8 @@
 /**
  * Xenomere Coaching — Public Funnel, EU Stripe Checkout & Statutory Withdrawal Config
  *
- * Live Xenomere OÜ Stripe Payment Links, Price IDs, and Customer Portal URL are wired below.
- * Keep `checkoutLive: false` and `stripePortal.live: false` until licensed Estonian/EU counsel
- * signs off and `POST /api/webhooks/stripe` is live on Hetzner.
+ * Live Xenomere OÜ Stripe Payment Links, Price IDs, and Billing Portal handoff are enabled.
+ * `booking.live` and `intakeWebhook.live` remain false until those endpoints are enabled.
  *
  * Never store Stripe secret keys or webhook signing secrets in this file.
  */
@@ -32,10 +31,10 @@ window.XENOMERE_CONFIG = Object.freeze({
     url: "https://xenomere-beta.vixya.uk/api/public/withdrawal"
   },
 
-  // Stripe Customer Portal (Portal A default — Months 1–3, self-cancel disabled)
+  // Stripe Billing Portal handoff (routes active clients to the correct Stripe Customer Portal)
   stripePortal: {
-    live: false,
-    url: "https://billing.stripe.com/p/login/9B68wP9y97QffIs66qbsc00"
+    live: true,
+    url: "https://xenomere-beta.vixya.uk/billing"
   },
 
   // EU Stripe 12-week minimum Checkout Links (4 tier x currency combinations)
@@ -56,7 +55,7 @@ window.XENOMERE_CONFIG = Object.freeze({
           totalCommitmentLabel: "$597",
           billingLabel: "Billed monthly ($199/mo × 3 months · $597 12-wk min · 0% VAT)",
           stripePriceId: "price_1Ui0N5IglUR6wfBWYBGSSrZA",
-          checkoutLive: false,
+          checkoutLive: true,
           checkoutUrl: "https://buy.stripe.com/8x28wP6lX0nN67SdySbsc02"
         },
         EUR: {
@@ -67,7 +66,7 @@ window.XENOMERE_CONFIG = Object.freeze({
           totalCommitmentLabel: "€567",
           billingLabel: "Billed monthly (€189/mo × 3 months · €567 12-wk min · 0% VAT)",
           stripePriceId: "price_1Ui0MyIglUR6wfBW8ccteVrf",
-          checkoutLive: false,
+          checkoutLive: true,
           checkoutUrl: "https://buy.stripe.com/00w6oHbGh7Qf3ZK52mbsc01"
         }
       }
@@ -88,7 +87,7 @@ window.XENOMERE_CONFIG = Object.freeze({
           totalCommitmentLabel: "$1,197",
           billingLabel: "Billed monthly ($399/mo × 3 months · $1,197 12-wk min · 0% VAT)",
           stripePriceId: "price_1Ui0NIIglUR6wfBWIhN6mWBH",
-          checkoutLive: false,
+          checkoutLive: true,
           checkoutUrl: "https://buy.stripe.com/00w00j25H6Mb8g052mbsc04"
         },
         EUR: {
@@ -99,7 +98,7 @@ window.XENOMERE_CONFIG = Object.freeze({
           totalCommitmentLabel: "€1,137",
           billingLabel: "Billed monthly (€379/mo × 3 months · €1,137 12-wk min · 0% VAT)",
           stripePriceId: "price_1Ui0NCIglUR6wfBWAsi0ernW",
-          checkoutLive: false,
+          checkoutLive: true,
           checkoutUrl: "https://buy.stripe.com/00w00jeStdaz53OgL4bsc03"
         }
       }
