@@ -53,7 +53,7 @@ window.XENOMERE_CONFIG = Object.freeze({
           symbol: "$",
           formatted: "$199",
           totalCommitmentLabel: "$597",
-          billingLabel: "Billed monthly ($199/mo × 3 months · $597 12-wk min · 0% VAT)",
+          billingLabel: "Billed monthly ($199/mo × 3 mo · $597 3-mo min · 0% VAT)",
           stripePriceId: "price_1Ui0N5IglUR6wfBWYBGSSrZA",
           checkoutLive: true,
           checkoutUrl: "https://buy.stripe.com/8x28wP6lX0nN67SdySbsc02"
@@ -64,7 +64,7 @@ window.XENOMERE_CONFIG = Object.freeze({
           symbol: "€",
           formatted: "€189",
           totalCommitmentLabel: "€567",
-          billingLabel: "Billed monthly (€189/mo × 3 months · €567 12-wk min · 0% VAT)",
+          billingLabel: "Billed monthly (€189/mo × 3 mo · €567 3-mo min · 0% VAT)",
           stripePriceId: "price_1Ui0MyIglUR6wfBW8ccteVrf",
           checkoutLive: true,
           checkoutUrl: "https://buy.stripe.com/00w6oHbGh7Qf3ZK52mbsc01"
@@ -85,7 +85,7 @@ window.XENOMERE_CONFIG = Object.freeze({
           symbol: "$",
           formatted: "$399",
           totalCommitmentLabel: "$1,197",
-          billingLabel: "Billed monthly ($399/mo × 3 months · $1,197 12-wk min · 0% VAT)",
+          billingLabel: "Billed monthly ($399/mo × 3 mo · $1,197 3-mo min · 0% VAT)",
           stripePriceId: "price_1Ui0NIIglUR6wfBWIhN6mWBH",
           checkoutLive: true,
           checkoutUrl: "https://buy.stripe.com/00w00j25H6Mb8g052mbsc04"
@@ -96,7 +96,7 @@ window.XENOMERE_CONFIG = Object.freeze({
           symbol: "€",
           formatted: "€379",
           totalCommitmentLabel: "€1,137",
-          billingLabel: "Billed monthly (€379/mo × 3 months · €1,137 12-wk min · 0% VAT)",
+          billingLabel: "Billed monthly (€379/mo × 3 mo · €1,137 3-mo min · 0% VAT)",
           stripePriceId: "price_1Ui0NCIglUR6wfBWAsi0ernW",
           checkoutLive: true,
           checkoutUrl: "https://buy.stripe.com/00w00jeStdaz53OgL4bsc03"

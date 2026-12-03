@@ -119,6 +119,8 @@
      3. Currency Switcher (USD / EUR)
      ------------------------------------------------------------------------ */
   let activeCurrency = (CFG && CFG.defaultCurrency) || "USD";
+  let onCurrencyChangeHook = null;
+  let selectIntakeTierHook = null;
 
   function applyCurrency(currency, announce) {
     if (currency !== "USD" && currency !== "EUR") return;
@@ -155,6 +157,10 @@
     );
     if (currencyRadio) {
       currencyRadio.checked = true;
+    }
+
+    if (typeof onCurrencyChangeHook === "function") {
+      onCurrencyChangeHook(currency);
     }
 
     if (announce) {
@@ -278,7 +284,9 @@
     function preloadAllViews() {
       if (preloaded) return;
       preloaded = true;
+      const currentSrc = img.getAttribute("src");
       Object.keys(views).forEach((key) => {
+        if (views[key].src === currentSrc) return;
         const pre = new Image();
         pre.decoding = "async";
         pre.src = views[key].src;
@@ -341,39 +349,39 @@
 
     sexButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        preloadAllViews();
         const nextSex = btn.getAttribute("data-body-sex");
         if (nextSex !== "male" && nextSex !== "female") return;
         state.sex = nextSex;
         renderView(true);
+        preloadAllViews();
       });
     });
 
     sideButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        preloadAllViews();
         const nextSide = btn.getAttribute("data-body-side");
         if (nextSide !== "front" && nextSide !== "back") return;
         state.side = nextSide;
         renderView(true);
+        preloadAllViews();
       });
     });
 
     regionButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        preloadAllViews();
         const nextRegion = btn.getAttribute("data-body-region");
         if (nextRegion !== "upper" && nextRegion !== "lower") return;
         state.region = nextRegion;
         renderView(true);
+        preloadAllViews();
       });
     });
 
     if (flipButton) {
       flipButton.addEventListener("click", () => {
-        preloadAllViews();
         state.side = state.side === "front" ? "back" : "front";
         renderView(true);
+        preloadAllViews();
       });
     }
 
@@ -387,6 +395,10 @@
     document.querySelectorAll("[data-select-tier]").forEach((link) => {
       link.addEventListener("click", () => {
         const tier = link.getAttribute("data-select-tier");
+        if (typeof selectIntakeTierHook === "function") {
+          selectIntakeTierHook(tier);
+          return;
+        }
         const targetRadio = document.querySelector(
           'input[name="commitment_tier"][value="' + tier + '"]'
         );
@@ -433,6 +445,7 @@
     const backBtn = document.getElementById("intake-back");
     const nextBtn = document.getElementById("intake-next");
     const submitBtn = document.getElementById("intake-submit");
+    const intakeJsFallback = document.getElementById("intake-js-fallback");
     const formWrap = document.getElementById("intake-form-wrap");
     const contactGrid = document.getElementById("intake-contact-grid");
 
@@ -444,6 +457,16 @@
 
     let currentStep = 0;
     const totalSteps = steps.length;
+    let lastQualifiedState = null;
+
+    // Progressive enhancement: unlock intake controls only once JS binds so
+    // native GET submission can never serialize answers into the page URL.
+    steps.forEach((stepEl) => {
+      stepEl.disabled = false;
+    });
+    if (nextBtn) nextBtn.disabled = false;
+    if (submitBtn) submitBtn.disabled = false;
+    if (intakeJsFallback) intakeJsFallback.hidden = true;
 
     function clearError() {
       if (errorEl) errorEl.hidden = true;
@@ -453,14 +476,17 @@
       });
     }
 
-    function showError(message, focusTarget) {
+    function showError(message, focusTarget, options) {
+      const shouldMoveFocus = !options || options.moveFocus !== false;
       if (errorTextEl) errorTextEl.textContent = message;
       if (errorEl) errorEl.hidden = false;
       if (focusTarget) {
         if (focusTarget.matches("input, textarea, select")) {
           focusTarget.setAttribute("aria-invalid", "true");
         }
-        focusTarget.focus();
+        if (shouldMoveFocus) {
+          focusTarget.focus();
+        }
       }
       announceStatus("Error: " + message);
     }
@@ -468,11 +494,16 @@
     function syncContactVisibility() {
       const tierChecked = form.querySelector('input[name="commitment_tier"]:checked');
       const isNotReady = Boolean(tierChecked && tierChecked.value === "not_ready");
+      const bookingLive = Boolean(CFG && CFG.booking && CFG.booking.live && CFG.booking.url);
       if (contactGrid) {
         contactGrid.hidden = isNotReady;
       }
       if (submitBtn) {
-        submitBtn.textContent = isNotReady ? "Continue" : "Continue to Booking";
+        submitBtn.textContent = isNotReady
+          ? "Continue"
+          : bookingLive
+          ? "Continue to Booking"
+          : "Continue to Next Step";
       }
     }
 
@@ -504,6 +535,51 @@
       }
     }
 
+    function isStepValidSilent(index) {
+      const stepEl = steps[index];
+      if (!stepEl) return false;
+      const stepType = stepEl.getAttribute("data-step-type");
+
+      if (stepType === "radio") {
+        const name = stepEl.getAttribute("data-field-name");
+        return Boolean(stepEl.querySelector('input[name="' + name + '"]:checked'));
+      }
+
+      if (stepType === "checkbox") {
+        const name = stepEl.getAttribute("data-field-name");
+        const checked = Array.from(
+          stepEl.querySelectorAll('input[name="' + name + '"]:checked')
+        );
+        if (!checked.length) return false;
+        const hasNone = checked.some((el) => el.value === "clean_core_only");
+        if (hasNone && checked.length > 1) return false;
+        return true;
+      }
+
+      if (stepType === "final") {
+        const tierChecked = stepEl.querySelector(
+          'input[name="commitment_tier"]:checked'
+        );
+        if (!tierChecked) return false;
+        if (tierChecked.value === "not_ready") return true;
+        if (
+          tierChecked.value !== "GUIDED" &&
+          tierChecked.value !== "PRIVATE" &&
+          tierChecked.value !== "UNDECIDED"
+        ) {
+          return false;
+        }
+        if (nameInput && !nameInput.value.trim()) return false;
+        if (emailInput) {
+          const val = emailInput.value.trim();
+          if (!val || !emailInput.checkValidity()) return false;
+        }
+        return true;
+      }
+
+      return true;
+    }
+
     function validateStep(index) {
       const stepEl = steps[index];
       const stepType = stepEl.getAttribute("data-step-type");
@@ -521,12 +597,20 @@
 
       if (stepType === "checkbox") {
         const name = stepEl.getAttribute("data-field-name");
-        const checked = stepEl.querySelectorAll(
-          'input[name="' + name + '"]:checked'
+        const checked = Array.from(
+          stepEl.querySelectorAll('input[name="' + name + '"]:checked')
         );
         if (!checked.length) {
           const first = stepEl.querySelector('input[name="' + name + '"]');
           showError("Select at least one option to continue.", first);
+          return false;
+        }
+        const noneBox = checked.find((el) => el.value === "clean_core_only");
+        if (noneBox && checked.length > 1) {
+          showError(
+            "Choose either “None of the above” or specific friction points, not both.",
+            noneBox
+          );
           return false;
         }
         return true;
@@ -544,6 +628,16 @@
 
         if (tierChecked.value === "not_ready") {
           return true;
+        }
+
+        if (
+          tierChecked.value !== "GUIDED" &&
+          tierChecked.value !== "PRIVATE" &&
+          tierChecked.value !== "UNDECIDED"
+        ) {
+          const first = stepEl.querySelector('input[name="commitment_tier"]');
+          showError("Select one option to continue.", first);
+          return false;
         }
 
         if (nameInput && !nameInput.value.trim()) {
@@ -570,6 +664,7 @@
     }
 
     function showTimingScreen() {
+      lastQualifiedState = null;
       formWrap.hidden = true;
       hideAllOutcomes();
       if (!panelTiming) return;
@@ -599,6 +694,12 @@
 
     // Browser-local preview only — NEVER transmitted off-device
     function deriveLocalPreviewModules(localFrictions) {
+      if (
+        localFrictions.includes("clean_core_only") &&
+        localFrictions.length === 1
+      ) {
+        return ["Clean Fitness + Nutrition Core (0 optional toggles)"];
+      }
       const modules = [];
       if (localFrictions.includes("bloating_triggers")) {
         modules.push("Symptoms & 1h Post-Meal Triggers");
@@ -615,39 +716,125 @@
       return modules;
     }
 
-    function showQualified(payload, localPreviewModules) {
+    function showQualified(payload, localPreviewModules, options) {
+      const opts = options || {};
+      const shouldFocus = opts.focus !== false;
+      const shouldAnnounce = opts.announce !== false;
+      const shouldFireWebhook = opts.fireWebhook !== false;
+
       formWrap.hidden = true;
       hideAllOutcomes();
       if (!panelQualified) return;
 
-      const tierKey = payload.selectedTier === "PRIVATE" ? "PRIVATE" : "GUIDED";
+      lastQualifiedState = {
+        payload: Object.assign({}, payload),
+        localPreviewModules: localPreviewModules.slice()
+      };
+
+      const isUndecided = payload.selectedTier === "UNDECIDED";
+      const tierKey =
+        payload.selectedTier === "PRIVATE"
+          ? "PRIVATE"
+          : payload.selectedTier === "GUIDED"
+          ? "GUIDED"
+          : null;
       const currency = payload.currency === "EUR" ? "EUR" : "USD";
       const tierCfg =
-        CFG && CFG.tiers && CFG.tiers[tierKey] ? CFG.tiers[tierKey] : null;
+        tierKey && CFG && CFG.tiers && CFG.tiers[tierKey]
+          ? CFG.tiers[tierKey]
+          : null;
       const priceCfg =
         tierCfg && tierCfg.prices && tierCfg.prices[currency]
           ? tierCfg.prices[currency]
           : null;
+      const bookingLive = Boolean(
+        CFG && CFG.booking && CFG.booking.live && CFG.booking.url
+      );
+      const intakeWebhookLive = Boolean(
+        CFG && CFG.intakeWebhook && CFG.intakeWebhook.live && CFG.intakeWebhook.url
+      );
+      const hasPriceCfg = Boolean(priceCfg);
+      const checkoutLive = Boolean(
+        !isUndecided && hasPriceCfg && priceCfg.checkoutLive && priceCfg.checkoutUrl
+      );
 
+      const copyEl = document.getElementById("outcome-qualified-copy");
       const sumTier = document.getElementById("sum-tier");
       const sumPrice = document.getElementById("sum-price");
       const sumModules = document.getElementById("sum-modules");
       const sumRef = document.getElementById("sum-ref");
 
+      if (copyEl) {
+        const localNote = intakeWebhookLive
+          ? " — your contact details have been submitted for scheduling"
+          : " — your details stay local until you send the email";
+        if (isUndecided) {
+          copyEl.textContent = bookingLive
+            ? "Book a short 15-minute call directly with Aleksandar to walk through your training week, pick Guided vs. Private, and decide which optional modules belong on your Home screen. Ready to enroll directly? Click Edit answers and choose Guided or Private."
+            : "Request a short 15-minute fit call with Aleksandar by email to pick Guided vs. Private and decide which optional modules belong on your Home screen" +
+              localNote +
+              ". Ready to enroll directly? Click Edit answers and choose Guided or Private.";
+        } else if (checkoutLive) {
+          copyEl.textContent = bookingLive
+            ? "Book a short 15-minute call directly with Aleksandar to walk through your training week, confirm your setup, and decide which optional modules belong on your Home screen. Already spoke with Aleksandar? Go straight to EU Stripe checkout below."
+            : "Request a short 15-minute fit call with Aleksandar by email (he replies within 1 business day with call slots" +
+              localNote +
+              "), or go straight to EU Stripe checkout below.";
+        } else {
+          copyEl.textContent = bookingLive
+            ? "Book a short 15-minute call directly with Aleksandar to walk through your training week and confirm your setup, or request your EU Stripe checkout link by email below."
+            : "Request a short 15-minute fit call or your EU Stripe checkout link with Aleksandar by email (he replies within 1 business day" +
+              localNote +
+              ").";
+        }
+      }
+
+      const fallbackTierName =
+        tierKey === "PRIVATE"
+          ? "Private"
+          : tierKey === "GUIDED"
+          ? "Guided"
+          : "";
+      const tierName = tierCfg ? tierCfg.name : fallbackTierName;
+
       if (sumTier) {
-        sumTier.textContent =
-          payload.selectedTier === "UNDECIDED"
-            ? "Decide on fit call (Guided or Private)"
-            : tierCfg
-            ? tierCfg.name + " Coaching"
-            : tierKey;
+        sumTier.textContent = isUndecided
+          ? "Decide on fit call (Guided or Private)"
+          : tierName
+          ? tierName + " Coaching"
+          : "";
       }
       if (sumPrice) {
-        sumPrice.textContent = priceCfg
-          ? priceCfg.billingLabel
-          : currency === "EUR"
-          ? "Billed monthly (€189/mo × 3 months · €567 12-wk min · 0% VAT)"
-          : "Billed monthly ($199/mo × 3 months · $597 12-wk min · 0% VAT)";
+        if (isUndecided) {
+          const guidedPrice =
+            CFG &&
+            CFG.tiers &&
+            CFG.tiers.GUIDED &&
+            CFG.tiers.GUIDED.prices &&
+            CFG.tiers.GUIDED.prices[currency];
+          const privatePrice =
+            CFG &&
+            CFG.tiers &&
+            CFG.tiers.PRIVATE &&
+            CFG.tiers.PRIVATE.prices &&
+            CFG.tiers.PRIVATE.prices[currency];
+          sumPrice.textContent =
+            guidedPrice && privatePrice
+              ? "Guided (" +
+                guidedPrice.formatted +
+                "/mo · " +
+                guidedPrice.totalCommitmentLabel +
+                " 3-mo min) or Private (" +
+                privatePrice.formatted +
+                "/mo · " +
+                privatePrice.totalCommitmentLabel +
+                " 3-mo min) · 0% VAT"
+              : "Confirmed on fit call (3 monthly billing cycles minimum · 0% VAT)";
+        } else {
+          sumPrice.textContent = hasPriceCfg
+            ? priceCfg.billingLabel
+            : "Confirmed by email before checkout (3 monthly billing cycles minimum · 0% VAT)";
+        }
       }
       if (sumModules) {
         sumModules.textContent = localPreviewModules.join(" · ");
@@ -672,7 +859,7 @@
       ].join("\n");
 
       if (bookBtn) {
-        if (CFG && CFG.booking && CFG.booking.live && CFG.booking.url) {
+        if (bookingLive) {
           const url = new URL(CFG.booking.url);
           url.searchParams.set("name", payload.name);
           url.searchParams.set("email", payload.email);
@@ -682,8 +869,9 @@
           bookBtn.rel = "noopener noreferrer";
           bookBtn.textContent = "Book 15-Minute Fit Call";
         } else {
+          const subjectTierLabel = isUndecided ? "Undecided" : tierKey;
           bookBtn.href = buildMailto(
-            "15-Min Fit Call Request — " + payload.name + " (" + tierKey + ")",
+            "15-Min Fit Call Request — " + payload.name + " (" + subjectTierLabel + ")",
             summaryBody
           );
           bookBtn.removeAttribute("target");
@@ -693,53 +881,73 @@
       }
 
       if (checkoutBtn) {
-        const priceLabel = priceCfg ? priceCfg.billingLabel : "";
-        const formattedPrice =
-          priceCfg && priceCfg.formatted
-            ? priceCfg.formatted
-            : currency === "EUR"
-            ? "€189"
-            : "$199";
-        const tierName = tierCfg ? tierCfg.name : tierKey;
-
-        if (priceCfg && priceCfg.checkoutLive && priceCfg.checkoutUrl) {
-          const stripeUrl = new URL(priceCfg.checkoutUrl);
-          stripeUrl.searchParams.set("prefilled_email", payload.email);
-          stripeUrl.searchParams.set(
-            "client_reference_id",
-            payload.intakeSubmissionId
-          );
-          checkoutBtn.href = stripeUrl.toString();
-          checkoutBtn.target = "_blank";
-          checkoutBtn.rel = "noopener noreferrer";
-          checkoutBtn.textContent =
-            "Continue to Checkout — " + tierName + " (" + formattedPrice + "/mo)";
-          if (previewNotice) previewNotice.hidden = true;
-        } else {
-          checkoutBtn.href = buildMailto(
-            "Direct Enrollment Request: " + tierName + " (" + priceLabel + ")",
-            "Hi Xenomere team,\n\nI completed the coaching application (Ref: " +
-              payload.intakeSubmissionId +
-              ") and am ready for the EU Stripe 12-week checkout link for " +
-              tierName +
-              " (" +
-              priceLabel +
-              ").\n\nName: " +
-              payload.name +
-              "\nEmail: " +
-              payload.email +
-              "\n"
-          );
+        if (isUndecided) {
+          checkoutBtn.hidden = true;
+          checkoutBtn.href = "#intake";
           checkoutBtn.removeAttribute("target");
           checkoutBtn.removeAttribute("rel");
-          checkoutBtn.textContent =
-            "Request Checkout Link — " + tierName + " (" + formattedPrice + "/mo)";
-          if (previewNotice) previewNotice.hidden = false;
+        } else {
+          checkoutBtn.hidden = false;
+          const priceLabel = hasPriceCfg ? priceCfg.billingLabel : "";
+          const formattedPrice =
+            hasPriceCfg && priceCfg.formatted ? priceCfg.formatted : "";
+
+          if (checkoutLive) {
+            const stripeUrl = new URL(priceCfg.checkoutUrl);
+            stripeUrl.searchParams.set(
+              "client_reference_id",
+              payload.intakeSubmissionId
+            );
+            checkoutBtn.href = stripeUrl.toString();
+            checkoutBtn.target = "_blank";
+            checkoutBtn.rel = "noopener noreferrer";
+            checkoutBtn.textContent =
+              "Continue to Checkout — " +
+              tierName +
+              (formattedPrice ? " (" + formattedPrice + "/mo)" : "");
+          } else {
+            const tierDetail = priceLabel
+              ? tierName + " (" + priceLabel + ")"
+              : tierName + " (" + currency + ")";
+            checkoutBtn.href = buildMailto(
+              "Direct Enrollment Request: " + tierDetail,
+              "Hi Xenomere team,\n\nI completed the coaching application (Ref: " +
+                payload.intakeSubmissionId +
+                ") and am ready for the EU Stripe checkout link for " +
+                tierDetail +
+                ".\n\nName: " +
+                payload.name +
+                "\nEmail: " +
+                payload.email +
+                "\n"
+            );
+            checkoutBtn.removeAttribute("target");
+            checkoutBtn.removeAttribute("rel");
+            checkoutBtn.textContent =
+              "Request Checkout Link — " +
+              tierName +
+              (formattedPrice ? " (" + formattedPrice + "/mo)" : "");
+          }
+        }
+      }
+
+      if (previewNotice) {
+        if (!bookingLive) {
+          previewNotice.textContent = intakeWebhookLive
+            ? "Email fit-call scheduling: Clicking “Request 15-Minute Fit Call via Email” opens a pre-filled email to contact@xenomere.com. Aleksandar replies within 1 business day."
+            : "Email fit-call scheduling: Clicking “Request 15-Minute Fit Call via Email” opens a pre-filled email to contact@xenomere.com — Xenomere receives your inquiry only once you send it. Aleksandar replies within 1 business day.";
+          previewNotice.hidden = false;
+        } else if (!isUndecided && !checkoutLive) {
+          previewNotice.textContent =
+            "Direct onboarding with Aleksandar: Clicking the checkout button opens a pre-filled request straight to contact@xenomere.com. Aleksandar replies within 1 business day with your EU Stripe checkout link.";
+          previewNotice.hidden = false;
+        } else {
+          previewNotice.hidden = true;
         }
       }
 
       // Optional non-blocking intake webhook POST (strictly Art. 6(1)(b) fields only)
-      if (CFG && CFG.intakeWebhook && CFG.intakeWebhook.live && CFG.intakeWebhook.url) {
+      if (shouldFireWebhook && intakeWebhookLive) {
         fetch(CFG.intakeWebhook.url, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -750,12 +958,70 @@
       }
 
       panelQualified.hidden = false;
-      const heading = panelQualified.querySelector("h3");
-      if (heading) heading.focus();
-      announceStatus(
-        "Application complete. You can now book a 15-minute fit call or continue to checkout."
-      );
+      if (shouldFocus) {
+        const heading = panelQualified.querySelector("h3");
+        if (heading) heading.focus();
+      }
+      if (shouldAnnounce) {
+        announceStatus(
+          isUndecided
+            ? bookingLive
+              ? "Application complete. You can now book a 15-minute fit call to pick your tier."
+              : "Application complete. You can now request a 15-minute fit call by email to pick your tier."
+            : checkoutLive
+            ? bookingLive
+              ? "Application complete. You can now book a 15-minute fit call or continue to checkout."
+              : "Application complete. You can now request a 15-minute fit call by email or continue to checkout."
+            : bookingLive
+            ? "Application complete. You can now book a 15-minute fit call or request your checkout link by email."
+            : "Application complete. You can now request a 15-minute fit call or checkout link by email."
+        );
+      }
     }
+
+    onCurrencyChangeHook = (nextCurrency) => {
+      if (panelQualified && !panelQualified.hidden && lastQualifiedState) {
+        lastQualifiedState.payload = Object.assign(
+          {},
+          lastQualifiedState.payload,
+          { currency: nextCurrency }
+        );
+        showQualified(
+          lastQualifiedState.payload,
+          lastQualifiedState.localPreviewModules,
+          { focus: false, announce: false, fireWebhook: false }
+        );
+      }
+    };
+
+    selectIntakeTierHook = (tier) => {
+      const targetRadio = form.querySelector(
+        'input[name="commitment_tier"][value="' + tier + '"]'
+      );
+      if (!targetRadio) return;
+      targetRadio.checked = true;
+      clearError();
+
+      const outcomeVisible = Boolean(
+        (panelQualified && !panelQualified.hidden) ||
+          (panelTiming && !panelTiming.hidden)
+      );
+      if (outcomeVisible) {
+        lastQualifiedState = null;
+        hideAllOutcomes();
+        formWrap.hidden = false;
+        let targetStep = totalSteps - 1;
+        for (let i = 0; i < totalSteps - 1; i += 1) {
+          if (!isStepValidSilent(i)) {
+            targetStep = i;
+            break;
+          }
+        }
+        renderStep(targetStep, false);
+      } else {
+        syncContactVisibility();
+      }
+    };
 
     [nameInput, emailInput].forEach((input) => {
       if (!input) return;
@@ -771,13 +1037,30 @@
           emailInput.value.trim() &&
           !emailInput.checkValidity()
         ) {
-          showError("Enter a valid email address.", emailInput);
+          showError("Enter a valid email address.", emailInput, {
+            moveFocus: false
+          });
         }
       });
     });
 
     form.addEventListener("change", (event) => {
       clearError();
+      if (event.target && event.target.name === "frictions") {
+        const boxes = Array.from(form.querySelectorAll('input[name="frictions"]'));
+        if (event.target.value === "clean_core_only" && event.target.checked) {
+          boxes.forEach((box) => {
+            if (box !== event.target) box.checked = false;
+          });
+        } else if (
+          event.target.value !== "clean_core_only" &&
+          event.target.checked
+        ) {
+          boxes.forEach((box) => {
+            if (box.value === "clean_core_only") box.checked = false;
+          });
+        }
+      }
       if (event.target && event.target.name === "currency") {
         applyCurrency(event.target.value, false);
       }
@@ -803,14 +1086,40 @@
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      if (!validateStep(currentStep)) return;
 
-      const commitVal =
-        (form.querySelector('input[name="commitment_tier"]:checked') || {})
-          .value || "GUIDED";
+      if (currentStep < totalSteps - 1) {
+        if (!validateStep(currentStep)) return;
+        renderStep(currentStep + 1, true);
+        return;
+      }
+
+      for (let i = 0; i < totalSteps; i += 1) {
+        if (!isStepValidSilent(i)) {
+          if (i !== currentStep) renderStep(i, false);
+          validateStep(i);
+          return;
+        }
+      }
+
+      const tierChecked = form.querySelector(
+        'input[name="commitment_tier"]:checked'
+      );
+      const commitVal = tierChecked ? tierChecked.value : "";
 
       if (commitVal === "not_ready") {
         showTimingScreen();
+        return;
+      }
+
+      if (
+        commitVal !== "GUIDED" &&
+        commitVal !== "PRIVATE" &&
+        commitVal !== "UNDECIDED"
+      ) {
+        showError(
+          "Select one option to continue.",
+          form.querySelector('input[name="commitment_tier"]')
+        );
         return;
       }
 
@@ -839,16 +1148,7 @@
 
     document.querySelectorAll("[data-intake-restart]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        hideAllOutcomes();
-        formWrap.hidden = false;
-        renderStep(0, true);
-      });
-    });
-
-    document.querySelectorAll("[data-intake-reset]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        form.reset();
-        applyCurrency(activeCurrency, false);
+        lastQualifiedState = null;
         hideAllOutcomes();
         formWrap.hidden = false;
         renderStep(0, true);
@@ -865,6 +1165,8 @@
     const form = document.getElementById("withdrawal-form");
     if (!form) return;
 
+    const fieldset = document.getElementById("wd-fieldset");
+    const jsFallback = document.getElementById("wd-js-fallback");
     const nameInput = document.getElementById("wd-name");
     const tierInput = document.getElementById("wd-tier");
     const refInput = document.getElementById("wd-ref");
@@ -875,12 +1177,25 @@
     const rMailto = document.getElementById("wd-receipt-mailto");
     const submitBtn = document.getElementById("wd-submit");
     const receiptWrap = document.getElementById("wd-receipt");
+    const resetBtn = document.getElementById("wd-reset");
 
     const TIER_LABELS = {
       guided: "Guided Coaching ($199 / €189 mo)",
       private: "Private Coaching ($399 / €379 mo)",
       other: "Other / Unsure"
     };
+
+    const REQUEST_TIMEOUT_MS = 15000;
+    let isSubmitting = false;
+    let confirmedWithdrawal = false;
+    let activeIdempotencyFingerprint = null;
+    let activeIdempotencyKey = null;
+
+    // Progressive enhancement: unlock controls only once JS handler binds so
+    // native GET submission can never leak PII into the URL or drop a notice.
+    if (fieldset) fieldset.disabled = false;
+    if (submitBtn) submitBtn.disabled = false;
+    if (jsFallback) jsFallback.hidden = true;
 
     function clearWdError() {
       if (errorEl) errorEl.hidden = true;
@@ -902,54 +1217,8 @@
       announceStatus("Error: " + msg);
     }
 
-    [nameInput, tierInput, refInput, emailInput].forEach((el) => {
-      if (!el) return;
-      el.addEventListener("input", () => {
-        if (el.getAttribute("aria-invalid") === "true") {
-          el.removeAttribute("aria-invalid");
-          clearWdError();
-        }
-      });
-    });
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      clearWdError();
-      if (receiptWrap) receiptWrap.hidden = true;
-
-      const fullName = nameInput ? nameInput.value.trim() : "";
-      const tier = tierInput ? tierInput.value.trim().toLowerCase() : "";
-      const contractReference = refInput ? refInput.value.trim() : "";
-      const confirmationEmail = emailInput
-        ? emailInput.value.trim().toLowerCase()
-        : "";
-
-      if (!fullName) {
-        showWdError("Enter your full name.", nameInput);
-        return;
-      }
-      if (!tier || (tier !== "guided" && tier !== "private" && tier !== "other")) {
-        showWdError("Select the coaching tier you ordered.", tierInput);
-        return;
-      }
-      if (!contractReference) {
-        showWdError(
-          "Enter your order date or Stripe receipt/reference so we can locate your contract.",
-          refInput
-        );
-        return;
-      }
-      if (!confirmationEmail || (emailInput && !emailInput.checkValidity())) {
-        showWdError(
-          "Enter a valid email address to receive durable-medium confirmation.",
-          emailInput
-        );
-        return;
-      }
-
-      const tierDisplay = TIER_LABELS[tier] || tier;
-      const attemptIso = new Date().toISOString();
-      const attemptTallinn = new Date(attemptIso).toLocaleString("en-GB", {
+    function formatTallinnTimestamp(isoString) {
+      return new Date(isoString).toLocaleString("en-GB", {
         timeZone: "Europe/Tallinn",
         year: "numeric",
         month: "short",
@@ -959,37 +1228,196 @@
         second: "2-digit",
         hour12: false
       });
+    }
+
+    function readWithdrawalFields() {
+      return {
+        fullName: nameInput ? nameInput.value.trim() : "",
+        tier: tierInput ? tierInput.value.trim().toLowerCase() : "",
+        contractReference: refInput ? refInput.value.trim() : "",
+        confirmationEmail: emailInput
+          ? emailInput.value.trim().toLowerCase()
+          : ""
+      };
+    }
+
+    function validateWithdrawalFields() {
+      const fields = readWithdrawalFields();
+      if (fields.fullName.length < 2 || fields.fullName.length > 120) {
+        showWdError(
+          "Enter your full name (2 to 120 characters).",
+          nameInput
+        );
+        return null;
+      }
+      if (
+        !fields.tier ||
+        (fields.tier !== "guided" &&
+          fields.tier !== "private" &&
+          fields.tier !== "other")
+      ) {
+        showWdError("Select the coaching tier you ordered.", tierInput);
+        return null;
+      }
+      if (
+        fields.contractReference.length < 2 ||
+        fields.contractReference.length > 200
+      ) {
+        showWdError(
+          "Enter your order date or Stripe receipt/reference (2 to 200 characters) so we can locate your contract.",
+          refInput
+        );
+        return null;
+      }
+      if (
+        !fields.confirmationEmail ||
+        fields.confirmationEmail.length > 160 ||
+        (emailInput && !emailInput.checkValidity())
+      ) {
+        showWdError(
+          "Enter a valid email address (160 characters or fewer) to receive durable-medium confirmation.",
+          emailInput
+        );
+        return null;
+      }
+      return fields;
+    }
+
+    function getIdempotencyKeyForPayload(fields) {
+      const fp = JSON.stringify([
+        fields.fullName,
+        fields.tier,
+        fields.contractReference,
+        fields.confirmationEmail
+      ]);
+      if (fp !== activeIdempotencyFingerprint || !activeIdempotencyKey) {
+        activeIdempotencyFingerprint = fp;
+        activeIdempotencyKey = makeId("wdreq");
+      }
+      return activeIdempotencyKey;
+    }
+
+    function updateFallbackMailtoFromFields() {
+      if (!rMailto) return;
+      const fields = readWithdrawalFields();
+      const tierDisplay =
+        TIER_LABELS[fields.tier] || (fields.tier || "(not selected)");
+      const nowIso = new Date().toISOString();
+      const nowTallinn = formatTallinnTimestamp(nowIso);
 
       const fallbackMailBody = [
         "Statutory 14-Day EU/EEA Contract Withdrawal Notice (Directive (EU) 2023/2673 Art. 11a / Estonian VÕS § 56)",
         "",
         "To: Xenomere OÜ, Narva mnt 5, 10117 Tallinn, Estonia",
-        "Date Prepared: " + attemptIso + " (" + attemptTallinn + " Europe/Tallinn)",
-        "Consumer Name: " + fullName,
-        "Service Tier: " + tierDisplay + " (" + tier + ")",
-        "Order Date / Stripe Reference: " + contractReference,
-        "Email for Durable-Medium Confirmation: " + confirmationEmail,
+        "Date Prepared: " + nowIso + " (" + nowTallinn + " Europe/Tallinn)",
+        "Consumer Name: " + (fields.fullName || "(not entered)"),
+        "Service Tier: " +
+          tierDisplay +
+          (fields.tier ? " (" + fields.tier + ")" : ""),
+        "Order Date / Stripe Reference: " +
+          (fields.contractReference || "(not entered)"),
+        "Email for Durable-Medium Confirmation: " +
+          (fields.confirmationEmail || "(not entered)"),
         "",
         "I hereby confirm that I withdraw from my Xenomere Coaching distance contract."
       ].join("\n");
 
-      if (rMailto) {
-        rMailto.href = buildMailto(
-          "Contract Withdrawal Notice — " + fullName,
-          fallbackMailBody
-        );
+      rMailto.href = buildMailto(
+        "Contract Withdrawal Notice — " +
+          (fields.fullName || "Xenomere Coaching"),
+        fallbackMailBody
+      );
+    }
+
+    function handleFieldEdit(el) {
+      if (el.getAttribute("aria-invalid") === "true") {
+        el.removeAttribute("aria-invalid");
+        if (fallbackWrap && fallbackWrap.hidden) {
+          clearWdError();
+        }
       }
+      if (fallbackWrap && !fallbackWrap.hidden) {
+        updateFallbackMailtoFromFields();
+      }
+    }
+
+    [nameInput, tierInput, refInput, emailInput].forEach((el) => {
+      if (!el) return;
+      el.addEventListener("input", () => handleFieldEdit(el));
+      el.addEventListener("change", () => handleFieldEdit(el));
+    });
+
+    if (rMailto) {
+      rMailto.addEventListener("click", (event) => {
+        form.querySelectorAll('[aria-invalid="true"]').forEach((el) => {
+          el.removeAttribute("aria-invalid");
+        });
+        const fields = validateWithdrawalFields();
+        if (!fields) {
+          event.preventDefault();
+          return;
+        }
+        updateFallbackMailtoFromFields();
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        confirmedWithdrawal = false;
+        isSubmitting = false;
+        activeIdempotencyFingerprint = null;
+        activeIdempotencyKey = null;
+        form.reset();
+        clearWdError();
+        if (receiptWrap) receiptWrap.hidden = true;
+        if (fieldset) fieldset.disabled = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Confirm withdrawal";
+        }
+        if (nameInput) nameInput.focus();
+      });
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (isSubmitting || confirmedWithdrawal) return;
+      clearWdError();
+
+      const fields = validateWithdrawalFields();
+      if (!fields) return;
+
+      const { fullName, tier, contractReference, confirmationEmail } = fields;
+      const tierDisplay = TIER_LABELS[tier] || tier;
+      const attemptIso = new Date().toISOString();
+      const idempotencyKey = getIdempotencyKeyForPayload(fields);
+      updateFallbackMailtoFromFields();
 
       let serverWithdrawal = null;
+      let serverErrorMessage = "";
       let sentViaApi = false;
+      let timedOut = false;
 
-      if (submitBtn) submitBtn.disabled = true;
+      isSubmitting = true;
+      if (fieldset) fieldset.disabled = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting withdrawal…";
+      }
 
       if (CFG && CFG.withdrawal && CFG.withdrawal.live && CFG.withdrawal.url) {
+        const controller =
+          typeof AbortController === "function" ? new AbortController() : null;
+        let timeoutId = null;
+
         try {
-          const res = await fetch(CFG.withdrawal.url, {
+          const fetchPromise = fetch(CFG.withdrawal.url, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              "Idempotency-Key": idempotencyKey
+            },
+            signal: controller ? controller.signal : undefined,
             body: JSON.stringify({
               fullName,
               tier,
@@ -997,33 +1425,72 @@
               confirmationEmail
             })
           });
+          fetchPromise.catch(() => {});
+
+          const timeoutPromise = new Promise((_, reject) => {
+            timeoutId = window.setTimeout(() => {
+              timedOut = true;
+              if (controller) controller.abort();
+              reject(new Error("WITHDRAWAL_TIMEOUT"));
+            }, REQUEST_TIMEOUT_MS);
+          });
+
+          const res = await Promise.race([fetchPromise, timeoutPromise]);
+          const data = await res.json().catch(() => null);
           if (res.ok) {
-            const data = await res.json().catch(() => null);
             const wd = data && data.withdrawal ? data.withdrawal : data;
             if (wd && wd.withdrawalId) {
               serverWithdrawal = wd;
               sentViaApi = true;
             }
+          } else if (data) {
+            const msg =
+              (data.error && typeof data.error.message === "string"
+                ? data.error.message
+                : typeof data.message === "string"
+                ? data.message
+                : "");
+            if (msg) serverErrorMessage = msg;
           }
         } catch (_) {
           sentViaApi = false;
+        } finally {
+          if (timeoutId !== null) window.clearTimeout(timeoutId);
         }
       }
 
-      if (submitBtn) submitBtn.disabled = false;
+      isSubmitting = false;
 
       // BLOCKER-01: NEVER display the green confirmation card if the live API failed or returned !res.ok.
       if (!sentViaApi || !serverWithdrawal) {
+        if (fieldset) fieldset.disabled = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Confirm withdrawal";
+        }
         if (receiptWrap) receiptWrap.hidden = true;
+        updateFallbackMailtoFromFields();
         if (fallbackWrap) fallbackWrap.hidden = false;
         if (rMailto) {
           rMailto.hidden = false;
           rMailto.textContent = "Send Pre-Filled Withdrawal Notice to contact@xenomere.com";
         }
         showWdError(
-          "Automatic submission could not be completed right now. Click below to send your pre-filled withdrawal email directly to contact@xenomere.com (or write to Xenomere OÜ, Narva mnt 5, 10117 Tallinn, Estonia) so your 14-day statutory deadline is preserved."
+          timedOut
+            ? "The withdrawal server took too long to respond. Click below to send your pre-filled withdrawal email directly to contact@xenomere.com (or write to Xenomere OÜ, Narva mnt 5, 10117 Tallinn, Estonia) so your 14-day statutory deadline is preserved."
+            : serverErrorMessage
+            ? serverErrorMessage +
+              " You can also click below to send your pre-filled withdrawal email directly to contact@xenomere.com."
+            : "Automatic submission could not be completed right now. Click below to send your pre-filled withdrawal email directly to contact@xenomere.com (or write to Xenomere OÜ, Narva mnt 5, 10117 Tallinn, Estonia) so your 14-day statutory deadline is preserved."
         );
         return;
+      }
+
+      confirmedWithdrawal = true;
+      if (fieldset) fieldset.disabled = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Withdrawal recorded";
       }
 
       const withdrawalId = String(serverWithdrawal.withdrawalId);
@@ -1031,17 +1498,7 @@
         ? String(serverWithdrawal.submittedAt)
         : attemptIso;
       const consumerReceiptSent = serverWithdrawal.consumerReceiptSent === true;
-
-      const tallinnStamp = new Date(submittedAtIso).toLocaleString("en-GB", {
-        timeZone: "Europe/Tallinn",
-        year: "numeric",
-        month: "short",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false
-      });
+      const tallinnStamp = formatTallinnTimestamp(submittedAtIso);
 
       const rId = document.getElementById("wd-receipt-id");
       const rTime = document.getElementById("wd-receipt-time");

@@ -710,6 +710,11 @@ body.page-reading .eyebrow-dot {
   width: 100%;
 }
 
+.btn:disabled {
+  opacity: 0.56;
+  cursor: not-allowed;
+}
+
 /* ── Main ── */
 .site-main {
   flex: 1 0 auto;
@@ -2298,11 +2303,14 @@ body.page-reading .form-error {
 
 .outcome-summary-label {
   color: var(--studio-muted);
+  flex-shrink: 0;
 }
 
 .outcome-summary-val {
   color: var(--studio-fg);
   text-align: end;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .outcome-actions {
@@ -2548,6 +2556,31 @@ th {
   margin-top: 1.25rem;
 }
 
+.withdraw-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.withdraw-js-notice {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.intake-js-notice {
+  margin: 1rem 0 0;
+  font-size: 0.88rem;
+  color: var(--studio-secondary);
+}
+
+.intake-js-notice a {
+  color: var(--studio-fg);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .withdraw-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2556,12 +2589,14 @@ th {
 
 .withdraw-receipt {
   margin-top: 1.5rem;
-  padding: 1.45rem;
+  padding: clamp(1rem, 4vw, 1.45rem);
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.88);
   border: 1px solid rgba(10, 99, 55, 0.35);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.85rem;
+  overflow-wrap: anywhere;
 }
 
 .withdraw-receipt-badge {
@@ -2569,6 +2604,7 @@ th {
   align-items: center;
   gap: 0.45rem;
   width: fit-content;
+  max-width: 100%;
   padding: 0.32rem 0.75rem;
   border-radius: var(--radius-pill);
   background: rgba(10, 99, 55, 0.12);
@@ -2580,21 +2616,36 @@ th {
 .withdraw-receipt-dl {
   margin: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
   font-size: 0.9rem;
 }
 
 .withdraw-receipt-row {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.35rem 1rem;
   padding-bottom: 0.45rem;
   border-bottom: 1px solid rgba(22, 27, 33, 0.08);
+}
+
+.withdraw-receipt-row span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .withdraw-receipt-row:last-child {
   border-bottom: 0;
   padding-bottom: 0;
+}
+
+.withdraw-receipt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.35rem;
 }
 
 /* ── 10. FOOTER (Deep Obsidian Studio Anchor Across All Pages) ── */

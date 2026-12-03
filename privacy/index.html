@@ -7,9 +7,17 @@
   <meta name="color-scheme" content="light">
   <title>Privacy Policy | Xenomere</title>
   <meta name="description" content="GDPR privacy policy for Xenomere Coaching and the Xenomere mobile apps (iOS &amp; Android). EU-hosted on Hetzner Germany under Xenomere OÜ, Tallinn, Estonia.">
+  <link rel="canonical" href="https://xenomere.com/privacy/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Xenomere Coaching">
+  <meta property="og:title" content="Privacy Policy | Xenomere">
+  <meta property="og:description" content="GDPR privacy policy for Xenomere Coaching and the Xenomere mobile apps (iOS &amp; Android). EU-hosted on Hetzner Germany under Xenomere OÜ, Tallinn, Estonia.">
+  <meta property="og:url" content="https://xenomere.com/privacy/">
   <meta property="og:image" content="https://xenomere.com/assets/og-mark.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <link rel="stylesheet" href="/style.css">
   <script src="/assets/site.js" defer></script>
 </head>
@@ -131,7 +139,7 @@
               <tr>
                 <td><strong>Optional special-category logs (Art. 9, mobile app only)</strong></td>
                 <td>Only for optional modules switched on with your explicit in-app consent: daily symptom/comfort/bloating/mood check-ins, 1-hour post-meal trigger tags, cycle entries, user-entered personal regimen adherence logs, and user-confirmed lab marker entries with verbatim laboratory reference ranges</td>
-                <td>You (in-app entry; on iOS, lab PDF OCR runs 100% on-device via Apple PDFKit/Vision before you confirm saving)</td>
+                <td>You (in-app entry; lab PDF OCR runs 100% on-device via Apple PDFKit/Vision on iOS or Android PdfRenderer + ML Kit Latin OCR before you confirm saving)</td>
                 <td>Personal self-tracking timelines, coaching habit context, and user-exported Clinician Discussion Summary PDFs</td>
               </tr>
               <tr>
@@ -177,7 +185,7 @@
         <p><strong>iOS — Apple Health (HealthKit):</strong> If you grant Apple Health permission on iOS, Xenomere performs optional on-device reading of only the categories you approve in the iOS system sheet — resting heart rate, HRV, VO₂ max, weight, body fat, lean mass, exercise sessions, and optional cycle context — plus optional completed-workout write-back with duplicate protection. HealthKit data is never used for advertising, marketing, or data brokerage, is not stored in iCloud by Xenomere, and is not shared with third parties.</p>
         <p><strong>Android — Google Health Connect:</strong> If you grant Google Health Connect permission on Android, Xenomere performs optional on-device reading of resting heart rate, HRV, VO₂ max, weight, body fat, lean mass, exercise sessions, and optional cycle context (including supported wearable metrics synced through Health Connect), plus optional completed-workout write-back with duplicate protection. <strong>Health Connect metrics stay strictly on-device and are never uploaded to Xenomere servers</strong>, never synced to third-party clouds, and never sold or used for advertising, marketing, or data brokerage. Xenomere’s use of information received from Google Health Connect adheres to the Health Connect Permissions policy, including the Limited Use requirements.</p>
         <p><strong>Permission control &amp; revocation:</strong> Both Apple Health and Google Health Connect integrations are strictly optional. You can grant or revoke individual data categories at any time in your device settings (iOS <strong>Health → Sharing → Apps → Xenomere</strong>; Android <strong>Settings → Health Connect → App permissions → Xenomere</strong>).</p>
-        <p><strong>On-device lab PDF extraction (iOS):</strong> Optional lab PDF text extraction uses Apple’s native on-device PDFKit and Vision frameworks directly on your iPhone. Original lab PDFs are never uploaded to external OCR APIs; only the structured marker values you review and save are stored in your account.</p>
+        <p><strong>On-device lab PDF extraction (iOS &amp; Android):</strong> Optional lab PDF text extraction runs 100% on-device using Apple’s native PDFKit and Vision frameworks on iOS and Android’s PdfRenderer with on-device ML Kit Latin OCR on Android. Original lab PDFs are never uploaded to external OCR APIs; only the structured marker values you review and save are stored in your account.</p>
 
         <h2>6. Zero Third-Party AI Processing</h2>
         <p>In the current release of Xenomere, we do <strong>not</strong> send your personal profile, meals, symptoms, regimen logs, or laboratory results to third-party AI model providers. All coaching notes are authored by your human coach, and in-app training and trend calculations run deterministically.</p>

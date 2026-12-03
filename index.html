@@ -152,7 +152,7 @@
               <div class="iphone-chassis">
                 <div class="iphone-screen">
                   <img
-                    src="/assets/screens/miro-home-upper.webp"
+                    src="/assets/screens/miro-male-upper-front.webp"
                     alt="Xenomere app Home screen showing sculpted backlit obsidian anatomy map, weekly chest set targets, and calibrated session ruler"
                     width="600"
                     height="1305"
@@ -381,7 +381,7 @@
             No spreadsheets, no scattered PDFs, and no noisy chat feed. Your structured training split (calibrated from your logged reps and Reps in Reserve), saved meals, Apple Health &amp; Google Health Connect biometrics, and weekly coaching note sit on a single Home screen.
           </p>
           <p>
-            When a meal causes bloating or a lift bothers a joint, tap <strong>Flag for Weekly Review</strong> directly on that day. On-device lab PDF extraction keeps raw files on your device while displaying your laboratory’s verbatim reference range and personal-history timeline.
+            When a meal causes bloating or a lift bothers a joint, tap <strong>Flag for Weekly Review</strong> directly on that day. On-device lab PDF extraction (iOS &amp; Android) keeps raw files on your device while displaying your laboratory’s verbatim reference range and personal-history timeline.
           </p>
           <div class="spotlight-pills">
             <span class="meta-pill">iOS 17+ &amp; Android</span>
@@ -474,7 +474,7 @@
               <span class="screen-title">Descriptive lab timeline</span>
               <span class="screen-tag">Optional · On-Device</span>
             </div>
-            <span class="screen-desc">On-device PDF text extraction, verbatim lab ranges, and editable Clinician Discussion PDF.</span>
+            <span class="screen-desc">On-device PDF text extraction (iOS &amp; Android), verbatim lab ranges, and editable Clinician Discussion PDF.</span>
           </figcaption>
         </figure>
 
@@ -734,7 +734,7 @@
             <span class="eyebrow-dot" aria-hidden="true"></span>
             <span>Transparent EU &amp; US Tiers</span>
           </div>
-          <h2 class="section-title">Two coaching tiers. 12-week minimum.</h2>
+          <h2 class="section-title">Two coaching tiers. 3-month billing minimum.</h2>
           <p class="section-lede">
             Every enrollment includes the Xenomere app (iOS 17+ &amp; Android), a 30-minute kickoff call, and weekly coach adjustments.
           </p>
@@ -856,13 +856,19 @@
             <span id="intake-step-counter" class="intake-step-counter">Question 01 / 04</span>
             <span class="intake-time-note">~2 min · No card required</span>
           </div>
-          <progress id="intake-progress" class="intake-progress" value="1" max="4"></progress>
+          <progress id="intake-progress" class="intake-progress" value="1" max="4" aria-labelledby="intake-step-counter"></progress>
+
+          <noscript>
+            <div class="outcome-notice">
+              <strong>JavaScript is disabled:</strong> To apply for coaching without this interactive form, email <a href="mailto:contact@xenomere.com?subject=Coaching%20Application%20%E2%80%94%20Fit%20Call%20Request">contact@xenomere.com</a> with your name, preferred tier (Guided, Private, or Undecided), and billing currency (USD or EUR).
+            </div>
+          </noscript>
 
           <form id="intake-form" aria-labelledby="intake-heading" novalidate>
             <h3 id="intake-heading" class="visually-hidden">Xenomere 4-step coaching application</h3>
 
             <!-- Q1: Primary Goal -->
-            <fieldset class="intake-fieldset" data-intake-step="1" data-step-type="radio" data-field-name="goal">
+            <fieldset class="intake-fieldset" data-intake-step="1" data-step-type="radio" data-field-name="goal" disabled>
               <legend class="intake-legend" tabindex="-1">1. What is your primary goal over the next 12 to 24 weeks?</legend>
               <p class="intake-hint">Pick the single outcome that matters most right now.</p>
               <div class="option-stack">
@@ -910,7 +916,7 @@
             </fieldset>
 
             <!-- Q2: Training History -->
-            <fieldset class="intake-fieldset" data-intake-step="2" data-step-type="radio" data-field-name="training_history" hidden>
+            <fieldset class="intake-fieldset" data-intake-step="2" data-step-type="radio" data-field-name="training_history" hidden disabled>
               <legend class="intake-legend" tabindex="-1">2. What is your current training background?</legend>
               <p class="intake-hint">The companion app runs on iOS 17+ and Android and is included with coaching.</p>
               <div class="option-stack">
@@ -948,7 +954,7 @@
             </fieldset>
 
             <!-- Q3: Browser-Local Friction Preview -->
-            <fieldset class="intake-fieldset" data-intake-step="3" data-step-type="checkbox" data-field-name="frictions" hidden>
+            <fieldset class="intake-fieldset" data-intake-step="3" data-step-type="checkbox" data-field-name="frictions" hidden disabled>
               <legend class="intake-legend" tabindex="-1">3. Which friction points complicate standard plans for you?</legend>
               <p class="intake-hint">Used only to preview your setup.</p>
               <div class="option-stack">
@@ -1005,17 +1011,17 @@
               </div>
             </fieldset>
 
-            <!-- Q4: 12-Week Tier Preference & Contact Details -->
-            <fieldset class="intake-fieldset" data-intake-step="4" data-step-type="final" data-field-name="commitment_tier" hidden>
-              <legend class="intake-legend" tabindex="-1">4. Choose your 12-week tier and enter your details</legend>
-              <p class="intake-hint">Both tiers require 12 weeks so weekly adjustments reflect real multi-week trends.</p>
+            <!-- Q4: Tier Preference & Contact Details -->
+            <fieldset class="intake-fieldset" data-intake-step="4" data-step-type="final" data-field-name="commitment_tier" hidden disabled>
+              <legend class="intake-legend" tabindex="-1">4. Choose your coaching tier and enter your details</legend>
+              <p class="intake-hint">Both tiers carry a 3-month billing minimum (approx. 12 weeks) so weekly adjustments reflect real multi-week trends.</p>
               <div class="option-stack">
                 <div class="option-item">
                   <input class="option-input visually-hidden" type="radio" id="tier-guided" name="commitment_tier" value="GUIDED" required>
                   <label class="option-label" for="tier-guided">
                     <span class="option-indicator" aria-hidden="true"></span>
                     <span>
-                      <span class="option-title">Yes: Guided ($199 / €189 mo · $597 / €567 12-week total)</span>
+                      <span class="option-title">Yes: Guided ($199 / €189 mo · $597 / €567 3-mo min)</span>
                       <span class="option-sub">Xenomere app (iOS &amp; Android), kickoff call, and weekly async review with updates.</span>
                     </span>
                   </label>
@@ -1025,7 +1031,7 @@
                   <label class="option-label" for="tier-private">
                     <span class="option-indicator" aria-hidden="true"></span>
                     <span>
-                      <span class="option-title">Yes: Private ($399 / €379 mo · $1,197 / €1,137 12-week total)</span>
+                      <span class="option-title">Yes: Private ($399 / €379 mo · $1,197 / €1,137 3-mo min)</span>
                       <span class="option-sub">Adds bi-weekly 25-min calls, Mon–Fri WhatsApp access, and doctor-visit prep.</span>
                     </span>
                   </label>
@@ -1093,10 +1099,14 @@
             <div class="intake-nav">
               <button id="intake-back" type="button" class="btn btn-glass" enterkeyhint="previous" hidden>Back</button>
               <div class="intake-nav-right">
-                <button id="intake-next" type="button" class="btn btn-obsidian" enterkeyhint="next">Continue</button>
-                <button id="intake-submit" type="submit" class="btn btn-platinum" enterkeyhint="done" hidden>Continue to Booking</button>
+                <button id="intake-next" type="button" class="btn btn-obsidian" enterkeyhint="next" disabled>Continue</button>
+                <button id="intake-submit" type="submit" class="btn btn-platinum" enterkeyhint="done" hidden disabled>Continue to Next Step</button>
               </div>
             </div>
+
+            <p id="intake-js-fallback" class="intake-js-notice">
+              If the interactive application does not activate, email <a href="mailto:contact@xenomere.com?subject=Coaching%20Application%20%E2%80%94%20Fit%20Call%20Request">contact@xenomere.com</a> with your name, preferred tier (Guided, Private, or Undecided), and billing currency (USD or EUR).
+            </p>
           </form>
         </div>
 
@@ -1106,9 +1116,9 @@
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
             <span>Application Complete · Ready for Next Step</span>
           </div>
-          <h3 class="outcome-title" tabindex="-1">You are a fit for a 15-minute coaching call.</h3>
-          <p class="outcome-copy">
-            Book a short 15-minute call directly with Aleksandar to walk through your training week, confirm Guided vs. Private, and decide which optional modules belong on your Home screen. Already spoke with Aleksandar? Go straight to EU Stripe 12-week enrollment below.
+          <h3 id="outcome-qualified-title" class="outcome-title" tabindex="-1">You are a fit for a 15-minute coaching call.</h3>
+          <p id="outcome-qualified-copy" class="outcome-copy">
+            Request a short 15-minute fit call with Aleksandar by email (he replies within 1 business day with call slots — your details stay local until you send the email), or go straight to EU Stripe checkout below.
           </p>
 
           <div class="outcome-summary">
@@ -1118,7 +1128,7 @@
             </div>
             <div class="outcome-summary-row">
               <span class="outcome-summary-label">Billing terms</span>
-              <span class="outcome-summary-val mono" id="sum-price">Billed monthly ($199/mo × 3 months · $597 12-wk min · 0% VAT)</span>
+              <span class="outcome-summary-val mono" id="sum-price">Billed monthly ($199/mo × 3 mo · $597 3-mo min · 0% VAT)</span>
             </div>
             <div class="outcome-summary-row">
               <span class="outcome-summary-label">Kickoff preview</span>
@@ -1238,7 +1248,7 @@
         <details>
           <summary>9. How is billing handled, and what happens to my data after 12 weeks?</summary>
           <div class="faq-body">
-            <p>Both tiers are billed monthly on the web via Stripe Payments Europe through Xenomere OÜ (Guided: $199 / €189 mo × 3 months = $597 / €567; Private: $399 / €379 mo × 3 months = $1,197 / €1,137; final price, 0% VAT). EU/EEA consumers retain their statutory 14-day right of withdrawal at <a href="/withdraw/">xenomere.com/withdraw/</a>. After week 12, coaching continues month-to-month (cancel up to 24h before renewal via the <a href="https://xenomere-beta.vixya.uk/billing" rel="noopener noreferrer">Stripe Customer Portal</a> or 2 business days before renewal via email), and you can export your full personal history anytime before cancelling.</p>
+            <p>Both tiers are billed monthly on the web via Stripe Payments Europe through Xenomere OÜ (Guided: $199 / €189 mo × 3 monthly cycles = $597 / €567; Private: $399 / €379 mo × 3 monthly cycles = $1,197 / €1,137; final price, 0% VAT). EU/EEA consumers retain their statutory 14-day right of withdrawal at <a href="/withdraw/">xenomere.com/withdraw/</a>. After the initial 3 monthly billing cycles (approx. 12 weeks), coaching continues month-to-month (cancel up to 24h before your fourth or any later billing date via the <a href="https://xenomere-beta.vixya.uk/billing" rel="noopener noreferrer">Stripe Customer Portal</a> or 2 business days before renewal via email), and you can export your full personal history anytime before cancelling.</p>
           </div>
         </details>
 

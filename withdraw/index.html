@@ -7,9 +7,17 @@
   <meta name="color-scheme" content="light">
   <title>Withdraw From Contract | Xenomere</title>
   <meta name="description" content="Online statutory 14-day EU/EEA contract withdrawal function for Xenomere Coaching pursuant to Directive (EU) 2023/2673 Art. 11a and Estonian VÕS § 56.">
+  <link rel="canonical" href="https://xenomere.com/withdraw/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Xenomere Coaching">
+  <meta property="og:title" content="Withdraw From Contract | Xenomere">
+  <meta property="og:description" content="Online statutory 14-day EU/EEA contract withdrawal function for Xenomere Coaching pursuant to Directive (EU) 2023/2673 Art. 11a and Estonian VÕS § 56.">
+  <meta property="og:url" content="https://xenomere.com/withdraw/">
   <meta property="og:image" content="https://xenomere.com/assets/og-mark.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <link rel="stylesheet" href="/style.css">
   <script src="/assets/config.js" defer></script>
   <script src="/assets/site.js" defer></script>
@@ -82,33 +90,41 @@
           <p><strong>14-Day Right of Withdrawal:</strong> EU/EEA consumers may withdraw from a Xenomere Coaching distance contract within <strong>14 calendar days</strong> of contract conclusion without giving any reason (Estonian Law of Obligations Act (VÕS) § 56; Directive 2011/83/EU Art. 9 &amp; Art. 11a). Complete the four fields below and click <strong>Confirm withdrawal</strong>.</p>
         </div>
 
-        <form id="withdrawal-form" class="withdraw-form" novalidate>
-          <div class="withdraw-grid">
-            <div class="field">
-              <label for="wd-name">Full name <span aria-hidden="true">*</span></label>
-              <input type="text" id="wd-name" name="fullName" autocomplete="name" maxlength="120" required>
-            </div>
-
-            <div class="field">
-              <label for="wd-tier">Service tier ordered <span aria-hidden="true">*</span></label>
-              <select id="wd-tier" name="tier" required>
-                <option value="">Select coaching tier…</option>
-                <option value="guided">Guided Coaching ($199 / €189 mo)</option>
-                <option value="private">Private Coaching ($399 / €379 mo)</option>
-                <option value="other">Other / Unsure</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="wd-ref">Order date or Stripe receipt / reference <span aria-hidden="true">*</span></label>
-              <input type="text" id="wd-ref" name="contractReference" placeholder="e.g. 2026-12-01 or Stripe receipt #…" maxlength="160" required>
-            </div>
-
-            <div class="field">
-              <label for="wd-email">Email address for confirmation <span aria-hidden="true">*</span></label>
-              <input type="email" id="wd-email" name="confirmationEmail" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" required>
-            </div>
+        <noscript>
+          <div class="legal-callout legal-callout--caution">
+            <p><strong>JavaScript is disabled:</strong> To submit your statutory 14-day EU/EEA withdrawal notice directly without using this form, email <a href="mailto:contact@xenomere.com?subject=Contract%20Withdrawal%20Notice">contact@xenomere.com</a> with your full name, service tier, order date or Stripe reference, and confirmation email, or write to <strong>Xenomere OÜ, Narva mnt 5, 10117 Tallinn, Estonia</strong>.</p>
           </div>
+        </noscript>
+
+        <form id="withdrawal-form" class="withdraw-form" novalidate>
+          <fieldset id="wd-fieldset" class="withdraw-fieldset" disabled>
+            <div class="withdraw-grid">
+              <div class="field">
+                <label for="wd-name">Full name <span aria-hidden="true">*</span></label>
+                <input type="text" id="wd-name" name="fullName" autocomplete="name" minlength="2" maxlength="120" required>
+              </div>
+
+              <div class="field">
+                <label for="wd-tier">Service tier ordered <span aria-hidden="true">*</span></label>
+                <select id="wd-tier" name="tier" required>
+                  <option value="">Select coaching tier…</option>
+                  <option value="guided">Guided Coaching ($199 / €189 mo)</option>
+                  <option value="private">Private Coaching ($399 / €379 mo)</option>
+                  <option value="other">Other / Unsure</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="wd-ref">Order date or Stripe receipt / reference <span aria-hidden="true">*</span></label>
+                <input type="text" id="wd-ref" name="contractReference" placeholder="e.g. 2026-12-01 or Stripe receipt #…" minlength="2" maxlength="200" required>
+              </div>
+
+              <div class="field">
+                <label for="wd-email">Email address for confirmation <span aria-hidden="true">*</span></label>
+                <input type="email" id="wd-email" name="confirmationEmail" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="160" required>
+              </div>
+            </div>
+          </fieldset>
 
           <div id="wd-error" class="form-error" role="alert" hidden>
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="flex-shrink:0; margin-top:2px;">
@@ -123,8 +139,12 @@
           </div>
 
           <div>
-            <button id="wd-submit" type="submit" class="btn btn-primary-light">Confirm withdrawal</button>
+            <button id="wd-submit" type="submit" class="btn btn-primary-light" disabled>Confirm withdrawal</button>
           </div>
+
+          <p id="wd-js-fallback" class="withdraw-js-notice">
+            If the form does not activate, send your withdrawal notice directly to <a href="mailto:contact@xenomere.com?subject=Contract%20Withdrawal%20Notice">contact@xenomere.com</a> (or Xenomere OÜ, Narva mnt 5, 10117 Tallinn, Estonia) with your name, service tier, and order date or Stripe reference.
+          </p>
         </form>
 
         <section id="wd-receipt" class="withdraw-receipt" aria-live="polite" hidden>
@@ -153,17 +173,20 @@
               <span class="mono" id="wd-receipt-email">—</span>
             </div>
           </div>
+          <div class="withdraw-receipt-actions">
+            <button id="wd-reset" type="button" class="btn btn-secondary-light">Submit another withdrawal</button>
+          </div>
         </section>
 
         <h2>Refund Timing &amp; Proportionate Charge Rule</h2>
         <ul>
           <li><strong>Reimbursement within 14 days (VÕS § 56¹):</strong> We reimburse all payments received from you without undue delay and no later than 14 calendar days from receiving your withdrawal notice, using your original Stripe payment method without fees.</li>
-          <li><strong>Proportionate fee only upon express prior start request (VÕS § 55(3) &amp; § 56²(5)):</strong> If you expressly requested at checkout that coaching onboarding, kickoff scheduling, and Xenomere app access (iOS 17+ &amp; Android) begin during the 14-day withdrawal period, only the proportionate amount corresponding to services actually delivered up to your withdrawal notice is deducted pro rata against the 12-week contract total.</li>
+          <li><strong>Proportionate fee only upon express prior start request (VÕS § 55(3) &amp; § 56²(5)):</strong> If you expressly requested at checkout that coaching onboarding, kickoff scheduling, and Xenomere app access (iOS 17+ &amp; Android) begin during the 14-day withdrawal period, only the proportionate amount corresponding to services actually delivered up to your withdrawal notice is deducted pro rata against the three-month minimum contract total (three monthly billing cycles).</li>
           <li><strong>Alternative notice methods:</strong> You may also withdraw by emailing <a href="mailto:contact@xenomere.com">contact@xenomere.com</a> or writing to <strong>Xenomere OÜ, Narva mnt 5, 10117 Tallinn, Estonia</strong>. Full statutory wording and the EU Annex I(B) Model Withdrawal Form appear in <a href="/terms/">Terms of Service § 3.1</a>.</li>
         </ul>
 
-        <h2>After Week 12 (Standard Subscription Cancellation)</h2>
-        <p>If more than 14 days have elapsed and you wish to cancel monthly renewal after your 12-week minimum term, use the <a href="https://xenomere-beta.vixya.uk/billing" rel="noopener noreferrer">Stripe Customer Portal</a> up to 24 hours before your next billing date, or email <a href="mailto:contact@xenomere.com">contact@xenomere.com</a> at least 2 business days before your next billing date.</p>
+        <h2>After the Initial 3 Monthly Billing Cycles (Standard Subscription Cancellation)</h2>
+        <p>If more than 14 days have elapsed and you wish to cancel monthly renewal after your initial three monthly billing cycles (approx. 12 weeks), use the <a href="https://xenomere-beta.vixya.uk/billing" rel="noopener noreferrer">Stripe Customer Portal</a> up to 24 hours before your fourth or any subsequent billing date, or email <a href="mailto:contact@xenomere.com">contact@xenomere.com</a> at least 2 business days before your next billing date.</p>
       </div>
     </div>
   </section>
