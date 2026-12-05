@@ -78,7 +78,7 @@
     <div class="container container--reading">
       <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>GDPR Erasure &amp; Portability</span></div>
       <h1 id="main-content" class="legal-title" tabindex="-1">Delete Your Xenomere Account</h1>
-      <p class="legal-meta">App: Xenomere (iOS 17+ &amp; Android) · Operator: Xenomere OÜ</p>
+      <p class="legal-meta">App: Xenomere (iOS 17+ &amp; Android 8.0+) · Operator: Xenomere OÜ</p>
     </div>
   </section>
 
@@ -91,11 +91,12 @@
 
         <h2>Option A: Delete inside the Xenomere app (immediate)</h2>
         <ol>
-          <li>Open the Xenomere app (iOS or Android) and tap the <strong>Settings</strong> gear on Home.</li>
-          <li><strong>Export any records you want to keep before deleting (platform-specific):</strong>
+          <li>Open the Xenomere app (iOS 17+ or Android 8.0+) and tap the <strong>Settings</strong> gear on Home.</li>
+          <li><strong>Export and verify any records you want to keep before deleting (platform-specific):</strong>
             <ul>
-              <li><strong>iPhone (iOS):</strong> Tap <strong>Export Data</strong> in Settings to save your server-stored account JSON. If you saved any lab marker rows locally on-device without syncing them to Lab Timeline, also export your <strong>Doctor / Clinician Summary PDF</strong> before deleting (local-only lab rows are not included in the server JSON export).</li>
-              <li><strong>Android:</strong> Settings does not yet include a one-tap general account export. Email <a href="mailto:contact@xenomere.com?subject=Data%20Export%20Request">contact@xenomere.com</a> from your registered account email to request your GDPR portability export (and save any Doctor / Clinician Summary PDFs you need) <strong>before</strong> confirming deletion.</li>
+              <li><strong>iPhone (iOS):</strong> Tap <strong>Export Data</strong> in Settings to save your server-stored account JSON.</li>
+              <li><strong>Android:</strong> Settings does not yet include a one-tap general account export. Email <a href="mailto:contact@xenomere.com?subject=Data%20Export%20Request">contact@xenomere.com</a> from your registered account email and <strong>wait to receive your GDPR portability export before confirming deletion</strong>.</li>
+              <li><strong>Local-only lab records (both iOS &amp; Android):</strong> Both apps let you save reviewed lab rows locally on your device without syncing them to Lab Timeline — those local-only rows are not included in server JSON or email portability exports. In addition, the in-app <strong>Doctor / Clinician Summary PDF</strong> covers at most the last <strong>84 days</strong>. Before deleting, verify the dates and rows inside your saved copy and preserve any older local lab records separately (local-only rows cannot be recovered after deletion).</li>
             </ul>
           </li>
           <li>Scroll to <strong>Delete Account</strong>, review the confirmation notice, and confirm deletion (you may be asked to re-authenticate for security).</li>
@@ -125,7 +126,7 @@
           <li><strong>Tax, billing &amp; withdrawal records:</strong> Invoices, Stripe payment records, and statutory withdrawal notices are retained for up to 7 years from the end of the financial year under the Estonian Accounting Act § 12.</li>
           <li><strong>90-day anti-recreation billing hashes:</strong> One-way hashed identifiers of your deleted email and Stripe IDs (customer, subscription, and checkout session) are kept for <strong>90 days</strong> and automatically purged by daily housekeeping solely to prevent delayed Stripe webhooks from recreating a deleted account.</li>
           <li><strong>Non-PII admin audit metadata:</strong> Immutable internal admin audit logs retain only non-PII action metadata (opaque IDs and action types; all client rollback snapshots cascade on deletion).</li>
-          <li><strong>Rolling encrypted backups:</strong> Overwritten automatically and expired within <strong>30 days</strong>.</li>
+          <li><strong>Rolling server backups:</strong> Automatically pruned and expired within <strong>30 days</strong> (deleted records are never restored to active service).</li>
         </ul>
 
         <h2>Coaching billing &amp; external services</h2>
