@@ -94,7 +94,7 @@
 
         <h2>2. Authenticated App &amp; Admin Sessions</h2>
         <p>Both the native Xenomere mobile apps (iOS 17+ via Apple’s sandboxed <code>HTTPCookieStorage</code> and Android via encrypted app storage) and authenticated web endpoints on our backend use strictly necessary, first-party <code>HttpOnly; Secure</code> cookies solely to keep you signed in and protect account security. Under EU ePrivacy Directive Article 5(3) and Estonian Electronic Communications Act § 102(4), strictly necessary authentication cookies do not require a consent banner.</p>
-        <div class="table-wrap">
+        <div class="table-wrap" role="region" tabindex="0" aria-label="Strictly necessary backend authentication cookies">
           <table>
             <caption>Strictly necessary authentication and security cookies on backend API/admin hosts</caption>
             <thead>
@@ -108,8 +108,14 @@
             <tbody>
               <tr>
                 <td><code>xenomere_session</code></td>
-                <td>Maintains an authenticated client session (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code>).</td>
+                <td>Maintains an authenticated client session on <code>xenomere-beta.vixya.uk</code> (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code>, <code>Path=/</code>).</td>
                 <td>Up to 30 days (cleared immediately on sign-out or session revocation)</td>
+                <td>Strictly necessary</td>
+              </tr>
+              <tr>
+                <td><code>xenomere_billing_portal</code></td>
+                <td>Short-lived email-OTP session on <code>xenomere-beta.vixya.uk</code> strictly for the Stripe Billing Portal handoff (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code>, <code>Path=/</code>; never grants general app API access or signs out your mobile app).</td>
+                <td>15 minutes</td>
                 <td>Strictly necessary</td>
               </tr>
               <tr>

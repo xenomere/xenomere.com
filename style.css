@@ -242,7 +242,7 @@ body.page-studio a {
   text-decoration-color: rgba(244, 247, 250, 0.36);
 }
 
-body.page-reading a {
+body.page-reading main a:not(.btn) {
   color: var(--emerald-ink);
 }
 
@@ -253,12 +253,13 @@ button, [role="button"], summary, .option-label, .toggle-switch {
   -webkit-touch-callout: none;
 }
 
-body.page-reading :where(a, button, summary, input, textarea, select, [tabindex="-1"]):focus-visible {
+body.page-reading :where(a, button, summary, input, textarea, select, [tabindex="0"], [tabindex="-1"]):focus-visible {
   outline: 3px solid var(--focus-ring-light);
   outline-offset: 2px;
 }
 
-body.page-studio :where(a, button, summary, input, textarea, select, [tabindex="-1"]):focus-visible,
+body.page-studio :where(a, button, summary, input, textarea, select, [tabindex="0"], [tabindex="-1"]):focus-visible,
+.Drawer :where(a, button):focus-visible,
 .site-footer :where(a, button):focus-visible {
   outline: 3px solid var(--focus-ring-dark);
   outline-offset: 2px;
@@ -2319,6 +2320,18 @@ body.page-reading .form-error {
   gap: 0.85rem;
 }
 
+.outcome-checkout-note {
+  margin: -0.35rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--studio-secondary);
+}
+
+.outcome-checkout-note strong {
+  color: var(--studio-fg);
+  font-weight: 500;
+}
+
 .outcome-notice {
   padding: 0.95rem 1.15rem;
   border-radius: 14px;
@@ -2376,6 +2389,16 @@ body.page-reading .legal-card details {
   padding: 1.05rem 1.35rem;
   font-weight: 400;
   cursor: pointer;
+}
+
+.faq-accordion summary:focus-visible,
+.legal-card summary:focus-visible {
+  outline-offset: -3px;
+  border-radius: 16px;
+}
+
+body.page-studio .faq-accordion summary:focus-visible {
+  border-radius: 20px;
 }
 
 .faq-accordion summary::-webkit-details-marker,
@@ -2712,6 +2735,10 @@ th {
   padding: 0;
   display: grid;
   gap: 0.45rem;
+}
+
+.site-footer a {
+  color: var(--studio-secondary);
 }
 
 .footer-col a {

@@ -106,7 +106,7 @@
         <p>This policy covers the public website at <code>xenomere.com</code>, coaching intake, fit-call scheduling, statutory contract withdrawal requests, and the login-only Xenomere companion applications (iOS and Android) provided to active coaching clients. Xenomere is not a medical device and does not provide medical care or Medical Nutrition Therapy (MNT).</p>
 
         <h2>3. Data We Collect</h2>
-        <div class="table-wrap">
+        <div class="table-wrap" role="region" tabindex="0" aria-label="Personal data categories, sources, and processing purposes">
           <table>
             <caption>Personal data categories, sources, and processing purposes</caption>
             <thead>
@@ -133,7 +133,7 @@
               <tr>
                 <td><strong>Core fitness &amp; nutrition</strong></td>
                 <td>Workout logs (exercises, sets, reps, weight, RIR, session notes), daily nutrition and meal logs, body-weight/waist trends, “Flag for Weekly Review” notes, Coach Weekly Notes</td>
-                <td>You (manual entry) and your coach via the Xenomere admin console</td>
+                <td>You (manual entry, or optional on-device voice workout entry where available) and your coach via the Xenomere admin console</td>
                 <td>Delivering strength programming, nutrition adjustments, and weekly async reviews</td>
               </tr>
               <tr>
@@ -144,7 +144,7 @@
               </tr>
               <tr>
                 <td><strong>Apple Health (iOS) &amp; Google Health Connect (Android)</strong></td>
-                <td>Optional on-device reading of authorized metrics: resting heart rate, HRV, VO₂ max, weight, body fat, lean mass, exercise sessions, and optional cycle context — plus optional completed-workout write-back</td>
+                <td>Optional on-device reading of authorized metrics: resting heart rate, HRV, VO₂ max, weight, body fat, lean mass, waist circumference (iOS), exercise sessions, and optional cycle context — plus optional completed-workout write-back</td>
                 <td>Apple HealthKit (iOS) or Google Health Connect (Android), including supported wearables synced through them</td>
                 <td>Displaying recovery and body-composition context alongside training trends on-device and writing completed Xenomere workouts back when enabled. Health Connect metrics stay strictly on-device and are never uploaded to Xenomere servers.</td>
               </tr>
@@ -182,16 +182,17 @@
         </ul>
 
         <h2 id="health-wearables">5. Health &amp; Wearable Data: Apple Health (iOS), Google Health Connect (Android) &amp; On-Device Processing</h2>
-        <p><strong>iOS — Apple Health (HealthKit):</strong> If you grant Apple Health permission on iOS, Xenomere performs optional on-device reading of only the categories you approve in the iOS system sheet — resting heart rate, HRV, VO₂ max, weight, body fat, lean mass, exercise sessions, and optional cycle context — plus optional completed-workout write-back with duplicate protection. HealthKit data is never used for advertising, marketing, or data brokerage, is not stored in iCloud by Xenomere, and is not shared with third parties.</p>
+        <p><strong>iOS — Apple Health (HealthKit):</strong> If you grant Apple Health permission on iOS, Xenomere performs optional on-device reading of only the categories you approve in the iOS system sheet — resting heart rate, HRV, VO₂ max, weight, body fat, lean mass, waist circumference, exercise sessions, and optional cycle context — plus optional completed-workout write-back with duplicate protection. HealthKit data is never used for advertising, marketing, or data brokerage, is not stored in iCloud by Xenomere, and is not shared with third parties.</p>
         <p><strong>Android — Google Health Connect:</strong> If you grant Google Health Connect permission on Android, Xenomere performs optional on-device reading of resting heart rate, HRV, VO₂ max, weight, body fat, lean mass, exercise sessions, and optional cycle context (including supported wearable metrics synced through Health Connect), plus optional completed-workout write-back with duplicate protection. <strong>Health Connect metrics stay strictly on-device and are never uploaded to Xenomere servers</strong>, never synced to third-party clouds, and never sold or used for advertising, marketing, or data brokerage. Xenomere’s use of information received from Google Health Connect adheres to the Health Connect Permissions policy, including the Limited Use requirements.</p>
-        <p><strong>Permission control &amp; revocation:</strong> Both Apple Health and Google Health Connect integrations are strictly optional. You can grant or revoke individual data categories at any time in your device settings (iOS <strong>Health → Sharing → Apps → Xenomere</strong>; Android <strong>Settings → Health Connect → App permissions → Xenomere</strong>).</p>
-        <p><strong>On-device lab PDF extraction (iOS &amp; Android):</strong> Optional lab PDF text extraction runs 100% on-device using Apple’s native PDFKit and Vision frameworks on iOS and Android’s PdfRenderer with on-device ML Kit Latin OCR on Android. Original lab PDFs are never uploaded to external OCR APIs; only the structured marker values you review and save are stored in your account.</p>
+        <p><strong>Permission control &amp; revocation:</strong> Both Apple Health and Google Health Connect integrations are strictly optional device-level OS permissions (not revocable server OAuth tokens). You can grant or revoke individual data categories at any time in your device settings (iOS <strong>Health → Sharing → Apps → Xenomere</strong>; Android <strong>Settings → Health Connect → App permissions → Xenomere</strong>).</p>
+        <p><strong>On-device lab PDF extraction (iOS &amp; Android):</strong> Optional lab PDF text extraction runs 100% on-device using Apple’s native PDFKit and Vision frameworks on iOS and Android’s PdfRenderer with on-device ML Kit Latin OCR on Android. Original lab PDFs are never uploaded to external OCR APIs; only the structured marker values you review and save are stored in your account (or kept locally on-device if you choose local-only save on iOS).</p>
+        <p><strong>Optional on-device voice workout logging (iOS &amp; Android, where available in supported app versions):</strong> If you choose to log workout sets by voice, the app requests device microphone permission (and Apple on-device Speech Recognition permission on iOS) solely to run native on-device speech recognition (Apple’s on-device <code>SFSpeechRecognizer</code> on iOS; Android’s <code>SpeechRecognizer.createOnDeviceSpeechRecognizer</code> on Android). <strong>Spoken audio and temporary transcripts stay strictly on your device and are never uploaded to or stored on Xenomere servers or third-party AI APIs.</strong> Recognized sets are displayed in a review sheet first — only the structured exercise, weight, rep, and RIR values you explicitly approve and save enter your workout log, and manual typed entry always remains available without granting microphone permission.</p>
 
         <h2>6. Zero Third-Party AI Processing</h2>
         <p>In the current release of Xenomere, we do <strong>not</strong> send your personal profile, meals, symptoms, regimen logs, or laboratory results to third-party AI model providers. All coaching notes are authored by your human coach, and in-app training and trend calculations run deterministically.</p>
 
         <h2>7. EU Hosting, Data Processors &amp; International Transfers</h2>
-        <div class="table-wrap">
+        <div class="table-wrap" role="region" tabindex="0" aria-label="EU hosting and third-party data processors">
           <table>
             <caption>Infrastructure hosts and service processors</caption>
             <thead>
@@ -260,7 +261,8 @@
         <h2>8. Data Retention &amp; Deletion Behavior</h2>
         <ul>
           <li><strong>Active accounts:</strong> Retained while your coaching account remains active so multi-month training and progress history stays intact. Unconverted fit-call inquiries are erased within 6 months of last contact.</li>
-          <li><strong>Account deletion &amp; <code>UserConsent</code> cascade:</strong> Deleting your account in-app via <code>DELETE /api/me</code> immediately deletes active application records—and active in-app <code>UserConsent</code> rows cascade and are permanently deleted on <code>DELETE /api/me</code>. Email deletion requests are completed within 30 days (usually within 2 business days). Encrypted rolling backups expire automatically on their fixed rotation cycle.</li>
+          <li><strong>Account deletion &amp; <code>UserConsent</code> cascade:</strong> Deleting your account in-app via <code>DELETE /api/me</code> immediately deletes active application records—and active in-app <code>UserConsent</code> rows cascade and are permanently deleted on <code>DELETE /api/me</code>. Email deletion requests are completed within 30 days (usually within 2 business days). Encrypted rolling backups expire automatically within <strong>30 days</strong>.</li>
+          <li><strong>90-day anti-recreation billing hashes:</strong> On account deletion, Xenomere retains one-way hashed tombstones of your deleted email address and Stripe identifiers (customer, subscription, and checkout session) for <strong>90 days</strong> (automatically purged by daily housekeeping) solely to prevent delayed Stripe webhooks from recreating a deleted account.</li>
           <li><strong>Internal admin audit logs:</strong> Immutable internal admin audit logs retain only non-PII action metadata (opaque IDs and action types); any client rollback snapshots cascade immediately on <code>DELETE /api/me</code>.</li>
           <li><strong>Accounting, billing &amp; withdrawal records:</strong> Invoices, Stripe payment records, and statutory withdrawal notices are kept for up to 7 years from the end of the financial year as required by the Estonian Accounting Act § 12.</li>
         </ul>
@@ -268,7 +270,7 @@
         <h2>9. Your GDPR &amp; US Privacy Rights</h2>
         <p>Depending on your residence, you have the right to access, rectify, export (data portability), restrict, object to processing, withdraw GDPR Article 9 consent at any time, and erase your personal data. We do not sell personal information or share it for cross-context behavioral advertising under US state privacy laws (such as CCPA/CPRA).</p>
         <ul>
-          <li><strong>In-app:</strong> Export your data or delete your account under Settings / Profile.</li>
+          <li><strong>In-app &amp; export:</strong> Delete your account anytime under Settings. On iPhone (iOS), export server-stored account JSON under Settings and export your Doctor / Clinician Summary PDF for any local-only lab rows before deleting; on Android, request your GDPR data-portability export via <a href="mailto:contact@xenomere.com?subject=Data%20Export%20Request">contact@xenomere.com</a> before deleting.</li>
           <li><strong>Web instructions:</strong> <a href="/delete-account/">xenomere.com/delete-account</a></li>
           <li><strong>Direct email:</strong> <a href="mailto:contact@xenomere.com">contact@xenomere.com</a> (we verify identity and respond within 30 days).</li>
         </ul>

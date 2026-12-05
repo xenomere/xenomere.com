@@ -22,10 +22,19 @@
     if (!scroller || !sheet || !closeBtn) return;
 
     let isOpening = false;
+    let openGuardTimer = null;
+
+    function clearOpenGuard() {
+      if (openGuardTimer !== null) {
+        window.clearTimeout(openGuardTimer);
+        openGuardTimer = null;
+      }
+    }
 
     async function openDrawer() {
       if (drawer.open) return;
       isOpening = true;
+      clearOpenGuard();
       drawer.showModal();
 
       if (!CSS.supports("scroll-initial-target", "nearest")) {
@@ -35,18 +44,29 @@
         );
       }
 
+      if (!drawer.open) {
+        isOpening = false;
+        return;
+      }
+
       scroller.scrollTo({ left: 0, behavior: "auto" });
       openBtn.setAttribute("aria-expanded", "true");
-      isOpening = false;
+      openGuardTimer = window.setTimeout(() => {
+        isOpening = false;
+        openGuardTimer = null;
+      }, 650);
     }
 
     function closeDrawer() {
       if (!drawer.open) return;
+      isOpening = false;
+      clearOpenGuard();
       scroller.scrollTo({ left: scroller.offsetWidth, behavior: "auto" });
     }
 
     function finalizeClose() {
       if (!drawer.open || isOpening) return;
+      clearOpenGuard();
       drawer.close();
       openBtn.setAttribute("aria-expanded", "false");
     }
@@ -56,12 +76,15 @@
       (entries) => {
         const entry = entries[entries.length - 1];
         if (!entry) return;
-        if (entry.intersectionRatio < visibleThreshold) finalizeClose();
-        if (entry.intersectionRatio >= 0.98) {
+        if (entry.intersectionRatio >= 0.5) {
+          isOpening = false;
+          clearOpenGuard();
           openBtn.setAttribute("aria-expanded", "true");
+        } else if (entry.intersectionRatio < visibleThreshold) {
+          finalizeClose();
         }
       },
-      { root: drawer, threshold: [visibleThreshold, 1] }
+      { root: drawer, threshold: [visibleThreshold, 0.5, 0.98] }
     );
     observer.observe(sheet);
 
@@ -721,6 +744,7 @@
       const shouldFocus = opts.focus !== false;
       const shouldAnnounce = opts.announce !== false;
       const shouldFireWebhook = opts.fireWebhook !== false;
+      const initialWebhookConfirmed = Boolean(opts.webhookConfirmed);
 
       formWrap.hidden = true;
       hideAllOutcomes();
@@ -728,7 +752,8 @@
 
       lastQualifiedState = {
         payload: Object.assign({}, payload),
-        localPreviewModules: localPreviewModules.slice()
+        localPreviewModules: localPreviewModules.slice(),
+        webhookConfirmed: initialWebhookConfirmed
       };
 
       const isUndecided = payload.selectedTier === "UNDECIDED";
@@ -763,30 +788,54 @@
       const sumPrice = document.getElementById("sum-price");
       const sumModules = document.getElementById("sum-modules");
       const sumRef = document.getElementById("sum-ref");
+      const checkoutNote = document.getElementById("outcome-checkout-note");
+      const previewNotice = document.getElementById("checkout-preview-notice");
 
-      if (copyEl) {
-        const localNote = intakeWebhookLive
-          ? " — your contact details have been submitted for scheduling"
-          : " — your details stay local until you send the email";
-        if (isUndecided) {
-          copyEl.textContent = bookingLive
-            ? "Book a short 15-minute call directly with Aleksandar to walk through your training week, pick Guided vs. Private, and decide which optional modules belong on your Home screen. Ready to enroll directly? Click Edit answers and choose Guided or Private."
-            : "Request a short 15-minute fit call with Aleksandar by email to pick Guided vs. Private and decide which optional modules belong on your Home screen" +
-              localNote +
-              ". Ready to enroll directly? Click Edit answers and choose Guided or Private.";
-        } else if (checkoutLive) {
-          copyEl.textContent = bookingLive
-            ? "Book a short 15-minute call directly with Aleksandar to walk through your training week, confirm your setup, and decide which optional modules belong on your Home screen. Already spoke with Aleksandar? Go straight to EU Stripe checkout below."
-            : "Request a short 15-minute fit call with Aleksandar by email (he replies within 1 business day with call slots" +
-              localNote +
-              "), or go straight to EU Stripe checkout below.";
-        } else {
-          copyEl.textContent = bookingLive
-            ? "Book a short 15-minute call directly with Aleksandar to walk through your training week and confirm your setup, or request your EU Stripe checkout link by email below."
-            : "Request a short 15-minute fit call or your EU Stripe checkout link with Aleksandar by email (he replies within 1 business day" +
-              localNote +
-              ").";
+      function updateQualifiedCopy(webhookConfirmed) {
+        if (copyEl) {
+          const localNote = webhookConfirmed
+            ? " — your contact details have been submitted for scheduling"
+            : " — your details stay local until you send the email";
+          if (isUndecided) {
+            copyEl.textContent = bookingLive
+              ? "Book a short 15-minute call directly with Aleksandar to walk through your training week, pick Guided vs. Private, and decide which optional modules belong on your Home screen. Ready to enroll directly? Click Edit answers and choose Guided or Private."
+              : "Request a short 15-minute fit call with Aleksandar by email to pick Guided vs. Private and decide which optional modules belong on your Home screen" +
+                localNote +
+                ". Ready to enroll directly? Click Edit answers and choose Guided or Private.";
+          } else if (checkoutLive) {
+            copyEl.textContent = bookingLive
+              ? "Book a short 15-minute call directly with Aleksandar to walk through your training week, confirm your setup, and decide which optional modules belong on your Home screen. Already spoke with Aleksandar? Go straight to EU Stripe checkout below."
+              : "Request a short 15-minute fit call with Aleksandar by email (he replies within 1 business day with call slots" +
+                localNote +
+                "), or go straight to EU Stripe checkout below.";
+          } else {
+            copyEl.textContent = bookingLive
+              ? "Book a short 15-minute call directly with Aleksandar to walk through your training week and confirm your setup, or request your EU Stripe checkout link by email below."
+              : "Request a short 15-minute fit call or your EU Stripe checkout link with Aleksandar by email (he replies within 1 business day" +
+                localNote +
+                ").";
+          }
         }
+
+        if (previewNotice) {
+          if (!bookingLive) {
+            previewNotice.textContent = webhookConfirmed
+              ? "Email fit-call scheduling: Clicking “Request 15-Minute Fit Call via Email” opens a pre-filled email to contact@xenomere.com. Aleksandar replies within 1 business day."
+              : "Email fit-call scheduling: Clicking “Request 15-Minute Fit Call via Email” opens a pre-filled email to contact@xenomere.com — Xenomere receives your inquiry only once you send it. Aleksandar replies within 1 business day.";
+            previewNotice.hidden = false;
+          } else if (!isUndecided && !checkoutLive) {
+            previewNotice.textContent =
+              "Direct onboarding with Aleksandar: Clicking the checkout button opens a pre-filled request straight to contact@xenomere.com. Aleksandar replies within 1 business day with your EU Stripe checkout link.";
+            previewNotice.hidden = false;
+          } else {
+            previewNotice.hidden = true;
+          }
+        }
+      }
+
+      updateQualifiedCopy(initialWebhookConfirmed);
+      if (checkoutNote) {
+        checkoutNote.hidden = !checkoutLive;
       }
 
       const fallbackTierName =
@@ -845,7 +894,6 @@
 
       const bookBtn = document.getElementById("qualified-book-btn");
       const checkoutBtn = document.getElementById("qualified-checkout-btn");
-      const previewNotice = document.getElementById("checkout-preview-notice");
 
       const summaryBody = [
         "Hi Aleksandar / Xenomere team,",
@@ -931,30 +979,32 @@
         }
       }
 
-      if (previewNotice) {
-        if (!bookingLive) {
-          previewNotice.textContent = intakeWebhookLive
-            ? "Email fit-call scheduling: Clicking “Request 15-Minute Fit Call via Email” opens a pre-filled email to contact@xenomere.com. Aleksandar replies within 1 business day."
-            : "Email fit-call scheduling: Clicking “Request 15-Minute Fit Call via Email” opens a pre-filled email to contact@xenomere.com — Xenomere receives your inquiry only once you send it. Aleksandar replies within 1 business day.";
-          previewNotice.hidden = false;
-        } else if (!isUndecided && !checkoutLive) {
-          previewNotice.textContent =
-            "Direct onboarding with Aleksandar: Clicking the checkout button opens a pre-filled request straight to contact@xenomere.com. Aleksandar replies within 1 business day with your EU Stripe checkout link.";
-          previewNotice.hidden = false;
-        } else {
-          previewNotice.hidden = true;
-        }
-      }
-
-      // Optional non-blocking intake webhook POST (strictly Art. 6(1)(b) fields only)
+      // Optional non-blocking intake webhook POST (strictly Art. 6(1)(b) fields only).
+      // Only claim details were submitted after an acknowledged res.ok response.
       if (shouldFireWebhook && intakeWebhookLive) {
         fetch(CFG.intakeWebhook.url, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
-        }).catch(() => {
-          // Graceful degradation: email/booking handoff remains active
-        });
+        })
+          .then((res) => {
+            if (
+              res &&
+              res.ok &&
+              panelQualified &&
+              !panelQualified.hidden &&
+              lastQualifiedState &&
+              lastQualifiedState.payload &&
+              lastQualifiedState.payload.intakeSubmissionId ===
+                payload.intakeSubmissionId
+            ) {
+              lastQualifiedState.webhookConfirmed = true;
+              updateQualifiedCopy(true);
+            }
+          })
+          .catch(() => {
+            // Graceful degradation: email/booking handoff remains active
+          });
       }
 
       panelQualified.hidden = false;
@@ -989,7 +1039,12 @@
         showQualified(
           lastQualifiedState.payload,
           lastQualifiedState.localPreviewModules,
-          { focus: false, announce: false, fireWebhook: false }
+          {
+            focus: false,
+            announce: false,
+            fireWebhook: false,
+            webhookConfirmed: Boolean(lastQualifiedState.webhookConfirmed)
+          }
         );
       }
     };
@@ -1379,6 +1434,58 @@
       });
     }
 
+    function extractWithdrawalErrorMessage(data) {
+      if (!data || typeof data !== "object") return "";
+      let baseMsg = "";
+      if (typeof data.error === "string" && data.error.trim()) {
+        baseMsg = data.error.trim();
+      } else if (
+        data.error &&
+        typeof data.error.message === "string" &&
+        data.error.message.trim()
+      ) {
+        baseMsg = data.error.message.trim();
+      } else if (typeof data.message === "string" && data.message.trim()) {
+        baseMsg = data.message.trim();
+      }
+
+      const firstIssueMsg =
+        Array.isArray(data.issues) &&
+        data.issues[0] &&
+        typeof data.issues[0].message === "string" &&
+        data.issues[0].message.trim()
+          ? data.issues[0].message.trim()
+          : "";
+
+      let msg = baseMsg;
+      if (firstIssueMsg) {
+        if (!msg || msg.toLowerCase() === "invalid input") {
+          msg = firstIssueMsg;
+        } else if (!msg.includes(firstIssueMsg)) {
+          msg = msg + " (" + firstIssueMsg + ")";
+        }
+      }
+
+      const retrySecs =
+        typeof data.retryAfterSeconds === "number" &&
+        Number.isFinite(data.retryAfterSeconds) &&
+        data.retryAfterSeconds > 0
+          ? Math.ceil(data.retryAfterSeconds)
+          : 0;
+      if (retrySecs > 0) {
+        const waitLabel =
+          retrySecs >= 120
+            ? "about " + Math.ceil(retrySecs / 60) + " minutes"
+            : retrySecs === 1
+            ? "1 second"
+            : retrySecs + " seconds";
+        const waitNote = "Retry available in " + waitLabel + ".";
+        msg = msg ? msg + " " + waitNote : waitNote;
+      }
+
+      return msg;
+    }
+
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (isSubmitting || confirmedWithdrawal) return;
@@ -1444,12 +1551,7 @@
               sentViaApi = true;
             }
           } else if (data) {
-            const msg =
-              (data.error && typeof data.error.message === "string"
-                ? data.error.message
-                : typeof data.message === "string"
-                ? data.message
-                : "");
+            const msg = extractWithdrawalErrorMessage(data);
             if (msg) serverErrorMessage = msg;
           }
         } catch (_) {
@@ -1480,7 +1582,9 @@
             ? "The withdrawal server took too long to respond. Click below to send your pre-filled withdrawal email directly to contact@xenomere.com (or write to Xenomere OÜ, Narva mnt 5, 10117 Tallinn, Estonia) so your 14-day statutory deadline is preserved."
             : serverErrorMessage
             ? serverErrorMessage +
-              " You can also click below to send your pre-filled withdrawal email directly to contact@xenomere.com."
+              (serverErrorMessage.toLowerCase().includes("contact@xenomere.com")
+                ? " You can use the pre-filled email button below right now."
+                : " You can also click below to send your pre-filled withdrawal email directly to contact@xenomere.com.")
             : "Automatic submission could not be completed right now. Click below to send your pre-filled withdrawal email directly to contact@xenomere.com (or write to Xenomere OÜ, Narva mnt 5, 10117 Tallinn, Estonia) so your 14-day statutory deadline is preserved."
         );
         return;

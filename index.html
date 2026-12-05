@@ -399,7 +399,7 @@
         <span class="gallery-hint">Swipe horizontally to inspect all screens →</span>
       </div>
 
-      <div class="screen-strip" aria-label="Xenomere coaching workflow screenshots">
+      <div class="screen-strip" role="region" tabindex="0" aria-label="Xenomere coaching workflow screenshots — scroll horizontally">
         <figure class="screen-card">
           <div class="screen-frame">
             <img src="/assets/screens/miro-female-upper-front.webp" alt="Xenomere app Home screen displaying female upper-body anatomy map and weekly volume reticle" width="600" height="1305" loading="lazy" decoding="async">
@@ -1144,6 +1144,9 @@
             <a id="qualified-book-btn" class="btn btn-platinum" href="/support/">Book 15-Minute Fit Call</a>
             <a id="qualified-checkout-btn" class="btn btn-glass" href="/support/">Continue to Checkout</a>
           </div>
+          <p id="outcome-checkout-note" class="outcome-checkout-note">
+            <strong>App sign-in email:</strong> The email you enter on Stripe Checkout becomes your Xenomere sign-in email.
+          </p>
 
           <div id="checkout-preview-notice" class="outcome-notice" hidden>
             <strong>Direct onboarding with Aleksandar:</strong> Clicking below opens a pre-filled request straight to <strong>contact@xenomere.com</strong>. Aleksandar replies within 1 business day with your 15-minute call slot or EU Stripe checkout link.
@@ -1241,14 +1244,14 @@
         <details>
           <summary>8. What phones are supported (iOS &amp; Android), and what about Apple Watch, Oura, Whoop, or Garmin?</summary>
           <div class="faq-body">
-            <p>The Xenomere companion app is included with active coaching on both <strong>iPhone (iOS 17+)</strong> and <strong>Android</strong> (login-only; there is no public standalone download). On iOS via <strong>Apple Health</strong> and on Android via <strong>Google Health Connect</strong>, you can enable optional on-device reading of resting heart rate, HRV, VO₂ max, weight, body fat, lean mass, exercise sessions, and optional cycle context (including metrics synced by Apple Watch, Wear OS, Oura, Whoop, or Garmin) plus optional completed-workout write-back. Google Health Connect metrics stay strictly on-device and are never uploaded to Xenomere servers.</p>
+            <p>The Xenomere companion app is included with active coaching on both <strong>iPhone (iOS 17+)</strong> and <strong>Android</strong> (login-only; after checkout, your enrollment confirmation email includes official iPhone and Android install links plus sign-in instructions, with direct setup help via <a href="mailto:contact@xenomere.com">contact@xenomere.com</a> within 1 business day). On iOS via <strong>Apple Health</strong> and on Android via <strong>Google Health Connect</strong>, you can enable optional on-device reading of resting heart rate, HRV, VO₂ max, weight, body fat, lean mass, waist circumference (iOS), exercise sessions, and optional cycle context (including metrics synced by Apple Watch, Wear OS, Oura, Whoop, or Garmin) plus optional completed-workout write-back. Google Health Connect metrics stay strictly on-device and are never uploaded to Xenomere servers.</p>
           </div>
         </details>
 
         <details>
           <summary>9. How is billing handled, and what happens to my data after 12 weeks?</summary>
           <div class="faq-body">
-            <p>Both tiers are billed monthly on the web via Stripe Payments Europe through Xenomere OÜ (Guided: $199 / €189 mo × 3 monthly cycles = $597 / €567; Private: $399 / €379 mo × 3 monthly cycles = $1,197 / €1,137; final price, 0% VAT). EU/EEA consumers retain their statutory 14-day right of withdrawal at <a href="/withdraw/">xenomere.com/withdraw/</a>. After the initial 3 monthly billing cycles (approx. 12 weeks), coaching continues month-to-month (cancel up to 24h before your fourth or any later billing date via the <a href="https://xenomere-beta.vixya.uk/billing" rel="noopener noreferrer">Stripe Customer Portal</a> or 2 business days before renewal via email), and you can export your full personal history anytime before cancelling.</p>
+            <p>Both tiers are billed monthly on the web via Stripe Payments Europe through Xenomere OÜ (Guided: $199 / €189 mo × 3 monthly cycles = $597 / €567; Private: $399 / €379 mo × 3 monthly cycles = $1,197 / €1,137; final price, 0% VAT). EU/EEA consumers retain their statutory 14-day right of withdrawal at <a href="/withdraw/">xenomere.com/withdraw/</a>. After the initial 3 monthly billing cycles (approx. 12 weeks), coaching continues month-to-month (cancel up to 24h before your fourth or any later billing date via the <a href="https://xenomere-beta.vixya.uk/billing" rel="noopener noreferrer">Stripe Customer Portal</a> or 2 business days before renewal via email), and you can export your records before cancelling or deleting (on iPhone via Settings JSON export plus your Doctor Summary PDF for local-only labs; on Android by emailing <a href="mailto:contact@xenomere.com?subject=Data%20Export%20Request">contact@xenomere.com</a> — see <a href="/delete-account/">Delete Account</a>).</p>
           </div>
         </details>
 

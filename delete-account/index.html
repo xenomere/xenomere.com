@@ -92,7 +92,12 @@
         <h2>Option A: Delete inside the Xenomere app (immediate)</h2>
         <ol>
           <li>Open the Xenomere app (iOS or Android) and tap the <strong>Settings</strong> gear on Home.</li>
-          <li>Export any training, nutrition, or timeline records you want to keep before deleting.</li>
+          <li><strong>Export any records you want to keep before deleting (platform-specific):</strong>
+            <ul>
+              <li><strong>iPhone (iOS):</strong> Tap <strong>Export Data</strong> in Settings to save your server-stored account JSON. If you saved any lab marker rows locally on-device without syncing them to Lab Timeline, also export your <strong>Doctor / Clinician Summary PDF</strong> before deleting (local-only lab rows are not included in the server JSON export).</li>
+              <li><strong>Android:</strong> Settings does not yet include a one-tap general account export. Email <a href="mailto:contact@xenomere.com?subject=Data%20Export%20Request">contact@xenomere.com</a> from your registered account email to request your GDPR portability export (and save any Doctor / Clinician Summary PDFs you need) <strong>before</strong> confirming deletion.</li>
+            </ul>
+          </li>
           <li>Scroll to <strong>Delete Account</strong>, review the confirmation notice, and confirm deletion (you may be asked to re-authenticate for security).</li>
           <li>Active application records are deleted immediately via <code>DELETE /api/me</code> and cannot be recovered.</li>
         </ol>
@@ -112,22 +117,24 @@
           <li>Nutrition logs, saved meals, and body-composition trends</li>
           <li>Optional symptom check-ins, 1-hour post-meal trigger logs, and cycle entries</li>
           <li>Optional personal regimen adherence logs and saved lab timeline marker rows</li>
-          <li>Flagged review items, coach weekly notes, admin rollback payloads, and synced wearable tokens (revoked)</li>
+          <li>Flagged review items, coach weekly notes, admin rollback payloads, and Xenomere app wearable-link state</li>
         </ul>
 
         <h2>What we are legally required to retain</h2>
         <ul>
           <li><strong>Tax, billing &amp; withdrawal records:</strong> Invoices, Stripe payment records, and statutory withdrawal notices are retained for up to 7 years from the end of the financial year under the Estonian Accounting Act § 12.</li>
+          <li><strong>90-day anti-recreation billing hashes:</strong> One-way hashed identifiers of your deleted email and Stripe IDs (customer, subscription, and checkout session) are kept for <strong>90 days</strong> and automatically purged by daily housekeeping solely to prevent delayed Stripe webhooks from recreating a deleted account.</li>
           <li><strong>Non-PII admin audit metadata:</strong> Immutable internal admin audit logs retain only non-PII action metadata (opaque IDs and action types; all client rollback snapshots cascade on deletion).</li>
-          <li><strong>Rolling encrypted backups:</strong> Overwritten automatically on their fixed backup rotation schedule.</li>
+          <li><strong>Rolling encrypted backups:</strong> Overwritten automatically and expired within <strong>30 days</strong>.</li>
         </ul>
 
         <h2>Coaching billing &amp; external services</h2>
         <div class="legal-callout legal-callout--caution">
           <p><strong>Uninstalling the app does not delete your account or cancel billing.</strong></p>
-          <p>Deleting your Xenomere app account removes your coaching and health data immediately and schedules subscription non-renewal after any active 12-week commitment (14-day EU statutory withdrawals still go through <a href="/withdraw/">xenomere.com/withdraw/</a>, and billing management goes through the <a href="https://xenomere-beta.vixya.uk/billing" rel="noopener noreferrer">Stripe Billing Portal</a>).</p>
-          <p>Paid coaching subscriptions are billed on the web through Stripe Payments Europe under your 3-month minimum agreement (three consecutive monthly billing cycles, approx. 12 weeks; subject to your <a href="/withdraw/">14-day EU statutory withdrawal right</a>). To stop future renewals after the initial three monthly billing cycles, cancel via the <a href="https://xenomere-beta.vixya.uk/billing" rel="noopener noreferrer">Stripe Customer Portal</a> up to <strong>24 hours</strong> before your fourth or any subsequent billing date, or email <a href="mailto:contact@xenomere.com">contact@xenomere.com</a> at least <strong>2 business days</strong> before your next billing date.</p>
-          <p>Connected external accounts (Apple Health, Google Health Connect, or third-party wearables) remain under your control; deleting Xenomere revokes our access token but does not erase data stored inside Apple Health, Google Health Connect, or your wearable provider’s app.</p>
+          <p><strong>Download invoices before deleting:</strong> Deleting your Xenomere app account removes your user record immediately, so email-OTP sign-in to the <a href="https://xenomere-beta.vixya.uk/billing" rel="noopener noreferrer">Stripe Billing Portal</a> is no longer available once deletion completes. Save any Stripe invoices or receipts before confirming deletion; after deletion, email <a href="mailto:contact@xenomere.com">contact@xenomere.com</a> for invoice copies or billing inquiries (and continue using <a href="/withdraw/">xenomere.com/withdraw/</a> for 14-day EU statutory withdrawals).</p>
+          <p><strong>How deletion handles active Stripe subscriptions:</strong> When you delete your account via <code>DELETE /api/me</code>, Xenomere automatically schedules one of three Stripe cancellation outcomes based on your billing status: (1) <strong>immediate cancellation</strong> if your checkout is incomplete or your deferred 14-day cooling-off start has not yet opened (so Months 2–3 never bill); (2) <strong>cancel at current period end</strong> if you have already completed your 3-month minimum (3+ paid monthly invoices); or (3) <strong>cancel at commitment end</strong> if you are within an active 3-month minimum (preventing renewal after the third monthly billing cycle).</p>
+          <p>Paid coaching subscriptions are billed on the web through Stripe Payments Europe under your 3-month minimum agreement (three consecutive monthly billing cycles, approx. 12 weeks; subject to your <a href="/withdraw/">14-day EU statutory withdrawal right</a>). If you want to stop future renewals while keeping your account active, cancel via the <a href="https://xenomere-beta.vixya.uk/billing" rel="noopener noreferrer">Stripe Customer Portal</a> up to <strong>24 hours</strong> before your fourth or any subsequent billing date, or email <a href="mailto:contact@xenomere.com">contact@xenomere.com</a> at least <strong>2 business days</strong> before your next billing date.</p>
+          <p><strong>Apple Health &amp; Google Health Connect permissions:</strong> Apple Health (iOS) and Google Health Connect (Android) use device-level OS permissions rather than revocable server tokens. Deleting your Xenomere account clears Xenomere’s app state, while you revoke or change OS permissions directly on your phone (iOS <strong>Health → Sharing → Apps → Xenomere</strong>; Android <strong>Settings → Health Connect → App permissions → Xenomere</strong>). Deleting Xenomere does not erase data stored inside Apple Health, Google Health Connect, or your wearable provider’s app.</p>
         </div>
 
         <h2>Questions</h2>
