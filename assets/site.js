@@ -686,7 +686,7 @@
         const noneBox = checked.find((el) => el.value === "clean_core_only");
         if (noneBox && checked.length > 1) {
           showError(
-            "Choose either “None of the above” or specific friction points, not both.",
+            "Choose either “None of these” or specific friction points, not both.",
             noneBox
           );
           return false;
