@@ -279,7 +279,7 @@
       if (countEl) {
         countEl.textContent =
           onCount === 0
-            ? "0 of 4 active · stays uncluttered unless switched on at kickoff"
+            ? "0 of 4 active · chosen on your kickoff call"
             : onCount + " of 4 previewed · configured individually with Aleksandar";
       }
     }
@@ -1776,6 +1776,62 @@
   }
 
   /* ------------------------------------------------------------------------
+     8. Mobile Sticky CTA Bar Visibility (Hide while Hero CTA or #intake visible)
+     ------------------------------------------------------------------------ */
+  function initMobileStickyCta() {
+    const bar = document.getElementById("mobile-sticky-cta");
+    if (!bar) return;
+
+    if (typeof IntersectionObserver !== "function") {
+      bar.classList.add("is-visible");
+      return;
+    }
+
+    const targets = [
+      document.querySelector(".hero-cta-row"),
+      document.getElementById("intake")
+    ].filter(Boolean);
+
+    if (!targets.length) return;
+
+    const visibleMap = new Map();
+    const syncBar = () => {
+      const anyTargetVisible = Array.from(visibleMap.values()).some(Boolean);
+      const shouldShow = !anyTargetVisible;
+      bar.classList.toggle("is-visible", shouldShow);
+      bar.setAttribute("aria-hidden", shouldShow ? "false" : "true");
+      const btn = bar.querySelector("a");
+      if (btn) {
+        if (shouldShow) {
+          btn.removeAttribute("tabindex");
+        } else {
+          if (document.activeElement === btn) {
+            const main = document.getElementById("main-content");
+            if (main) main.focus({ preventScroll: true });
+          }
+          btn.setAttribute("tabindex", "-1");
+        }
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          visibleMap.set(entry.target, entry.isIntersecting);
+        });
+        syncBar();
+      },
+      { threshold: 0.05 }
+    );
+
+    targets.forEach((el) => {
+      visibleMap.set(el, el.classList.contains("hero-cta-row"));
+      observer.observe(el);
+    });
+    syncBar();
+  }
+
+  /* ------------------------------------------------------------------------
      Boot
      ------------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", () => {
@@ -1786,5 +1842,6 @@
     initTierSelectLinks();
     initIntakeGate();
     initWithdrawalForm();
+    initMobileStickyCta();
   });
 })();
