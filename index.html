@@ -1036,25 +1036,15 @@
             <!-- Q1: Primary Goal -->
             <fieldset class="intake-fieldset" data-intake-step="1" data-step-type="radio" data-field-name="goal" disabled>
               <legend class="intake-legend" tabindex="-1">1. What is your primary goal over the next 12 to 24 weeks?</legend>
-              <p class="intake-hint">Pick the single outcome that matters most right now.</p>
+              <p class="intake-hint">Pick the outcome that matters most right now.</p>
               <div class="option-stack">
                 <div class="option-item">
-                  <input class="option-input visually-hidden" type="radio" id="goal-recomp" name="goal" value="body_recomposition" required>
-                  <label class="option-label" for="goal-recomp">
-                    <span class="option-indicator" aria-hidden="true"></span>
-                    <span>
-                      <span class="option-title">Complex body recomposition</span>
-                      <span class="option-sub">Drop body fat while maintaining or building lean muscle and strength.</span>
-                    </span>
-                  </label>
-                </div>
-                <div class="option-item">
-                  <input class="option-input visually-hidden" type="radio" id="goal-plateau" name="goal" value="plateau_fat_loss">
+                  <input class="option-input visually-hidden" type="radio" id="goal-plateau" name="goal" value="plateau_fat_loss" required>
                   <label class="option-label" for="goal-plateau">
                     <span class="option-indicator" aria-hidden="true"></span>
                     <span>
-                      <span class="option-title">Break a stubborn fat-loss plateau</span>
-                      <span class="option-sub">You train and watch food intake, yet waist and scale trends stopped moving.</span>
+                      <span class="option-title">Fat loss</span>
+                      <span class="option-sub">Lose body fat steadily — or break a stall — while keeping your strength and muscle.</span>
                     </span>
                   </label>
                 </div>
@@ -1063,8 +1053,18 @@
                   <label class="option-label" for="goal-strength">
                     <span class="option-indicator" aria-hidden="true"></span>
                     <span>
-                      <span class="option-title">Structured strength and lean muscle gain</span>
-                      <span class="option-sub">Calibrated lifting progression (logged reps &amp; RIR) paired with a controlled nutrition surplus.</span>
+                      <span class="option-title">Build muscle &amp; strength</span>
+                      <span class="option-sub">Progressive lifting with a controlled calorie surplus — without unwanted fat gain.</span>
+                    </span>
+                  </label>
+                </div>
+                <div class="option-item">
+                  <input class="option-input visually-hidden" type="radio" id="goal-recomp" name="goal" value="body_recomposition">
+                  <label class="option-label" for="goal-recomp">
+                    <span class="option-indicator" aria-hidden="true"></span>
+                    <span>
+                      <span class="option-title">Body recomposition</span>
+                      <span class="option-sub">Drop body fat and build lean muscle at the same time.</span>
                     </span>
                   </label>
                 </div>
@@ -1073,8 +1073,8 @@
                   <label class="option-label" for="goal-joint">
                     <span class="option-indicator" aria-hidden="true"></span>
                     <span>
-                      <span class="option-title">Return to consistent lifting with joint-conscious adjustments</span>
-                      <span class="option-sub">Strength and body composition around knee, neck, back, or mobility limits.</span>
+                      <span class="option-title">Consistent, joint-friendly strength</span>
+                      <span class="option-sub">Build a sustainable routine around a busy schedule or knee, neck, shoulder, or back limits.</span>
                     </span>
                   </label>
                 </div>
@@ -1084,7 +1084,7 @@
             <!-- Q2: Training History -->
             <fieldset class="intake-fieldset" data-intake-step="2" data-step-type="radio" data-field-name="training_history" hidden disabled>
               <legend class="intake-legend" tabindex="-1">2. What is your current training background?</legend>
-              <p class="intake-hint">The companion app runs on iOS 17+ and Android and is included with coaching.</p>
+              <p class="intake-hint">The Xenomere app (iOS 17+ &amp; Android) is included with coaching.</p>
               <div class="option-stack">
                 <div class="option-item">
                   <input class="option-input visually-hidden" type="radio" id="hist-exp" name="training_history" value="consistent" required>
@@ -1092,7 +1092,7 @@
                     <span class="option-indicator" aria-hidden="true"></span>
                     <span>
                       <span class="option-title">Consistent lifter (1+ years)</span>
-                      <span class="option-sub">Comfortable with basic gym equipment and ready for RIR-guided progression.</span>
+                      <span class="option-sub">Comfortable in the gym and ready for structured, progressive programming.</span>
                     </span>
                   </label>
                 </div>
@@ -1102,7 +1102,7 @@
                     <span class="option-indicator" aria-hidden="true"></span>
                     <span>
                       <span class="option-title">Returning after time off</span>
-                      <span class="option-sub">Have trained before and need a structured, joint-friendly ramp back up.</span>
+                      <span class="option-sub">Trained before and want a steady, joint-friendly ramp back up.</span>
                     </span>
                   </label>
                 </div>
@@ -1112,7 +1112,7 @@
                     <span class="option-indicator" aria-hidden="true"></span>
                     <span>
                       <span class="option-title">New to structured lifting</span>
-                      <span class="option-sub">Ready to train 2 to 4 days per week with clear exercise progression.</span>
+                      <span class="option-sub">Ready to train 2 to 4 days a week with clear guidance.</span>
                     </span>
                   </label>
                 </div>
@@ -1121,16 +1121,16 @@
 
             <!-- Q3: Browser-Local Friction Preview -->
             <fieldset class="intake-fieldset" data-intake-step="3" data-step-type="checkbox" data-field-name="frictions" hidden disabled>
-              <legend class="intake-legend" tabindex="-1">3. Which friction points complicate standard plans for you?</legend>
-              <p class="intake-hint">Used only to preview your setup — stays local in your browser.</p>
+              <legend class="intake-legend" tabindex="-1">3. Anything that complicates standard plans for you?</legend>
+              <p class="intake-hint">Stays local in your browser — used only to preview your setup.</p>
               <div class="option-stack">
                 <div class="option-item">
                   <input class="option-input visually-hidden" type="checkbox" id="fric-gut" name="frictions" value="bloating_triggers">
                   <label class="option-label" for="fric-gut">
                     <span class="option-indicator option-indicator--checkbox" aria-hidden="true"></span>
                     <span>
-                      <span class="option-title">Post-meal bloating, visible distention, or food-trigger unpredictability</span>
-                      <span class="option-sub">Pairs meal logging with 1-hour post-meal check-ins and food-group tags.</span>
+                      <span class="option-title">Post-meal bloating or food reactions</span>
+                      <span class="option-sub">Adds optional 1-hour post-meal check-ins and food tags beside your meals.</span>
                     </span>
                   </label>
                 </div>
@@ -1139,8 +1139,8 @@
                   <label class="option-label" for="fric-cycle">
                     <span class="option-indicator option-indicator--checkbox" aria-hidden="true"></span>
                     <span>
-                      <span class="option-title">Cycle-related swings in output and appetite</span>
-                      <span class="option-sub">Adds cycle visibility alongside multi-week trend analysis.</span>
+                      <span class="option-title">Cycle-related shifts in energy or appetite</span>
+                      <span class="option-sub">Adds cycle context alongside your multi-week trends.</span>
                     </span>
                   </label>
                 </div>
@@ -1149,8 +1149,8 @@
                   <label class="option-label" for="fric-joint">
                     <span class="option-indicator option-indicator--checkbox" aria-hidden="true"></span>
                     <span>
-                      <span class="option-title">Knee, neck, back, or joint movement limits</span>
-                      <span class="option-sub">Adds joint-conscious movement substitutions and optional comfort tracking.</span>
+                      <span class="option-title">Joint, neck, back, or knee limits</span>
+                      <span class="option-sub">Builds in joint-friendly exercise swaps and optional comfort notes.</span>
                     </span>
                   </label>
                 </div>
@@ -1159,8 +1159,8 @@
                   <label class="option-label" for="fric-plateau">
                     <span class="option-indicator option-indicator--checkbox" aria-hidden="true"></span>
                     <span>
-                      <span class="option-title">Busy travel/work schedule or stalled weight and strength trends</span>
-                      <span class="option-sub">Focused macro accountability and weekly coach adjustments.</span>
+                      <span class="option-title">Heavy travel, work schedule, or stalled progress</span>
+                      <span class="option-sub">Keeps training adaptable and nutrition anchored through busy weeks.</span>
                     </span>
                   </label>
                 </div>
@@ -1169,7 +1169,7 @@
                   <label class="option-label" for="fric-none">
                     <span class="option-indicator option-indicator--checkbox" aria-hidden="true"></span>
                     <span>
-                      <span class="option-title">None of the above: clean fitness and nutrition structure only</span>
+                      <span class="option-title">None of these — just clean training and nutrition</span>
                       <span class="option-sub">Keeps all optional modules switched off.</span>
                     </span>
                   </label>
@@ -1180,15 +1180,15 @@
             <!-- Q4: Tier Preference & Contact Details -->
             <fieldset class="intake-fieldset" data-intake-step="4" data-step-type="final" data-field-name="commitment_tier" hidden disabled>
               <legend class="intake-legend" tabindex="-1">4. Choose your coaching tier and enter your details</legend>
-              <p class="intake-hint">Both tiers carry a 3-month billing minimum (backed by our 30-day money-back guarantee and 14-day EU withdrawal right).</p>
+              <p class="intake-hint">Both tiers have a 3-month minimum, backed by our 30-day money-back guarantee and 14-day EU withdrawal right.</p>
               <div class="option-stack">
                 <div class="option-item">
                   <input class="option-input visually-hidden" type="radio" id="tier-guided" name="commitment_tier" value="GUIDED" required>
                   <label class="option-label" for="tier-guided">
                     <span class="option-indicator" aria-hidden="true"></span>
                     <span>
-                      <span class="option-title">Yes: Guided ($199 / €189 mo · $597 / €567 3-mo min)</span>
-                      <span class="option-sub">Xenomere app (iOS &amp; Android), kickoff call, and weekly async review with updates.</span>
+                      <span class="option-title">Guided — $199 / €189 mo ($597 / €567 3-mo min)</span>
+                      <span class="option-sub">Xenomere app (iOS &amp; Android), kickoff call, and weekly coach review.</span>
                     </span>
                   </label>
                 </div>
@@ -1197,8 +1197,8 @@
                   <label class="option-label" for="tier-private">
                     <span class="option-indicator" aria-hidden="true"></span>
                     <span>
-                      <span class="option-title">Yes: Private — Recommended ($399 / €379 mo · $1,197 / €1,137 3-mo min)</span>
-                      <span class="option-sub">Adds bi-weekly 25-min calls, Mon–Fri WhatsApp access, and doctor-visit prep.</span>
+                      <span class="option-title">Private — $399 / €379 mo ($1,197 / €1,137 3-mo min) · Recommended</span>
+                      <span class="option-sub">Adds bi-weekly 25-min calls, weekday WhatsApp access, and doctor-visit prep.</span>
                     </span>
                   </label>
                 </div>
@@ -1207,8 +1207,8 @@
                   <label class="option-label" for="tier-undecided">
                     <span class="option-indicator" aria-hidden="true"></span>
                     <span>
-                      <span class="option-title">Yes: ready for 12 weeks, help me pick Guided vs. Private on a 15-min call</span>
-                      <span class="option-sub">We will match the tier to your support needs in 15 minutes.</span>
+                      <span class="option-title">Help me decide on a 15-min call</span>
+                      <span class="option-sub">Ready for 12 weeks — we’ll match Guided or Private to your schedule.</span>
                     </span>
                   </label>
                 </div>
@@ -1217,8 +1217,8 @@
                   <label class="option-label" for="tier-not-ready">
                     <span class="option-indicator" aria-hidden="true"></span>
                     <span>
-                      <span class="option-title">No: I am not ready for a 12-week commitment right now</span>
-                      <span class="option-sub">Looking for a one-off plan or short-term trial instead.</span>
+                      <span class="option-title">Not ready for a 12-week commitment yet</span>
+                      <span class="option-sub">Just exploring for now.</span>
                     </span>
                   </label>
                 </div>
