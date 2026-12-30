@@ -1591,15 +1591,6 @@ body.page-reading .eyebrow-dot {
   line-height: 1.45;
 }
 
-.founder-portrait-disclosure {
-  margin-top: 0.3rem;
-  padding-top: 0.45rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 0.72rem;
-  line-height: 1.45;
-  color: rgba(214, 223, 234, 0.74);
-}
-
 .founder-right {
   display: grid;
   gap: 1.5rem;
