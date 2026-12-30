@@ -18,8 +18,8 @@
   <meta property="og:image" content="https://xenomere.com/assets/og-mark.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <link rel="stylesheet" href="/style.css">
-  <script src="/assets/site.js" defer></script>
+  <link rel="stylesheet" href="/style.css?v=20261230">
+  <script src="/assets/site.js?v=20261230" defer></script>
 </head>
 <body class="page-reading">
 
@@ -138,13 +138,13 @@
               </tr>
               <tr>
                 <td><strong>Optional special-category logs (Art. 9, mobile app only)</strong></td>
-                <td>Only for optional modules switched on with your explicit in-app consent: daily symptom/comfort/bloating/mood check-ins, GI/bowel observations (Bristol 1–7), 1-hour post-meal trigger tags, cycle entries, optional Sunday Report private progress photos (EXIF/GPS stripped, stored privately on Hetzner Germany under <code>ART9_HEALTH_SYMPTOMS</code>), user-entered personal regimen adherence logs and descriptive injection-site recency notes (under <code>ART9_HEALTH_REGIMEN</code>), Spot Blood Pressure readings (manual or optional Apple Health batch sync under <code>ART9_HEALTH_WEARABLES</code>), and user-confirmed lab marker entries with verbatim laboratory reference ranges</td>
+                <td>Only for optional modules switched on with your explicit in-app consent: daily symptom/comfort/bloating/mood check-ins, GI/bowel observations (Bristol 1–7), 1-hour post-meal trigger tags, cycle entries, optional Sunday Report private progress photos (EXIF/GPS stripped, stored privately on Hetzner Germany under <code>ART9_HEALTH_SYMPTOMS</code>), user-entered personal regimen adherence logs and descriptive injection-site recency notes (under <code>ART9_HEALTH_REGIMEN</code>), Spot Blood Pressure readings (both manual entries and optional Apple Health batch sync are gated on <code>ART9_HEALTH_WEARABLES</code>), and user-confirmed lab marker entries with verbatim laboratory reference ranges</td>
                 <td>You (in-app entry; camera document scans and lab PDF OCR run 100% on-device via Apple Vision/PDFKit on iOS or Android PdfRenderer + ML Kit Latin OCR — raw images and PDFs are never uploaded; an optional transient EU-hosted parser fallback at <code>POST /api/labs/parse</code> assists only when manually pasted plain text fails local parsing under <code>ART9_HEALTH_LABS</code> and is never persisted)</td>
                 <td>Personal self-tracking timelines, coaching habit context, Body Compass multi-draw history, and user-exported Clinician Discussion Summary PDFs</td>
               </tr>
               <tr>
                 <td><strong>Apple Health (iOS) &amp; Google Health Connect (Android)</strong></td>
-                <td>Optional on-device reading of authorized metrics: VO₂ max, HRV, resting heart rate, heart rate recovery, respiratory rate, sleep, steps, active energy, workouts, body composition (weight, body fat, lean mass, waist circumference on iOS), spot blood pressure (iOS), and optional menstrual cycle context — plus optional completed-workout write-back</td>
+                <td>Optional on-device reading of authorized metrics: VO₂ max, HRV, resting heart rate, workouts, body composition (weight, body fat, lean mass), and optional menstrual cycle context — plus heart rate recovery, respiratory rate, sleep, steps, active energy, waist circumference, and spot blood pressure on iOS — plus optional completed-workout write-back</td>
                 <td>Apple HealthKit &amp; Apple Watch companion (iOS) or Google Health Connect (Android), including supported wearables synced through them</td>
                 <td>Displaying recovery and body-composition context alongside training trends on-device and writing completed Xenomere workouts back when enabled. On iOS, metrics stay on-device by default unless you explicitly opt in (off by default, gated on <code>ART9_HEALTH_WEARABLES</code>) to sync compact 1/day summaries or trigger Spot Blood Pressure batch sync to Hetzner Germany for coach review; menstrual cycle records and raw per-second HR ticks are never uploaded. Google Health Connect metrics stay strictly on-device and are never uploaded to Xenomere servers.</td>
               </tr>
