@@ -1,6 +1,5 @@
 /* ==========================================================================
    Xenomere Coaching — Hybrid A+D Machined Titanium Studio & Platinum Legal CSS
-   1:1 visual alignment with Miro v2 iOS (Plus Jakarta Sans 200–700 + IBM Plex Mono)
    Dark machined titanium studio canvas on index.html (body.page-studio)
    Luminous silver-platinum reading canvas on legal/support/withdraw (body.page-reading)
    Zero serif fonts · Zero third-party assets · Strict WCAG AA/AAA contrast
@@ -65,15 +64,15 @@
 :root {
   color-scheme: light;
 
-  /* Miro v2 Machined Titanium -> Smoked Graphite -> Obsidian */
-  --miro-mist-top: #7d8896;
-  --miro-mist-upper: #566371;
-  --miro-graphite-mid: #3a444f;
-  --miro-graphite-deep: #232b33;
-  --miro-obsidian: #13181e;
-  --miro-obsidian-pill: #161b21;
-  --miro-obsidian-hover: #212933;
-  --miro-void: #0d1217;
+  /* Xenomere Machined Titanium -> Smoked Graphite -> Obsidian */
+  --xeno-mist-top: #7d8896;
+  --xeno-mist-upper: #566371;
+  --xeno-graphite-mid: #3a444f;
+  --xeno-graphite-deep: #232b33;
+  --xeno-obsidian: #13181e;
+  --xeno-obsidian-pill: #161b21;
+  --xeno-obsidian-hover: #212933;
+  --xeno-void: #0d1217;
 
   /* Dark Studio Surfaces & Ink (AAA contrast on #13181E–#232B33) */
   --studio-fg: #f4f7fa;
@@ -185,7 +184,7 @@ body {
 /* Mode 1: Dark Machined Titanium Studio (index.html) */
 body.page-studio {
   color-scheme: dark;
-  background-color: var(--miro-obsidian);
+  background-color: var(--xeno-obsidian);
   background-image:
     radial-gradient(ellipse 76% 42% at 10% 0%, rgba(164, 179, 198, 0.42) 0%, rgba(114, 128, 145, 0.18) 38%, rgba(19, 24, 30, 0) 72%),
     radial-gradient(ellipse 56% 36% at 88% 12%, rgba(116, 134, 156, 0.16) 0%, rgba(19, 24, 30, 0) 68%),
@@ -295,7 +294,7 @@ body.page-reading .site-footer :where(a, button):focus-visible,
   top: 0.75rem;
   left: 0.75rem;
   z-index: 1000;
-  background: var(--miro-obsidian-pill);
+  background: var(--xeno-obsidian-pill);
   color: var(--studio-fg);
   padding: 0.75rem 1.25rem;
   border-radius: var(--radius-pill);
@@ -454,7 +453,7 @@ body.page-reading .eyebrow-dot {
   min-block-size: 2.65rem;
   padding: 0.55rem 1.35rem;
   border-radius: var(--radius-pill);
-  background: var(--miro-obsidian-pill);
+  background: var(--xeno-obsidian-pill);
   color: var(--studio-fg) !important;
   text-decoration: none !important;
   font-size: 0.88rem;
@@ -620,7 +619,7 @@ body.page-reading .eyebrow-dot {
 .Drawer-list a.drawer-cta {
   margin-top: 0.6rem;
   justify-content: center;
-  background: var(--miro-obsidian-pill);
+  background: var(--xeno-obsidian-pill);
   color: var(--studio-fg);
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-obsidian);
@@ -704,7 +703,7 @@ body.page-reading .eyebrow-dot {
 }
 
 .btn-primary-light {
-  background: var(--miro-obsidian-pill);
+  background: var(--xeno-obsidian-pill);
   color: var(--studio-fg) !important;
   box-shadow: var(--shadow-obsidian);
 }
@@ -2061,7 +2060,7 @@ body.page-reading .eyebrow-dot {
 .option-input:checked + .option-label .option-indicator {
   border-color: var(--needle);
   background: var(--needle);
-  box-shadow: inset 0 0 0 3px var(--miro-obsidian);
+  box-shadow: inset 0 0 0 3px var(--xeno-obsidian);
 }
 
 .option-input:checked + .option-label .option-indicator--checkbox {
@@ -2682,7 +2681,7 @@ th {
 /* ── 10. FOOTER (Deep Obsidian Studio Anchor Across All Pages) ── */
 .site-footer {
   margin-top: auto;
-  background: var(--miro-void);
+  background: var(--xeno-void);
   color: var(--studio-secondary);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding-block: clamp(2.75rem, 5vw, 4rem) calc(2rem + env(safe-area-inset-bottom));
@@ -2779,7 +2778,7 @@ th {
   .nav-cta:hover,
   .btn-obsidian:hover,
   .btn-primary-light:hover {
-    background: var(--miro-obsidian-hover);
+    background: var(--xeno-obsidian-hover);
     transform: translateY(-1px);
   }
   .btn-glass:hover {

@@ -311,42 +311,42 @@
 
     const views = {
       "male-upper-front": {
-        src: "/assets/screens/miro-male-upper-front.webp",
+        src: "/assets/screens/xenomere-male-upper-front.webp",
         alt: "Xenomere app Home screen showing male upper-body front anatomy map, weekly chest set target, and Upper B workout queue",
         label: "Male · Upper Front"
       },
       "male-upper-back": {
-        src: "/assets/screens/miro-male-upper-back.webp",
+        src: "/assets/screens/xenomere-male-upper-back.webp",
         alt: "Xenomere app Home screen showing male upper-body back anatomy map, weekly upper-back set targets, and Upper B workout queue",
         label: "Male · Upper Back"
       },
       "male-lower-front": {
-        src: "/assets/screens/miro-male-lower-front.webp",
+        src: "/assets/screens/xenomere-male-lower-front.webp",
         alt: "Xenomere app Home screen showing male lower-body front anatomy map, weekly quads set target, and active workout queue",
         label: "Male · Lower Front"
       },
       "male-lower-back": {
-        src: "/assets/screens/miro-male-lower-back.webp",
+        src: "/assets/screens/xenomere-male-lower-back.webp",
         alt: "Xenomere app Home screen showing male lower-body back anatomy map, posterior chain weekly set targets, and active workout queue",
         label: "Male · Lower Back"
       },
       "female-upper-front": {
-        src: "/assets/screens/miro-female-upper-front.webp",
+        src: "/assets/screens/xenomere-female-upper-front.webp",
         alt: "Xenomere app Home screen showing female upper-body front anatomy map, weekly set reticle, and session targets",
         label: "Female · Upper Front"
       },
       "female-upper-back": {
-        src: "/assets/screens/miro-female-upper-back.webp",
+        src: "/assets/screens/xenomere-female-upper-back.webp",
         alt: "Xenomere app Home screen showing female upper-body back anatomy map, posterior shoulder and back set reticle, and session targets",
         label: "Female · Upper Back"
       },
       "female-lower-front": {
-        src: "/assets/screens/miro-female-lower-front.webp",
+        src: "/assets/screens/xenomere-female-lower-front.webp",
         alt: "Xenomere app Home screen showing female lower-body front anatomy map, weekly quads set reticle, and Lower A workout queue",
         label: "Female · Lower Front"
       },
       "female-lower-back": {
-        src: "/assets/screens/miro-female-lower-back.webp",
+        src: "/assets/screens/xenomere-female-lower-back.webp",
         alt: "Xenomere app Home screen showing female lower-body back anatomy map, weekly glutes set target, and Lower A workout queue",
         label: "Female · Lower Back"
       }
