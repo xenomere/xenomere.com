@@ -1,5 +1,5 @@
 /**
- * Xenomere Coaching — Client Interaction, Coaching Application & Withdrawal Script
+ * Xenomere Coaching - Client Interaction, Coaching Application & Withdrawal Script
  * Strict CSP-friendly (zero inline handlers), XSS-safe (textContent only).
  * Step 3 module preview selections stay 100% browser-local and are NEVER transmitted.
  */
@@ -409,7 +409,7 @@
       const captionText =
         "Interactive · " +
         view.label +
-        " — tap Front/Back or Upper/Lower inside the phone";
+        " - tap Front/Back or Upper/Lower inside the phone";
       if (caption) caption.textContent = captionText;
       if (shouldAnnounce) {
         announceStatus("Body Explorer updated to " + view.label + ".");
@@ -759,7 +759,7 @@
 
       if (mailtoEl) {
         mailtoEl.href = buildMailto(
-          "Xenomere Coaching — Future cohort inquiry",
+          "Xenomere Coaching - Future cohort inquiry",
           "Hi Xenomere team,\n\nSharing a quick note regarding future availability.\n"
         );
       }
@@ -770,7 +770,7 @@
       announceStatus("Application review complete. See timing details.");
     }
 
-    // Browser-local preview only — NEVER transmitted off-device
+    // Browser-local preview only - NEVER transmitted off-device
     function deriveLocalPreviewModules(localFrictions) {
       if (
         localFrictions.includes("clean_core_only") &&
@@ -852,12 +852,12 @@
       if (copyEl) {
         const localNote =
           webhookStatus === "confirmed"
-            ? " — your contact details have been submitted for scheduling"
+            ? " - your contact details have been submitted for scheduling"
             : webhookStatus === "pending"
-            ? " — confirming delivery now, or send the pre-filled email below"
+            ? " - confirming delivery now, or send the pre-filled email below"
             : webhookStatus === "unconfirmed"
-            ? " — automatic delivery could not be confirmed; send the pre-filled email below"
-            : " — your details stay local until you send the email";
+            ? " - automatic delivery could not be confirmed; send the pre-filled email below"
+            : " - your details stay local until you send the email";
         if (isUndecided) {
           copyEl.textContent = bookingLive
             ? "Book a short 15-minute call directly with Aleksandar to walk through your training week, pick Guided vs. Private, and decide which optional modules belong on your Home screen. Ready to enroll directly? Click Edit answers and choose Guided or Private."
@@ -885,10 +885,10 @@
             webhookStatus === "confirmed"
               ? "Email fit-call scheduling: Clicking “Request 15-Minute Fit Call via Email” opens a pre-filled email to contact@xenomere.com. Aleksandar replies within 1 business day."
               : webhookStatus === "pending"
-              ? "Email fit-call scheduling: Confirming automatic scheduling handoff — you can also click “Request 15-Minute Fit Call via Email” to open a pre-filled email to contact@xenomere.com."
+              ? "Email fit-call scheduling: Confirming automatic scheduling handoff - you can also click “Request 15-Minute Fit Call via Email” to open a pre-filled email to contact@xenomere.com."
               : webhookStatus === "unconfirmed"
               ? "Email fit-call scheduling: Automatic scheduling handoff could not be confirmed. Click “Request 15-Minute Fit Call via Email” and press Send to reach contact@xenomere.com."
-              : "Email fit-call scheduling: Clicking “Request 15-Minute Fit Call via Email” opens a pre-filled email to contact@xenomere.com — Xenomere receives your inquiry only once you send it. Aleksandar replies within 1 business day.";
+              : "Email fit-call scheduling: Clicking “Request 15-Minute Fit Call via Email” opens a pre-filled email to contact@xenomere.com - Xenomere receives your inquiry only once you send it. Aleksandar replies within 1 business day.";
           previewNotice.hidden = false;
         } else if (!isUndecided && !checkoutLive) {
           previewNotice.textContent =
@@ -984,7 +984,7 @@
         } else {
           const subjectTierLabel = isUndecided ? "Undecided" : tierKey;
           bookBtn.href = buildMailto(
-            "15-Min Fit Call Request — " + payload.name + " (" + subjectTierLabel + ")",
+            "15-Min Fit Call Request - " + payload.name + " (" + subjectTierLabel + ")",
             summaryBody
           );
           bookBtn.removeAttribute("target");
@@ -1017,7 +1017,7 @@
             checkoutBtn.rel = "noopener noreferrer";
             checkoutBtn.setAttribute("aria-describedby", "outcome-checkout-note");
             checkoutBtn.textContent =
-              "Continue to Checkout — " +
+              "Continue to Checkout - " +
               tierName +
               (formattedPrice ? " (" + formattedPrice + "/mo)" : "");
           } else {
@@ -1040,7 +1040,7 @@
             checkoutBtn.removeAttribute("rel");
             checkoutBtn.removeAttribute("aria-describedby");
             checkoutBtn.textContent =
-              "Request Checkout Link — " +
+              "Request Checkout Link - " +
               tierName +
               (formattedPrice ? " (" + formattedPrice + "/mo)" : "");
           }
@@ -1310,7 +1310,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. Statutory EU Withdrawal Function (/withdraw/ — Directive 2023/2673 Art. 11a)
+     9. Statutory EU Withdrawal Function (/withdraw/ - Directive 2023/2673 Art. 11a)
      ------------------------------------------------------------------------ */
   function initWithdrawalForm() {
     const form = document.getElementById("withdrawal-form");
@@ -1474,7 +1474,7 @@
       ].join("\n");
 
       rMailto.href = buildMailto(
-        "Contract Withdrawal Notice — " +
+        "Contract Withdrawal Notice - " +
           (fields.fullName || "Xenomere Coaching"),
         fallbackMailBody
       );
@@ -1702,7 +1702,7 @@
         }
         showWdError(
           timedOut
-            ? "The withdrawal server took too long to respond — your notice may still have been recorded. You can retry submitting this unchanged form in the same tab to retrieve the original receipt, or click below to open a pre-filled email draft to contact@xenomere.com and press Send (or write to Xenomere OÜ, Narva mnt 5, 10117 Tallinn, Estonia) so your 14-day statutory deadline is preserved."
+            ? "The withdrawal server took too long to respond - your notice may still have been recorded. You can retry submitting this unchanged form in the same tab to retrieve the original receipt, or click below to open a pre-filled email draft to contact@xenomere.com and press Send (or write to Xenomere OÜ, Narva mnt 5, 10117 Tallinn, Estonia) so your 14-day statutory deadline is preserved."
             : serverErrorMessage
             ? serverErrorMessage +
               (serverErrorMessage.toLowerCase().includes("contact@xenomere.com")
@@ -1757,7 +1757,7 @@
           rStatus.textContent =
             "Withdrawal recorded under reference " +
             withdrawalId +
-            "; email confirmation delivery is delayed — save or print this receipt or email contact@xenomere.com.";
+            "; email confirmation delivery is delayed - save or print this receipt or email contact@xenomere.com.";
         }
         if (fallbackWrap) fallbackWrap.hidden = true;
         if (rMailto) rMailto.hidden = true;

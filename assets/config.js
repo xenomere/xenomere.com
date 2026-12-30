@@ -1,5 +1,5 @@
 /**
- * Xenomere Coaching — Public Funnel, EU Stripe Checkout & Statutory Withdrawal Config
+ * Xenomere Coaching - Public Funnel, EU Stripe Checkout & Statutory Withdrawal Config
  *
  * Live Xenomere OÜ Stripe Payment Links, Price IDs, and Billing Portal handoff are enabled.
  * `booking.live` and `intakeWebhook.live` remain false until those endpoints are enabled.
@@ -12,7 +12,7 @@ window.XENOMERE_CONFIG = Object.freeze({
   appPlatformNote: "Xenomere companion app (iOS 17+ & Android, login-only, included with active coaching)",
   defaultCurrency: "USD",
 
-  // 15-minute fit call scheduler (Cal.com EU — EEA hosted)
+  // 15-minute fit call scheduler (Cal.com EU - EEA hosted)
   booking: {
     live: false,
     url: "https://cal.eu/xenomere/fit-call-15m",
