@@ -848,7 +848,7 @@ body.page-reading .eyebrow-dot {
   flex-shrink: 0;
   border-radius: 11px;
   object-fit: cover;
-  object-position: center top;
+  object-position: 64% 18%;
   border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
