@@ -752,22 +752,22 @@
       const mailtoEl = document.getElementById("timing-contact-link");
 
       if (titleEl && copyEl) {
-        titleEl.textContent = "Not the right window for a 12-week commitment yet.";
+        titleEl.textContent = "No rush. Start when you have a clear 3-month runway.";
         copyEl.textContent =
-          "Complex body recomposition, trigger pattern tracking, and progressive training require at least 12 weeks of structured execution to yield reliable adjustments. Return whenever you have a clear 12-week runway.";
+          "Steady body recomposition, trigger pattern tracking, and progressive lifting work best with at least 3 months of consistent execution. Browse the FAQ or email us anytime to check back in later.";
       }
 
       if (mailtoEl) {
         mailtoEl.href = buildMailto(
-          "Xenomere Coaching - Future cohort inquiry",
-          "Hi Xenomere team,\n\nSharing a quick note regarding future availability.\n"
+          "Xenomere Coaching - Check back later",
+          "Hi Aleksandar,\n\nI am not ready for a 3-month block today, but I would like to check back in when my schedule opens up.\n"
         );
       }
 
       panelTiming.hidden = false;
       const heading = panelTiming.querySelector("h3");
       if (heading) heading.focus();
-      announceStatus("Application review complete. See timing details.");
+      announceStatus("Plan summary complete. See timing note and next options.");
     }
 
     // Browser-local preview only - NEVER transmitted off-device
@@ -776,7 +776,7 @@
         localFrictions.includes("clean_core_only") &&
         localFrictions.length === 1
       ) {
-        return ["Clean Fitness + Nutrition Core (0 optional toggles)"];
+        return ["Core Training & Nutrition (no optional modules)"];
       }
       const modules = [];
       if (localFrictions.includes("bloating_triggers")) {
@@ -786,12 +786,31 @@
         modules.push("Cycle Awareness");
       }
       if (localFrictions.includes("joint_limits")) {
-        modules.push("Joint-Conscious Load-Managed Program + Optional Comfort Track");
+        modules.push("Joint-Friendly Swaps + Optional Comfort Notes");
       }
       if (!modules.length) {
-        modules.push("Clean Fitness + Nutrition Core (0 optional toggles)");
+        modules.push("Core Training & Nutrition (no optional modules)");
       }
       return modules;
+    }
+
+    function labelForGoal(val) {
+      const map = {
+        plateau_fat_loss: "Fat loss (steady deficit or breaking a stall)",
+        strength_muscle: "Build muscle & strength",
+        body_recomposition: "Body recomposition",
+        strength_consistency: "Consistent, joint-friendly strength"
+      };
+      return map[val] || "";
+    }
+
+    function labelForHistory(val) {
+      const map = {
+        consistent: "Consistent lifter (1+ years)",
+        returning: "Returning after time off",
+        beginner: "New to structured lifting"
+      };
+      return map[val] || "";
     }
 
     function showQualified(payload, localPreviewModules, options) {
@@ -841,6 +860,8 @@
         !isUndecided && hasPriceCfg && priceCfg.checkoutLive && priceCfg.checkoutUrl
       );
 
+      const bannerTextEl = document.getElementById("outcome-qualified-banner-text");
+      const titleEl = document.getElementById("outcome-qualified-title");
       const copyEl = document.getElementById("outcome-qualified-copy");
       const sumTier = document.getElementById("sum-tier");
       const sumPrice = document.getElementById("sum-price");
@@ -848,6 +869,20 @@
       const sumRef = document.getElementById("sum-ref");
       const checkoutNote = document.getElementById("outcome-checkout-note");
       const previewNotice = document.getElementById("checkout-preview-notice");
+
+      if (bannerTextEl) {
+        bannerTextEl.textContent =
+          webhookStatus === "confirmed"
+            ? "Details Received · Ready for Next Step"
+            : "Your summary is ready";
+      }
+      if (titleEl) {
+        titleEl.textContent = isUndecided
+          ? "Request a 15-minute fit call."
+          : webhookStatus === "confirmed"
+          ? "We would like to speak with you, or start right away."
+          : "Two ways to start.";
+      }
 
       if (copyEl) {
         const localNote =
@@ -938,16 +973,16 @@
                 guidedPrice.formatted +
                 "/mo · " +
                 guidedPrice.totalCommitmentLabel +
-                " 3-mo min) or Private (" +
+                " 3-month minimum) or Private (" +
                 privatePrice.formatted +
                 "/mo · " +
                 privatePrice.totalCommitmentLabel +
-                " 3-mo min) · 0% VAT"
-              : "Confirmed on fit call (3 monthly billing cycles minimum · 0% VAT)";
+                " 3-month minimum) · Final price, no hidden fees"
+              : "Confirmed on fit call (3-month minimum · Final price, no hidden fees)";
         } else {
           sumPrice.textContent = hasPriceCfg
             ? priceCfg.billingLabel
-            : "Confirmed by email before checkout (3 monthly billing cycles minimum · 0% VAT)";
+            : "Confirmed by email before checkout (3-month minimum · Final price, no hidden fees)";
         }
       }
       if (sumModules) {
@@ -960,16 +995,23 @@
       const bookBtn = document.getElementById("qualified-book-btn");
       const checkoutBtn = document.getElementById("qualified-checkout-btn");
 
-      const summaryBody = [
-        "Hi Aleksandar / Xenomere team,",
+      const summaryLines = [
+        "Hi Aleksandar,",
         "",
-        "I completed the coaching application and would like to schedule my 15-minute fit call.",
+        "I completed the 4-question plan match and would like to schedule a 15-minute fit call.",
         "",
         "Reference ID: " + payload.intakeSubmissionId,
         "Name: " + payload.name,
         "Email: " + payload.email,
         "Preferred Tier: " + payload.selectedTier + " (" + currency + ")"
-      ].join("\n");
+      ];
+      if (payload.goalLabel) {
+        summaryLines.push("Primary Goal: " + payload.goalLabel);
+      }
+      if (payload.historyLabel) {
+        summaryLines.push("Training Background: " + payload.historyLabel);
+      }
+      const summaryBody = summaryLines.join("\n");
 
       if (bookBtn) {
         if (bookingLive) {
@@ -1274,6 +1316,8 @@
         return;
       }
 
+      const goalChecked = form.querySelector('input[name="goal"]:checked');
+      const histChecked = form.querySelector('input[name="training_history"]:checked');
       const localFrictions = Array.from(
         form.querySelectorAll('input[name="frictions"]:checked')
       ).map((el) => el.value);
@@ -1281,16 +1325,18 @@
         (form.querySelector('input[name="currency"]:checked') || {}).value ||
         activeCurrency;
 
-      // Strictly Art. 6(1)(b) fields only; Q1–Q3 stay exclusively inside this browser tab.
+      // Strictly non-Art. 9 fields; Q3 health friction answers stay exclusively inside this browser tab.
       const sanitizedPayload = {
         intakeSubmissionId: makeId("xno"),
         submittedAt: new Date().toISOString(),
-        status: "QUALIFIED",
+        status: "READY",
         name: nameInput ? nameInput.value.trim() : "",
         email: emailInput ? emailInput.value.trim().toLowerCase() : "",
         currency: currencyVal,
         selectedTier: commitVal,
-        commitmentWeeks: 12
+        commitmentWeeks: 12,
+        goalLabel: labelForGoal(goalChecked ? goalChecked.value : ""),
+        historyLabel: labelForHistory(histChecked ? histChecked.value : "")
       };
 
       const localPreviewModules = deriveLocalPreviewModules(localFrictions);
