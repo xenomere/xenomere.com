@@ -24,9 +24,9 @@
   <meta name="twitter:image" content="https://xenomere.com/assets/og-mark.png">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-mono-latin-400-normal.woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=20261231opus7">
-  <script src="/assets/config.js?v=20261231opus7" defer></script>
-  <script src="/assets/site.js?v=20261231opus7" defer></script>
+  <link rel="stylesheet" href="/style.css?v=20261231opus8">
+  <script src="/assets/config.js?v=20261231opus8" defer></script>
+  <script src="/assets/site.js?v=20261231opus8" defer></script>
 </head>
 <body class="page-studio">
 
@@ -1220,7 +1220,7 @@
                   <label class="option-label" for="tier-undecided">
                     <span class="option-indicator" aria-hidden="true"></span>
                     <span>
-                      <span class="option-title">Request a 30-min call by email</span>
+                      <span class="option-title">Request a 30-min call</span>
                       <span class="option-sub">Not sure which tier? We will match you on a short call.</span>
                     </span>
                   </label>
@@ -1293,7 +1293,7 @@
           </form>
         </div>
 
-        <!-- OUTCOME A: SUMMARY READY (Direct Stripe Checkout + Optional 30-Min Call by Email) -->
+        <!-- OUTCOME A: SUMMARY READY (Direct Stripe Checkout + 1-Click 30-Min Call Request) -->
         <div id="outcome-qualified" class="outcome-card" hidden>
           <div class="outcome-banner outcome-banner--ok">
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
@@ -1301,7 +1301,7 @@
           </div>
           <h3 id="outcome-qualified-title" class="outcome-title" tabindex="-1">Two ways to start.</h3>
           <p id="outcome-qualified-copy" class="outcome-copy">
-            Go straight to live EU Stripe checkout below (backed by our 30-day money-back guarantee), or request a 30-minute call with Aleksandar by email (replies within 1 business day - your details stay local until you send the email).
+            Go straight to live EU Stripe checkout below (backed by our 30-day money-back guarantee), or request a 30-minute call with Aleksandar (replies within 1 business day - your details stay local until you click below).
           </p>
 
           <div class="outcome-summary">
@@ -1325,14 +1325,14 @@
 
           <div class="outcome-actions">
             <a id="qualified-checkout-btn" class="btn btn-platinum" href="#pricing" aria-describedby="outcome-checkout-note">Continue to checkout</a>
-            <a id="qualified-book-btn" class="btn btn-glass" href="mailto:contact@xenomere.com?subject=30-Min%20Call%20Request">Request a 30-min call by email</a>
+            <button id="qualified-book-btn" type="button" class="btn btn-glass">Request a 30-min call</button>
           </div>
           <p id="outcome-checkout-note" class="outcome-checkout-note">
             <strong>App sign-in email:</strong> The email you enter on Stripe Checkout becomes your Xenomere sign-in email.
           </p>
 
-          <div id="checkout-preview-notice" class="outcome-notice" hidden>
-            <strong>Email call scheduling:</strong> Clicking "Request a 30-min call by email" opens a pre-filled email to <strong>contact@xenomere.com</strong>. Aleksandar replies within 1 business day.
+          <div id="checkout-preview-notice" class="outcome-notice" role="status" aria-live="polite" hidden>
+            Clicking "Request a 30-min call" sends your name, email, and tier preference directly to Aleksandar (no email app needed). Replies within 1 business day.
           </div>
 
           <div class="outcome-reset">

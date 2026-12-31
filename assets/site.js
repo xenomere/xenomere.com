@@ -1226,7 +1226,6 @@
       const opts = options || {};
       const shouldFocus = opts.focus !== false;
       const shouldAnnounce = opts.announce !== false;
-      const shouldFireWebhook = opts.fireWebhook !== false;
 
       formWrap.hidden = true;
       hideAllOutcomes();
@@ -1235,14 +1234,16 @@
       const intakeWebhookLive = Boolean(
         CFG && CFG.intakeWebhook && CFG.intakeWebhook.live && CFG.intakeWebhook.url
       );
-      const webhookStatus =
-        opts.webhookStatus ||
-        (shouldFireWebhook && intakeWebhookLive ? "pending" : "local");
+      const webhookStatus = opts.webhookStatus || "idle";
+      const webhookError = opts.webhookError || "";
+      const visitorReceiptSent = Boolean(opts.visitorReceiptSent);
 
       lastQualifiedState = {
         payload: Object.assign({}, payload),
         localPreviewModules: localPreviewModules.slice(),
-        webhookStatus
+        webhookStatus,
+        webhookError,
+        visitorReceiptSent
       };
 
       const isUndecided = payload.selectedTier === "UNDECIDED";
@@ -1282,57 +1283,73 @@
       if (bannerTextEl) {
         bannerTextEl.textContent =
           webhookStatus === "confirmed"
-            ? "Details Received · Ready for Next Step"
+            ? "30-Min Call Request Sent"
             : "Your summary is ready";
       }
       if (titleEl) {
-        titleEl.textContent = isUndecided
-          ? "Request a 30-minute call by email."
-          : webhookStatus === "confirmed"
-          ? "We would like to speak with you, or start right away."
-          : "Two ways to start.";
+        titleEl.textContent =
+          webhookStatus === "confirmed"
+            ? "Call request sent to Aleksandar."
+            : isUndecided
+            ? "Confirm your 30-minute call request."
+            : "Two ways to start.";
       }
 
       if (copyEl) {
-        const localNote =
-          webhookStatus === "confirmed"
-            ? " - your contact details have been submitted for scheduling"
-            : webhookStatus === "pending"
-            ? " - confirming delivery now, or send the pre-filled email below"
-            : webhookStatus === "unconfirmed"
-            ? " - automatic delivery could not be confirmed; send the pre-filled email below"
-            : " - your details stay local until you send the email";
-        if (isUndecided) {
+        if (webhookStatus === "confirmed") {
+          copyEl.textContent = checkoutLive
+            ? "Aleksandar received your name, email, and tier preference and will email you within 1 business day (Mon-Fri) with call times. You can also start right away via live EU Stripe checkout below."
+            : "Aleksandar received your name, email, and tier preference and will email you within 1 business day (Mon-Fri) with call times.";
+        } else if (isUndecided) {
           copyEl.textContent = bookingLive
             ? "Book a 30-minute call directly with Aleksandar to walk through your training week, pick Guided vs. Private, and decide which optional modules belong on your Home screen. Ready to enroll directly? Click Edit answers and choose Guided or Private."
-            : "Request a 30-minute call with Aleksandar by email to pick Guided vs. Private and decide which optional modules belong on your Home screen" +
-              localNote +
-              ". Ready to enroll directly? Click Edit answers and choose Guided or Private.";
+            : "Click below to send your 30-minute call request straight to Aleksandar (no email app needed - replies within 1 business day). Ready to enroll directly? Click Edit answers and choose Guided or Private.";
         } else if (checkoutLive) {
           copyEl.textContent = bookingLive
             ? "Go straight to live EU Stripe checkout below (backed by our 30-day money-back guarantee), or book a 30-minute call directly with Aleksandar first."
-            : "Go straight to live EU Stripe checkout below (backed by our 30-day money-back guarantee), or request a 30-minute call with Aleksandar by email (replies within 1 business day" +
-              localNote +
-              ").";
+            : "Go straight to live EU Stripe checkout below (backed by our 30-day money-back guarantee), or click Request a 30-min call to send your details to Aleksandar (no email app needed - replies within 1 business day).";
         } else {
           copyEl.textContent = bookingLive
-            ? "Book a 30-minute call directly with Aleksandar to walk through your training week and confirm your setup, or request your EU Stripe checkout link by email below."
-            : "Request a 30-minute call or your EU Stripe checkout link with Aleksandar by email (replies within 1 business day" +
-              localNote +
-              ").";
+            ? "Book a 30-minute call directly with Aleksandar to walk through your training week and confirm your setup, or request your EU Stripe checkout link below."
+            : "Click below to send your 30-minute call request straight to Aleksandar (replies within 1 business day).";
         }
       }
 
       if (previewNotice) {
-        if (!bookingLive) {
+        previewNotice.classList.remove("outcome-notice--ok", "outcome-notice--err");
+        if (!bookingLive && intakeWebhookLive) {
+          if (webhookStatus === "confirmed") {
+            previewNotice.classList.add("outcome-notice--ok");
+            previewNotice.textContent = visitorReceiptSent
+              ? "Confirmed (Ref: " +
+                payload.intakeSubmissionId +
+                "): Aleksandar received your request and will reply within 1 business day. We also sent a confirmation to " +
+                payload.email +
+                "."
+              : "Confirmed (Ref: " +
+                payload.intakeSubmissionId +
+                "): Aleksandar received your request and will email " +
+                payload.email +
+                " within 1 business day.";
+          } else if (webhookStatus === "pending") {
+            previewNotice.textContent =
+              "Sending your call request to Aleksandar now...";
+          } else if (webhookStatus === "unconfirmed") {
+            previewNotice.classList.add("outcome-notice--err");
+            previewNotice.textContent =
+              (webhookError ||
+                "Could not send your call request right now.") +
+              " Try again above, or email contact@xenomere.com directly (Ref: " +
+              payload.intakeSubmissionId +
+              ").";
+          } else {
+            previewNotice.textContent =
+              "30-min call request: Clicking \"Request a 30-min call\" sends your name, email, and tier preference straight to Aleksandar (no email app opens). Replies within 1 business day.";
+          }
+          previewNotice.hidden = false;
+        } else if (!bookingLive) {
           previewNotice.textContent =
-            webhookStatus === "confirmed"
-              ? "Email call scheduling: Clicking “Request a 30-min call by email” opens a pre-filled email to contact@xenomere.com. Aleksandar replies within 1 business day."
-              : webhookStatus === "pending"
-              ? "Email call scheduling: Confirming automatic scheduling handoff - you can also click “Request a 30-min call by email” to open a pre-filled email to contact@xenomere.com."
-              : webhookStatus === "unconfirmed"
-              ? "Email call scheduling: Automatic scheduling handoff could not be confirmed. Click “Request a 30-min call by email” and press Send to reach contact@xenomere.com."
-              : "Email call scheduling: Clicking “Request a 30-min call by email” opens a pre-filled email to contact@xenomere.com - Xenomere receives your inquiry only once you send it. Aleksandar replies within 1 business day.";
+            "Email call scheduling: Clicking \"Request a 30-min call\" opens a pre-filled email to contact@xenomere.com. Aleksandar replies within 1 business day.";
           previewNotice.hidden = false;
         } else if (!isUndecided && !checkoutLive) {
           previewNotice.textContent =
@@ -1405,45 +1422,27 @@
       const checkoutBtn = document.getElementById("qualified-checkout-btn");
 
       const readableTier = labelForTier(payload.selectedTier);
-      const summaryLines = [
-        "Hi Aleksandar,",
-        "",
-        "I would like to schedule a 30-minute call to discuss Xenomere coaching.",
-        "",
-        "Reference ID: " + payload.intakeSubmissionId,
-        "Name: " + payload.name,
-        "Email: " + payload.email,
-        "Preferred Tier: " + readableTier + " (" + currency + ")"
-      ];
-      if (payload.goalLabel) {
-        summaryLines.push("Primary Goal: " + payload.goalLabel);
-      }
-      if (payload.historyLabel) {
-        summaryLines.push("Training Background: " + payload.historyLabel);
-      }
-      const summaryBody = summaryLines.join("\n");
 
       if (bookBtn) {
-        if (bookingLive) {
-          const url = new URL(CFG.booking.url);
-          url.searchParams.set("name", payload.name);
-          url.searchParams.set("email", payload.email);
-          url.searchParams.set("ref", payload.intakeSubmissionId);
-          bookBtn.href = url.toString();
-          bookBtn.target = "_blank";
-          bookBtn.rel = "noopener noreferrer";
-          bookBtn.textContent = "Book a 30-min call";
+        bookBtn.classList.remove("btn-platinum", "btn-glass", "btn-confirmed");
+        if (webhookStatus === "confirmed") {
+          bookBtn.classList.add("btn-confirmed");
+          bookBtn.disabled = true;
+          bookBtn.textContent = "Call request sent";
+        } else if (webhookStatus === "pending") {
+          bookBtn.classList.add(isUndecided ? "btn-platinum" : "btn-glass");
+          bookBtn.disabled = true;
+          bookBtn.textContent = "Sending request...";
         } else {
-          const subjectTierLabel = isUndecided
-            ? "Not sure yet"
-            : tierName || readableTier;
-          bookBtn.href = buildMailto(
-            "30-Min Call Request - " + payload.name + " (" + subjectTierLabel + ")",
-            summaryBody
-          );
-          bookBtn.removeAttribute("target");
-          bookBtn.removeAttribute("rel");
-          bookBtn.textContent = "Request a 30-min call by email";
+          bookBtn.classList.add(isUndecided ? "btn-platinum" : "btn-glass");
+          bookBtn.disabled = false;
+          bookBtn.textContent = bookingLive
+            ? "Book a 30-min call"
+            : webhookStatus === "unconfirmed"
+            ? "Retry 30-min call request"
+            : isUndecided
+            ? "Confirm 30-min call request"
+            : "Request a 30-min call";
         }
       }
 
@@ -1504,62 +1503,6 @@
         }
       }
 
-      // Optional non-blocking intake webhook POST (strictly Art. 6(1)(b) fields only).
-      // Only confirm delivery after an acknowledged JSON { ok: true } response,
-      // re-rendering from live lastQualifiedState so currency switches stay accurate.
-      if (shouldFireWebhook && intakeWebhookLive) {
-        const expectedSubmissionId = payload.intakeSubmissionId;
-        const applyWebhookStatus = (nextStatus) => {
-          if (
-            panelQualified &&
-            !panelQualified.hidden &&
-            lastQualifiedState &&
-            lastQualifiedState.payload &&
-            lastQualifiedState.payload.intakeSubmissionId === expectedSubmissionId
-          ) {
-            showQualified(
-              lastQualifiedState.payload,
-              lastQualifiedState.localPreviewModules,
-              {
-                focus: false,
-                announce: false,
-                fireWebhook: false,
-                webhookStatus: nextStatus
-              }
-            );
-          }
-        };
-
-        fetch(CFG.intakeWebhook.url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        })
-          .then(async (res) => {
-            if (!res || !res.ok) return false;
-            const ct =
-              res.headers && typeof res.headers.get === "function"
-                ? (res.headers.get("content-type") || "").toLowerCase()
-                : "";
-            if (ct && !ct.includes("application/json")) return false;
-            const data = await res.json().catch(() => null);
-            if (!data || data.ok !== true) return false;
-            if (
-              typeof data.intakeSubmissionId === "string" &&
-              data.intakeSubmissionId !== expectedSubmissionId
-            ) {
-              return false;
-            }
-            return true;
-          })
-          .then((confirmed) => {
-            applyWebhookStatus(confirmed ? "confirmed" : "unconfirmed");
-          })
-          .catch(() => {
-            applyWebhookStatus("unconfirmed");
-          });
-      }
-
       panelQualified.hidden = false;
       if (shouldFocus) {
         const heading = panelQualified.querySelector("h3");
@@ -1567,18 +1510,136 @@
       }
       if (shouldAnnounce) {
         announceStatus(
-          isUndecided
+          webhookStatus === "confirmed"
+            ? "Your 30-minute call request was sent to Aleksandar."
+            : isUndecided
             ? bookingLive
               ? "Summary complete. You can now book a 30-minute call to pick your tier."
-              : "Summary complete. You can now request a 30-minute call by email to pick your tier."
+              : "Summary complete. Click confirm to send your 30-minute call request."
             : checkoutLive
             ? bookingLive
               ? "Summary complete. You can now continue to checkout or book a 30-minute call."
-              : "Summary complete. You can now continue to checkout or request a 30-minute call by email."
+              : "Summary complete. You can now continue to checkout or request a 30-minute call."
             : bookingLive
-            ? "Summary complete. You can now book a 30-minute call or request your checkout link by email."
-            : "Summary complete. You can now request a 30-minute call or checkout link by email."
+            ? "Summary complete. You can now book a 30-minute call or request your checkout link."
+            : "Summary complete. You can now request a 30-minute call."
         );
+      }
+    }
+
+    async function handleCallRequestClick() {
+      if (!lastQualifiedState || !lastQualifiedState.payload) return;
+      const payload = lastQualifiedState.payload;
+      const bookingLive = Boolean(
+        CFG && CFG.booking && CFG.booking.live && CFG.booking.url
+      );
+      if (bookingLive) {
+        const url = new URL(CFG.booking.url);
+        url.searchParams.set("name", payload.name);
+        url.searchParams.set("email", payload.email);
+        url.searchParams.set("ref", payload.intakeSubmissionId);
+        window.open(url.toString(), "_blank", "noopener,noreferrer");
+        return;
+      }
+
+      const intakeWebhookLive = Boolean(
+        CFG && CFG.intakeWebhook && CFG.intakeWebhook.live && CFG.intakeWebhook.url
+      );
+      if (!intakeWebhookLive) {
+        const readableTier = labelForTier(payload.selectedTier);
+        const lines = [
+          "Hi Aleksandar,",
+          "",
+          "I would like to schedule a 30-minute call to discuss Xenomere coaching.",
+          "",
+          "Reference ID: " + payload.intakeSubmissionId,
+          "Name: " + payload.name,
+          "Email: " + payload.email,
+          "Preferred Tier: " + readableTier + " (" + payload.currency + ")"
+        ];
+        window.location.href = buildMailto(
+          "30-Min Call Request - " + payload.name + " (" + readableTier + ")",
+          lines.join("\n")
+        );
+        return;
+      }
+
+      if (
+        lastQualifiedState.webhookStatus === "pending" ||
+        lastQualifiedState.webhookStatus === "confirmed"
+      ) {
+        return;
+      }
+
+      const expectedSubmissionId = payload.intakeSubmissionId;
+      const updateStatus = (nextStatus, extra) => {
+        if (
+          panelQualified &&
+          !panelQualified.hidden &&
+          lastQualifiedState &&
+          lastQualifiedState.payload &&
+          lastQualifiedState.payload.intakeSubmissionId === expectedSubmissionId
+        ) {
+          showQualified(
+            lastQualifiedState.payload,
+            lastQualifiedState.localPreviewModules,
+            Object.assign(
+              {
+                focus: false,
+                announce: nextStatus === "confirmed" || nextStatus === "unconfirmed",
+                webhookStatus: nextStatus
+              },
+              extra || {}
+            )
+          );
+        }
+      };
+
+      updateStatus("pending");
+
+      // Strictly Art. 6(1)(b) fields only; Q3 health friction answers never leave the browser.
+      const wireBody = {
+        intakeSubmissionId: payload.intakeSubmissionId,
+        name: payload.name,
+        email: payload.email,
+        selectedTier: payload.selectedTier,
+        currency: payload.currency === "EUR" ? "EUR" : "USD",
+        goalLabel: payload.goalLabel || "",
+        historyLabel: payload.historyLabel || ""
+      };
+
+      try {
+        const res = await fetch(CFG.intakeWebhook.url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Idempotency-Key": payload.intakeSubmissionId
+          },
+          body: JSON.stringify(wireBody)
+        });
+        const data = await res.json().catch(() => null);
+        if (
+          res &&
+          res.ok &&
+          data &&
+          data.ok === true &&
+          (!data.intakeSubmissionId ||
+            data.intakeSubmissionId === expectedSubmissionId)
+        ) {
+          updateStatus("confirmed", {
+            visitorReceiptSent: Boolean(data.visitorReceiptSent)
+          });
+        } else {
+          updateStatus("unconfirmed", {
+            webhookError:
+              (data && typeof data.error === "string" && data.error) ||
+              "Could not send your call request right now."
+          });
+        }
+      } catch (_) {
+        updateStatus("unconfirmed", {
+          webhookError: "Network error while sending your call request."
+        });
       }
     }
 
@@ -1599,8 +1660,9 @@
           {
             focus: false,
             announce: false,
-            fireWebhook: false,
-            webhookStatus: lastQualifiedState.webhookStatus || "local"
+            webhookStatus: lastQualifiedState.webhookStatus || "idle",
+            webhookError: lastQualifiedState.webhookError || "",
+            visitorReceiptSent: Boolean(lastQualifiedState.visitorReceiptSent)
           }
         );
       }
@@ -1793,6 +1855,13 @@
       );
       showQualified(sanitizedPayload, localPreviewModules);
     });
+
+    const qualifiedBookBtn = document.getElementById("qualified-book-btn");
+    if (qualifiedBookBtn) {
+      qualifiedBookBtn.addEventListener("click", () => {
+        handleCallRequestClick();
+      });
+    }
 
     document.querySelectorAll("[data-intake-restart]").forEach((btn) => {
       btn.addEventListener("click", () => {

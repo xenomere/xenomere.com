@@ -2774,6 +2774,27 @@ body.page-reading .form-error {
   color: var(--studio-secondary);
 }
 
+.outcome-notice--ok {
+  background: rgba(28, 232, 98, 0.1);
+  border-color: rgba(92, 242, 145, 0.34);
+  color: var(--studio-fg);
+}
+
+.outcome-notice--err {
+  background: var(--studio-danger-bg);
+  border-color: var(--studio-danger-edge);
+  color: var(--studio-danger-ink);
+}
+
+.btn-confirmed,
+.btn-confirmed:disabled {
+  background: rgba(28, 232, 98, 0.16);
+  border: 1px solid rgba(92, 242, 145, 0.45);
+  color: var(--emerald-on-dark);
+  opacity: 1;
+  cursor: default;
+}
+
 .outcome-reset {
   display: flex;
   flex-wrap: wrap;

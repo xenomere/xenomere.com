@@ -19,11 +19,10 @@ window.XENOMERE_CONFIG = Object.freeze({
     durationMinutes: 30
   },
 
-  // Optional Backend intake capture endpoint (Art. 6(1)(b) fields only; no Art. 9 health data)
-  // Note: flipping live to true also updates the #intake-local-badge copy automatically.
-  // TODO(infra): route api.xenomere.com and billing.xenomere.com via DNS + Hetzner Caddy before prod launch
+  // Backend call-request capture endpoint (Art. 6(1)(b) fields only; no Art. 9 health data)
+  // Sends Aleksandar an email (with Reply-To visitor) when the user clicks "Request a 30-min call".
   intakeWebhook: {
-    live: false,
+    live: true,
     url: "https://api.xenomere.com/api/public/intake"
   },
 
