@@ -46,7 +46,7 @@ window.XENOMERE_CONFIG = Object.freeze({
       badge: "Core Coaching",
       commitmentWeeks: 12,
       commitmentLabel: "3-month minimum",
-      rosterCap: "40 total active clients across Guided & Private",
+      rosterCap: "50 total active clients across Guided & Private",
       prices: {
         USD: {
           amount: 199,
@@ -78,7 +78,7 @@ window.XENOMERE_CONFIG = Object.freeze({
       badge: "Recommended · 15-20 Private Spots",
       commitmentWeeks: 12,
       commitmentLabel: "3-month minimum",
-      rosterCap: "15-20 Private clients (within 40-client total roster cap)",
+      rosterCap: "15-20 Private clients (within 50-client total roster cap)",
       prices: {
         USD: {
           amount: 399,
