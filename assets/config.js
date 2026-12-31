@@ -75,10 +75,10 @@ window.XENOMERE_CONFIG = Object.freeze({
     PRIVATE: {
       code: "PRIVATE",
       name: "Private",
-      badge: "Recommended · 15-20 Private Spots",
+      badge: "Recommended · 12-15 Private Spots",
       commitmentWeeks: 12,
       commitmentLabel: "3-month minimum",
-      rosterCap: "15-20 Private clients (within 50-client total roster cap)",
+      rosterCap: "12-15 Private clients (within 50-client total roster cap)",
       prices: {
         USD: {
           amount: 399,
