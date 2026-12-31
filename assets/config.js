@@ -12,14 +12,14 @@ window.XENOMERE_CONFIG = Object.freeze({
   appPlatformNote: "Xenomere companion app (iOS 17+ & Android, login-only, included with active coaching)",
   defaultCurrency: "USD",
 
-  // 15-minute fit call scheduler (Cal.com EU - EEA hosted)
+  // 30-minute fit call scheduler (Cal.com EU - EEA hosted)
   booking: {
     live: false,
-    url: "https://cal.eu/xenomere/fit-call-15m",
-    durationMinutes: 15
+    url: "https://cal.eu/xenomere/fit-call-30m",
+    durationMinutes: 30
   },
 
-  // Optional Backend intake capture endpoint (Art. 6(1)(b) fields only; zero Art. 9 health data)
+  // Optional Backend intake capture endpoint (Art. 6(1)(b) fields only; no Art. 9 health data)
   // TODO(infra): route api.xenomere.com and billing.xenomere.com via DNS + Hetzner Caddy before prod launch
   intakeWebhook: {
     live: false,
@@ -43,10 +43,10 @@ window.XENOMERE_CONFIG = Object.freeze({
     GUIDED: {
       code: "GUIDED",
       name: "Guided",
-      badge: "Core Coaching",
+      badge: "Recommended",
       commitmentWeeks: 12,
       commitmentLabel: "3-month minimum",
-      rosterCap: "50 total active clients across Guided & Private",
+      rosterCap: "50 total clients (12-15 Private)",
       prices: {
         USD: {
           amount: 199,
@@ -54,7 +54,7 @@ window.XENOMERE_CONFIG = Object.freeze({
           symbol: "$",
           formatted: "$199",
           totalCommitmentLabel: "$597",
-          billingLabel: "Billed monthly ($199/mo × 3 mo · $597 3-month minimum · Final price, no hidden fees)",
+          billingLabel: "Billed monthly ($199/mo x 3 mo · $597 3-month minimum)",
           stripePriceId: "price_1Ui0N5IglUR6wfBWYBGSSrZA",
           checkoutLive: true,
           checkoutUrl: "https://buy.stripe.com/8x28wP6lX0nN67SdySbsc02"
@@ -65,7 +65,7 @@ window.XENOMERE_CONFIG = Object.freeze({
           symbol: "€",
           formatted: "€189",
           totalCommitmentLabel: "€567",
-          billingLabel: "Billed monthly (€189/mo × 3 mo · €567 3-month minimum · Final price, no hidden fees)",
+          billingLabel: "Billed monthly (€189/mo x 3 mo · €567 3-month minimum)",
           stripePriceId: "price_1Ui0MyIglUR6wfBW8ccteVrf",
           checkoutLive: true,
           checkoutUrl: "https://buy.stripe.com/00w6oHbGh7Qf3ZK52mbsc01"
@@ -75,10 +75,10 @@ window.XENOMERE_CONFIG = Object.freeze({
     PRIVATE: {
       code: "PRIVATE",
       name: "Private",
-      badge: "Recommended · 12-15 Private Spots",
+      badge: "12-15 Private Spots",
       commitmentWeeks: 12,
       commitmentLabel: "3-month minimum",
-      rosterCap: "12-15 Private clients (within 50-client total roster cap)",
+      rosterCap: "12-15 Private spots (within 50 total clients)",
       prices: {
         USD: {
           amount: 399,
@@ -86,7 +86,7 @@ window.XENOMERE_CONFIG = Object.freeze({
           symbol: "$",
           formatted: "$399",
           totalCommitmentLabel: "$1,197",
-          billingLabel: "Billed monthly ($399/mo × 3 mo · $1,197 3-month minimum · Final price, no hidden fees)",
+          billingLabel: "Billed monthly ($399/mo x 3 mo · $1,197 3-month minimum)",
           stripePriceId: "price_1Ui0NIIglUR6wfBWIhN6mWBH",
           checkoutLive: true,
           checkoutUrl: "https://buy.stripe.com/00w00j25H6Mb8g052mbsc04"
@@ -97,7 +97,7 @@ window.XENOMERE_CONFIG = Object.freeze({
           symbol: "€",
           formatted: "€379",
           totalCommitmentLabel: "€1,137",
-          billingLabel: "Billed monthly (€379/mo × 3 mo · €1,137 3-month minimum · Final price, no hidden fees)",
+          billingLabel: "Billed monthly (€379/mo x 3 mo · €1,137 3-month minimum)",
           stripePriceId: "price_1Ui0NCIglUR6wfBWAsi0ernW",
           checkoutLive: true,
           checkoutUrl: "https://buy.stripe.com/00w00jeStdaz53OgL4bsc03"

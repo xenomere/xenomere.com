@@ -18,8 +18,8 @@
   <meta property="og:image" content="https://xenomere.com/assets/og-mark.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <link rel="stylesheet" href="/style.css?v=20261230e">
-  <script src="/assets/site.js?v=20261230f" defer></script>
+  <link rel="stylesheet" href="/style.css?v=20261231opus4">
+  <script src="/assets/site.js?v=20261231opus4" defer></script>
 </head>
 <body class="page-reading">
 
@@ -39,7 +39,7 @@
       <a href="/terms/">Terms</a>
     </nav>
     <div class="header-cta-wrap">
-      <a href="/#intake" class="nav-cta">2-Min Intake</a>
+      <a href="/#intake" class="nav-cta">Start your 2-min intake</a>
       <button id="drawer-open" type="button" class="drawer-open-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-drawer">
         <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>
         <span>Menu</span>
@@ -66,7 +66,7 @@
         <li><a href="/cookies/" aria-current="page">Cookie Policy</a></li>
         <li><a href="/delete-account/">Delete Account</a></li>
         <li><a href="/withdraw/">Withdraw from contract here</a></li>
-        <li><a href="/#intake" class="drawer-cta">Apply - 2-Min Intake</a></li>
+        <li><a href="/#intake" class="drawer-cta">Start your 2-min intake</a></li>
       </ul>
       <div class="Drawer-meta">Xenomere OÜ · Tallinn, Estonia</div>
     </nav>
@@ -86,17 +86,17 @@
     <div class="container container--reading">
       <div class="legal-card">
         <div class="legal-callout">
-          <p><strong>Summary:</strong> This public website (<code>xenomere.com</code>) sets zero cookies, uses zero <code>localStorage</code> or <code>sessionStorage</code>, loads zero external font CDNs, and runs zero analytics or advertising trackers. No cookie consent banner is required under EU ePrivacy Directive Art. 5(3) and Estonian Electronic Communications Act § 102(4).</p>
+          <p><strong>Summary:</strong> This public website (<code>xenomere.com</code>) sets zero marketing, analytics, or tracking cookies, uses zero <code>localStorage</code> or <code>sessionStorage</code>, and loads zero external font CDNs. Strictly necessary <code>HttpOnly; Secure</code> session cookies are set only on authenticated app API and billing subdomains (<code>api.xenomere.com</code> and <code>billing.xenomere.com</code>). No cookie consent banner is required under EU ePrivacy Directive Art. 5(3) and Estonian Electronic Communications Act § 102(4).</p>
         </div>
 
         <h2>1. Cookies on xenomere.com</h2>
         <p>This static website does <strong>not</strong> set first-party or third-party cookies. We do not load Google Analytics, Meta Pixel, Hotjar, advertising tags, or third-party font servers. All typography and scripts are self-hosted directly on <code>xenomere.com</code>.</p>
 
-        <h2>2. Authenticated App &amp; Admin Sessions</h2>
-        <p>Both the native Xenomere mobile apps (iOS 17+ via Apple’s sandboxed <code>HTTPCookieStorage</code> and Android via encrypted app storage) and authenticated web endpoints on our backend use strictly necessary, first-party <code>HttpOnly; Secure</code> cookies solely to keep you signed in and protect account security. Under EU ePrivacy Directive Article 5(3) and Estonian Electronic Communications Act § 102(4), strictly necessary authentication cookies do not require a consent banner.</p>
+        <h2>2. Authenticated App &amp; Billing Portal Sessions</h2>
+        <p>Both the native Xenomere mobile apps (iOS 17+ via Apple’s sandboxed <code>HTTPCookieStorage</code> and Android via encrypted app storage) and authenticated web endpoints on <code>api.xenomere.com</code> and <code>billing.xenomere.com</code> use strictly necessary, first-party <code>HttpOnly; Secure</code> cookies solely to keep you signed in and protect account security. Under EU ePrivacy Directive Article 5(3) and Estonian Electronic Communications Act § 102(4), strictly necessary authentication cookies do not require a consent banner.</p>
         <div class="table-wrap" role="region" tabindex="0" aria-label="Strictly necessary backend authentication cookies">
           <table>
-            <caption>Strictly necessary authentication and security cookies on backend API/admin hosts</caption>
+            <caption>Strictly necessary authentication and security cookies on API and billing hosts</caption>
             <thead>
               <tr>
                 <th scope="col">Cookie</th>
@@ -108,19 +108,19 @@
             <tbody>
               <tr>
                 <td><code>xenomere_session</code></td>
-                <td>Maintains an authenticated client session on <code>xenomere-beta.vixya.uk</code> (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code>, <code>Path=/</code>).</td>
+                <td>Maintains an authenticated client session on <code>api.xenomere.com</code> (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code>, <code>Path=/</code>).</td>
                 <td>Up to 30 days (cleared immediately on sign-out or session revocation)</td>
                 <td>Strictly necessary</td>
               </tr>
               <tr>
                 <td><code>xenomere_billing_portal</code></td>
-                <td>Short-lived email-OTP session on <code>xenomere-beta.vixya.uk</code> strictly for the Stripe Billing Portal handoff (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code>, <code>Path=/</code>; never grants general app API access or signs out your mobile app).</td>
+                <td>Short-lived email-OTP session on <code>billing.xenomere.com</code> strictly for the Stripe Billing Portal handoff (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code>, <code>Path=/</code>; never grants general app API access or signs out your mobile app).</td>
                 <td>15 minutes</td>
                 <td>Strictly necessary</td>
               </tr>
               <tr>
                 <td><code>xenomere_admin_session</code>, <code>xenomere_admin_gate</code>, <code>xenomere_admin_bootstrap</code></td>
-                <td>Coach-only internal console authentication and edge security (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Strict</code>; never set for clients).</td>
+                <td>Coach-only internal console authentication and edge security on <code>api.xenomere.com</code> (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Strict</code>; never set for clients).</td>
                 <td>5 minutes to 12 hours</td>
                 <td>Strictly necessary (staff only)</td>
               </tr>
@@ -150,9 +150,11 @@
           <h3>Coaching</h3>
           <ul>
             <li><a href="/">Home</a></li>
-            <li><a href="/#labs">Lab Timeline</a></li>
+            <li><a href="/#coach">Coach</a></li>
+            <li><a href="/#method">Method</a></li>
+            <li><a href="/#app">App</a></li>
             <li><a href="/#pricing">Pricing</a></li>
-            <li><a href="/#intake">2-Min Intake</a></li>
+            <li><a href="/#intake">2-min intake</a></li>
             <li><a href="/support/">Support</a></li>
           </ul>
         </div>
@@ -172,7 +174,7 @@
           <h3>Contact</h3>
           <ul>
             <li><a href="mailto:contact@xenomere.com">contact@xenomere.com</a></li>
-            <li><a href="/support/">Mon–Fri · Europe/Tallinn</a></li>
+            <li><a href="/support/">Mon-Fri · Europe/Tallinn</a></li>
           </ul>
         </div>
       </div>

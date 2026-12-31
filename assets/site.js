@@ -467,8 +467,10 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Pricing Tier CTA -> Pre-select Intake Tier
+     6. Pricing Tier CTA -> Direct Step 4 Fast-Track; Standard Intake Links -> Step 1
      ------------------------------------------------------------------------ */
+  let resetIntakeFlowHook = null;
+
   function initTierSelectLinks() {
     document.querySelectorAll("[data-select-tier]").forEach((link) => {
       link.addEventListener("click", () => {
@@ -482,6 +484,14 @@
         );
         if (targetRadio) {
           targetRadio.checked = true;
+        }
+      });
+    });
+
+    document.querySelectorAll('a[href="#intake"]:not([data-select-tier])').forEach((link) => {
+      link.addEventListener("click", () => {
+        if (typeof resetIntakeFlowHook === "function") {
+          resetIntakeFlowHook();
         }
       });
     });
@@ -532,10 +542,18 @@
 
     const nameInput = document.getElementById("applicant-name");
     const emailInput = document.getElementById("applicant-email");
+    const recBox = document.getElementById("intake-recommendation");
+    const recTitle = document.getElementById("intake-rec-title");
+    const recReason = document.getElementById("intake-rec-reason");
+    const fastTrackBox = document.getElementById("intake-fasttrack-note");
+    const fastTrackText = document.getElementById("intake-fasttrack-text");
+    const fastTrackQuizBtn = document.getElementById("intake-fasttrack-quiz");
 
     let currentStep = 0;
     const totalSteps = steps.length;
     let lastQualifiedState = null;
+    let fastTrackMode = false;
+    let userPickedTierManually = false;
 
     // Progressive enhancement: unlock intake controls only once JS binds so
     // native GET submission can never serialize answers into the page URL.
@@ -572,16 +590,107 @@
     function syncContactVisibility() {
       const tierChecked = form.querySelector('input[name="commitment_tier"]:checked');
       const isNotReady = Boolean(tierChecked && tierChecked.value === "not_ready");
-      const bookingLive = Boolean(CFG && CFG.booking && CFG.booking.live && CFG.booking.url);
       if (contactGrid) {
         contactGrid.hidden = isNotReady;
       }
       if (submitBtn) {
         submitBtn.textContent = isNotReady
           ? "Continue"
-          : bookingLive
-          ? "Continue to Booking"
-          : "Continue to Next Step";
+          : "View my plan summary";
+      }
+    }
+
+    function computeTierRecommendation() {
+      const localFrictions = Array.from(
+        form.querySelectorAll('input[name="frictions"]:checked')
+      ).map((el) => el.value);
+      const wantsVideoCalls = localFrictions.includes("live_video_calls");
+      const hasComplexFrictions = localFrictions.some(
+        (v) =>
+          v === "bloating_triggers" ||
+          v === "cycle_shifts" ||
+          v === "joint_limits" ||
+          v === "adherence_plateau"
+      );
+
+      if (wantsVideoCalls) {
+        return {
+          tier: "PRIVATE",
+          title: "Private ($399 / €379 mo)",
+          reason:
+            "You asked for bi-weekly 1:1 live video calls. Private adds 25-minute live video check-ins every two weeks on top of everything in Guided."
+        };
+      }
+
+      return {
+        tier: "GUIDED",
+        title: "Guided ($199 / €189 mo)",
+        reason: hasComplexFrictions
+          ? "Guided includes every tracking module, weekly personal reviews by Aleksandar, and within-24h weekday in-app replies. Switch to Private below only if you also want bi-weekly live video calls."
+          : "Guided gives you custom training, flexible nutrition, weekly personal reviews by Aleksandar, and within-24h weekday in-app replies without paying for video calls you do not need."
+      };
+    }
+
+    function syncStep4Context() {
+      const step4Legend = steps[totalSteps - 1]
+        ? steps[totalSteps - 1].querySelector(".intake-legend")
+        : null;
+      const timeNoteEl = formWrap ? formWrap.querySelector(".intake-time-note") : null;
+
+      if (fastTrackMode) {
+        if (step4Legend) {
+          step4Legend.textContent = "Confirm your tier and enter your details";
+        }
+        if (timeNoteEl) {
+          timeNoteEl.textContent = "Direct checkout or 30-min call after";
+        }
+        if (recBox) recBox.hidden = true;
+        if (fastTrackBox) {
+          const checked = form.querySelector('input[name="commitment_tier"]:checked');
+          const val = checked ? checked.value : "GUIDED";
+          if (fastTrackText) {
+            if (val === "PRIVATE") {
+              fastTrackText.textContent =
+                "Private selected. Enter your details below to continue.";
+            } else if (val === "GUIDED") {
+              fastTrackText.textContent =
+                "Guided selected. Enter your details below to continue.";
+            } else if (val === "UNDECIDED") {
+              fastTrackText.textContent =
+                "30-min call selected. Enter your details below to request a time.";
+            } else {
+              fastTrackText.textContent =
+                "Direct selection. Choose an option below to continue.";
+            }
+          }
+          fastTrackBox.hidden = false;
+        }
+        return;
+      }
+
+      if (step4Legend) {
+        step4Legend.textContent = "4. Confirm your tier and enter your details";
+      }
+      if (timeNoteEl) {
+        timeNoteEl.textContent =
+          "About 2 minutes · Start right away or request a call after";
+      }
+      if (fastTrackBox) fastTrackBox.hidden = true;
+
+      if (currentStep === totalSteps - 1) {
+        const rec = computeTierRecommendation();
+        if (recTitle) recTitle.textContent = rec.title;
+        if (recReason) recReason.textContent = rec.reason;
+        if (recBox) recBox.hidden = false;
+
+        if (!userPickedTierManually) {
+          const recRadio = form.querySelector(
+            'input[name="commitment_tier"][value="' + rec.tier + '"]'
+          );
+          if (recRadio) recRadio.checked = true;
+        }
+      } else if (recBox) {
+        recBox.hidden = true;
       }
     }
 
@@ -599,12 +708,15 @@
         progressEl.max = totalSteps;
       }
       if (counterEl) {
-        counterEl.textContent = "Question 0" + stepNumber + " / 0" + totalSteps;
+        counterEl.textContent = fastTrackMode
+          ? "Direct selection · Final step"
+          : "Question 0" + stepNumber + " / 0" + totalSteps;
       }
 
-      if (backBtn) backBtn.hidden = currentStep === 0;
+      if (backBtn) backBtn.hidden = currentStep === 0 || fastTrackMode;
       if (nextBtn) nextBtn.hidden = currentStep === totalSteps - 1;
       if (submitBtn) submitBtn.hidden = currentStep !== totalSteps - 1;
+      syncStep4Context();
       syncContactVisibility();
 
       if (shouldFocus) {
@@ -771,27 +883,45 @@
     }
 
     // Browser-local preview only - NEVER transmitted off-device
-    function deriveLocalPreviewModules(localFrictions) {
+    function deriveLocalPreviewModules(localFrictions, skippedQuiz) {
+      if (skippedQuiz) {
+        return ["Confirmed on your 30-min kickoff call"];
+      }
       if (
         localFrictions.includes("clean_core_only") &&
         localFrictions.length === 1
       ) {
-        return ["Core Training & Nutrition (no optional modules)"];
+        return ["Core training & nutrition (no optional modules)"];
       }
-      const modules = [];
+      const optionalModules = [];
+      const builtInFocus = [];
       if (localFrictions.includes("bloating_triggers")) {
-        modules.push("Symptoms & 1h Post-Meal Triggers");
+        optionalModules.push("Symptoms & food triggers");
       }
       if (localFrictions.includes("cycle_shifts")) {
-        modules.push("Cycle Awareness");
+        optionalModules.push("Cycle awareness");
       }
       if (localFrictions.includes("joint_limits")) {
-        modules.push("Joint-Friendly Swaps + Optional Comfort Notes");
+        builtInFocus.push("joint-friendly swaps");
       }
-      if (!modules.length) {
-        modules.push("Core Training & Nutrition (no optional modules)");
+      if (localFrictions.includes("adherence_plateau")) {
+        builtInFocus.push("adaptable travel & busy-week split");
       }
-      return modules;
+      if (localFrictions.includes("live_video_calls")) {
+        builtInFocus.push("bi-weekly 25-min live video calls");
+      }
+
+      const summary = [];
+      if (optionalModules.length) {
+        summary.push("Optional modules: " + optionalModules.join(", "));
+      }
+      if (builtInFocus.length) {
+        summary.push("Built-in focus: " + builtInFocus.join(", "));
+      }
+      if (!summary.length) {
+        summary.push("Core training & nutrition (no optional modules)");
+      }
+      return summary;
     }
 
     function labelForGoal(val) {
@@ -878,7 +1008,7 @@
       }
       if (titleEl) {
         titleEl.textContent = isUndecided
-          ? "Request a 15-minute fit call."
+          ? "Request a 30-minute call by email."
           : webhookStatus === "confirmed"
           ? "We would like to speak with you, or start right away."
           : "Two ways to start.";
@@ -895,20 +1025,20 @@
             : " - your details stay local until you send the email";
         if (isUndecided) {
           copyEl.textContent = bookingLive
-            ? "Book a short 15-minute call directly with Aleksandar to walk through your training week, pick Guided vs. Private, and decide which optional modules belong on your Home screen. Ready to enroll directly? Click Edit answers and choose Guided or Private."
-            : "Request a short 15-minute fit call with Aleksandar by email to pick Guided vs. Private and decide which optional modules belong on your Home screen" +
+            ? "Book a 30-minute call directly with Aleksandar to walk through your training week, pick Guided vs. Private, and decide which optional modules belong on your Home screen. Ready to enroll directly? Click Edit answers and choose Guided or Private."
+            : "Request a 30-minute call with Aleksandar by email to pick Guided vs. Private and decide which optional modules belong on your Home screen" +
               localNote +
               ". Ready to enroll directly? Click Edit answers and choose Guided or Private.";
         } else if (checkoutLive) {
           copyEl.textContent = bookingLive
-            ? "Book a short 15-minute call directly with Aleksandar to walk through your training week, confirm your setup, and decide which optional modules belong on your Home screen. Already spoke with Aleksandar? Go straight to EU Stripe checkout below."
-            : "Request a short 15-minute fit call with Aleksandar by email (he replies within 1 business day with call slots" +
+            ? "Go straight to live EU Stripe checkout below (backed by our 30-day money-back guarantee), or book a 30-minute call directly with Aleksandar first."
+            : "Go straight to live EU Stripe checkout below (backed by our 30-day money-back guarantee), or request a 30-minute call with Aleksandar by email (replies within 1 business day" +
               localNote +
-              "), or go straight to EU Stripe checkout below.";
+              ").";
         } else {
           copyEl.textContent = bookingLive
-            ? "Book a short 15-minute call directly with Aleksandar to walk through your training week and confirm your setup, or request your EU Stripe checkout link by email below."
-            : "Request a short 15-minute fit call or your EU Stripe checkout link with Aleksandar by email (he replies within 1 business day" +
+            ? "Book a 30-minute call directly with Aleksandar to walk through your training week and confirm your setup, or request your EU Stripe checkout link by email below."
+            : "Request a 30-minute call or your EU Stripe checkout link with Aleksandar by email (replies within 1 business day" +
               localNote +
               ").";
         }
@@ -918,12 +1048,12 @@
         if (!bookingLive) {
           previewNotice.textContent =
             webhookStatus === "confirmed"
-              ? "Email fit-call scheduling: Clicking “Request 15-Minute Fit Call via Email” opens a pre-filled email to contact@xenomere.com. Aleksandar replies within 1 business day."
+              ? "Email call scheduling: Clicking “Request a 30-min call by email” opens a pre-filled email to contact@xenomere.com. Aleksandar replies within 1 business day."
               : webhookStatus === "pending"
-              ? "Email fit-call scheduling: Confirming automatic scheduling handoff - you can also click “Request 15-Minute Fit Call via Email” to open a pre-filled email to contact@xenomere.com."
+              ? "Email call scheduling: Confirming automatic scheduling handoff - you can also click “Request a 30-min call by email” to open a pre-filled email to contact@xenomere.com."
               : webhookStatus === "unconfirmed"
-              ? "Email fit-call scheduling: Automatic scheduling handoff could not be confirmed. Click “Request 15-Minute Fit Call via Email” and press Send to reach contact@xenomere.com."
-              : "Email fit-call scheduling: Clicking “Request 15-Minute Fit Call via Email” opens a pre-filled email to contact@xenomere.com - Xenomere receives your inquiry only once you send it. Aleksandar replies within 1 business day.";
+              ? "Email call scheduling: Automatic scheduling handoff could not be confirmed. Click “Request a 30-min call by email” and press Send to reach contact@xenomere.com."
+              : "Email call scheduling: Clicking “Request a 30-min call by email” opens a pre-filled email to contact@xenomere.com - Xenomere receives your inquiry only once you send it. Aleksandar replies within 1 business day.";
           previewNotice.hidden = false;
         } else if (!isUndecided && !checkoutLive) {
           previewNotice.textContent =
@@ -977,12 +1107,12 @@
                 privatePrice.formatted +
                 "/mo · " +
                 privatePrice.totalCommitmentLabel +
-                " 3-month minimum) · Final price, no hidden fees"
-              : "Confirmed on fit call (3-month minimum · Final price, no hidden fees)";
+                " 3-month minimum)"
+              : "Confirmed on call (3-month minimum)";
         } else {
           sumPrice.textContent = hasPriceCfg
             ? priceCfg.billingLabel
-            : "Confirmed by email before checkout (3-month minimum · Final price, no hidden fees)";
+            : "Confirmed by email before checkout (3-month minimum)";
         }
       }
       if (sumModules) {
@@ -998,7 +1128,7 @@
       const summaryLines = [
         "Hi Aleksandar,",
         "",
-        "I completed the 4-question plan match and would like to schedule a 15-minute fit call.",
+        "I would like to schedule a 30-minute call to discuss Xenomere coaching.",
         "",
         "Reference ID: " + payload.intakeSubmissionId,
         "Name: " + payload.name,
@@ -1022,16 +1152,16 @@
           bookBtn.href = url.toString();
           bookBtn.target = "_blank";
           bookBtn.rel = "noopener noreferrer";
-          bookBtn.textContent = "Book 15-Minute Fit Call";
+          bookBtn.textContent = "Book a 30-min call";
         } else {
           const subjectTierLabel = isUndecided ? "Undecided" : tierKey;
           bookBtn.href = buildMailto(
-            "15-Min Fit Call Request - " + payload.name + " (" + subjectTierLabel + ")",
+            "30-Min Call Request - " + payload.name + " (" + subjectTierLabel + ")",
             summaryBody
           );
           bookBtn.removeAttribute("target");
           bookBtn.removeAttribute("rel");
-          bookBtn.textContent = "Request 15-Minute Fit Call via Email";
+          bookBtn.textContent = "Request a 30-min call by email";
         }
       }
 
@@ -1154,15 +1284,15 @@
         announceStatus(
           isUndecided
             ? bookingLive
-              ? "Application complete. You can now book a 15-minute fit call to pick your tier."
-              : "Application complete. You can now request a 15-minute fit call by email to pick your tier."
+              ? "Summary complete. You can now book a 30-minute call to pick your tier."
+              : "Summary complete. You can now request a 30-minute call by email to pick your tier."
             : checkoutLive
             ? bookingLive
-              ? "Application complete. You can now book a 15-minute fit call or continue to checkout."
-              : "Application complete. You can now request a 15-minute fit call by email or continue to checkout."
+              ? "Summary complete. You can now continue to checkout or book a 30-minute call."
+              : "Summary complete. You can now continue to checkout or request a 30-minute call by email."
             : bookingLive
-            ? "Application complete. You can now book a 15-minute fit call or request your checkout link by email."
-            : "Application complete. You can now request a 15-minute fit call or checkout link by email."
+            ? "Summary complete. You can now book a 30-minute call or request your checkout link by email."
+            : "Summary complete. You can now request a 30-minute call or checkout link by email."
         );
       }
     }
@@ -1193,6 +1323,8 @@
       );
       if (!targetRadio) return;
       targetRadio.checked = true;
+      fastTrackMode = true;
+      userPickedTierManually = true;
       clearError();
 
       const outcomeVisible = Boolean(
@@ -1203,18 +1335,32 @@
         lastQualifiedState = null;
         hideAllOutcomes();
         formWrap.hidden = false;
-        let targetStep = totalSteps - 1;
-        for (let i = 0; i < totalSteps - 1; i += 1) {
-          if (!isStepValidSilent(i)) {
-            targetStep = i;
-            break;
-          }
-        }
-        renderStep(targetStep, false);
-      } else {
-        syncContactVisibility();
+      }
+      renderStep(totalSteps - 1, false);
+      if (nameInput) {
+        window.setTimeout(() => {
+          nameInput.focus({ preventScroll: true });
+        }, 120);
       }
     };
+
+    resetIntakeFlowHook = () => {
+      if (!fastTrackMode) return;
+      fastTrackMode = false;
+      userPickedTierManually = false;
+      lastQualifiedState = null;
+      hideAllOutcomes();
+      formWrap.hidden = false;
+      renderStep(0, false);
+    };
+
+    if (fastTrackQuizBtn) {
+      fastTrackQuizBtn.addEventListener("click", () => {
+        fastTrackMode = false;
+        userPickedTierManually = false;
+        renderStep(0, true);
+      });
+    }
 
     [nameInput, emailInput].forEach((input) => {
       if (!input) return;
@@ -1258,6 +1404,8 @@
         applyCurrency(event.target.value, false);
       }
       if (event.target && event.target.name === "commitment_tier") {
+        userPickedTierManually = true;
+        syncStep4Context();
         syncContactVisibility();
       }
     });
@@ -1286,7 +1434,8 @@
         return;
       }
 
-      for (let i = 0; i < totalSteps; i += 1) {
+      const startCheckIdx = fastTrackMode ? totalSteps - 1 : 0;
+      for (let i = startCheckIdx; i < totalSteps; i += 1) {
         if (!isStepValidSilent(i)) {
           if (i !== currentStep) renderStep(i, false);
           validateStep(i);
@@ -1335,11 +1484,14 @@
         currency: currencyVal,
         selectedTier: commitVal,
         commitmentWeeks: 12,
-        goalLabel: labelForGoal(goalChecked ? goalChecked.value : ""),
-        historyLabel: labelForHistory(histChecked ? histChecked.value : "")
+        goalLabel: fastTrackMode ? "" : labelForGoal(goalChecked ? goalChecked.value : ""),
+        historyLabel: fastTrackMode ? "" : labelForHistory(histChecked ? histChecked.value : "")
       };
 
-      const localPreviewModules = deriveLocalPreviewModules(localFrictions);
+      const localPreviewModules = deriveLocalPreviewModules(
+        localFrictions,
+        fastTrackMode
+      );
       showQualified(sanitizedPayload, localPreviewModules);
     });
 
@@ -1348,7 +1500,7 @@
         lastQualifiedState = null;
         hideAllOutcomes();
         formWrap.hidden = false;
-        renderStep(0, true);
+        renderStep(fastTrackMode ? totalSteps - 1 : 0, true);
       });
     });
 
