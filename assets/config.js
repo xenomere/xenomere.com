@@ -20,6 +20,7 @@ window.XENOMERE_CONFIG = Object.freeze({
   },
 
   // Optional Backend intake capture endpoint (Art. 6(1)(b) fields only; no Art. 9 health data)
+  // Note: flipping live to true also updates the #intake-local-badge copy automatically.
   // TODO(infra): route api.xenomere.com and billing.xenomere.com via DNS + Hetzner Caddy before prod launch
   intakeWebhook: {
     live: false,
@@ -44,6 +45,7 @@ window.XENOMERE_CONFIG = Object.freeze({
       code: "GUIDED",
       name: "Guided",
       badge: "Recommended",
+      available: true,
       commitmentWeeks: 12,
       commitmentLabel: "3-month minimum",
       rosterCap: "50 total clients (12-15 Private)",
@@ -76,6 +78,7 @@ window.XENOMERE_CONFIG = Object.freeze({
       code: "PRIVATE",
       name: "Private",
       badge: "12-15 Private Spots",
+      available: true,
       commitmentWeeks: 12,
       commitmentLabel: "3-month minimum",
       rosterCap: "12-15 Private spots (within 50 total clients)",

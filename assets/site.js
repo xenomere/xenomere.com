@@ -194,9 +194,24 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Currency Switcher (USD / EUR)
+     3. Currency Switcher (USD / EUR - auto-detects EUR for Europe/ timezones)
      ------------------------------------------------------------------------ */
-  let activeCurrency = (CFG && CFG.defaultCurrency) || "USD";
+  function detectInitialCurrency() {
+    try {
+      const tz =
+        typeof Intl !== "undefined" &&
+        Intl.DateTimeFormat &&
+        Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (typeof tz === "string" && tz.startsWith("Europe/")) {
+        return "EUR";
+      }
+    } catch (_) {
+      // Fallback to config default
+    }
+    return (CFG && CFG.defaultCurrency) || "USD";
+  }
+
+  let activeCurrency = detectInitialCurrency();
   let onCurrencyChangeHook = null;
   let selectIntakeTierHook = null;
 
@@ -265,34 +280,44 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Direction D Bento Widget: Local Specialist Toggle Preview
+     4. Tier Availability / Waitlist Guard (config.js tiers.*.available)
      ------------------------------------------------------------------------ */
-  function initPreviewToggles() {
-    const switches = Array.from(document.querySelectorAll("[data-preview-toggle]"));
-    if (!switches.length) return;
-    const countEl = document.getElementById("bento-toggle-status");
+  function initTierAvailability() {
+    if (!CFG || !CFG.tiers) return;
+    ["GUIDED", "PRIVATE"].forEach((code) => {
+      const tierCfg = CFG.tiers[code];
+      if (!tierCfg || tierCfg.available !== false) return;
 
-    function updateCount() {
-      const onCount = switches.filter(
-        (sw) => sw.getAttribute("aria-checked") === "true"
-      ).length;
-      if (countEl) {
-        countEl.textContent =
-          onCount === 0
-            ? "0 of 4 active · chosen on your kickoff call"
-            : onCount + " of 4 previewed · configured individually with Aleksandar";
+      const label = tierCfg.name || code;
+      const waitlistHref = buildMailto(
+        label + " Coaching Waitlist Request",
+        "Hi Aleksandar,\n\nI saw that " +
+          label +
+          " Coaching is currently full and would like to join the waitlist for the next open spot.\n"
+      );
+
+      document
+        .querySelectorAll('[data-select-tier="' + code + '"]')
+        .forEach((link) => {
+          link.removeAttribute("data-select-tier");
+          link.href = waitlistHref;
+          link.textContent = "Join " + label + " waitlist";
+        });
+
+      const radio = document.querySelector(
+        'input[name="commitment_tier"][value="' + code + '"]'
+      );
+      if (radio) {
+        radio.disabled = true;
+        radio.checked = false;
+        const optTitle = radio
+          .closest(".option-item")
+          ?.querySelector(".option-title");
+        if (optTitle && !optTitle.textContent.includes("Waitlist")) {
+          optTitle.textContent = optTitle.textContent + " (Currently full)";
+        }
       }
-    }
-
-    switches.forEach((sw) => {
-      sw.addEventListener("click", () => {
-        const isChecked = sw.getAttribute("aria-checked") === "true";
-        sw.setAttribute("aria-checked", isChecked ? "false" : "true");
-        updateCount();
-      });
     });
-
-    updateCount();
   }
 
   /* ------------------------------------------------------------------------
@@ -548,6 +573,19 @@
     const fastTrackBox = document.getElementById("intake-fasttrack-note");
     const fastTrackText = document.getElementById("intake-fasttrack-text");
     const fastTrackQuizBtn = document.getElementById("intake-fasttrack-quiz");
+    const guidedRecTag = document.getElementById("tier-guided-rec");
+    const privateRecTag = document.getElementById("tier-private-rec");
+    const localBadgeEl = document.getElementById("intake-local-badge-text");
+
+    if (
+      localBadgeEl &&
+      CFG &&
+      CFG.intakeWebhook &&
+      CFG.intakeWebhook.live &&
+      CFG.intakeWebhook.url
+    ) {
+      localBadgeEl.textContent = "Contact details used only for onboarding";
+    }
 
     let currentStep = 0;
     const totalSteps = steps.length;
@@ -638,6 +676,8 @@
       const timeNoteEl = formWrap ? formWrap.querySelector(".intake-time-note") : null;
 
       if (fastTrackMode) {
+        if (guidedRecTag) guidedRecTag.hidden = true;
+        if (privateRecTag) privateRecTag.hidden = true;
         if (step4Legend) {
           step4Legend.textContent = "Confirm your tier and enter your details";
         }
@@ -682,15 +722,19 @@
         if (recTitle) recTitle.textContent = rec.title;
         if (recReason) recReason.textContent = rec.reason;
         if (recBox) recBox.hidden = false;
+        if (guidedRecTag) guidedRecTag.hidden = rec.tier !== "GUIDED";
+        if (privateRecTag) privateRecTag.hidden = rec.tier !== "PRIVATE";
 
         if (!userPickedTierManually) {
           const recRadio = form.querySelector(
             'input[name="commitment_tier"][value="' + rec.tier + '"]'
           );
-          if (recRadio) recRadio.checked = true;
+          if (recRadio && !recRadio.disabled) recRadio.checked = true;
         }
-      } else if (recBox) {
-        recBox.hidden = true;
+      } else {
+        if (recBox) recBox.hidden = true;
+        if (guidedRecTag) guidedRecTag.hidden = true;
+        if (privateRecTag) privateRecTag.hidden = true;
       }
     }
 
@@ -934,6 +978,15 @@
       return map[val] || "";
     }
 
+    function labelForTier(val) {
+      const map = {
+        GUIDED: "Guided",
+        PRIVATE: "Private",
+        UNDECIDED: "Not sure yet (Guided or Private)"
+      };
+      return map[val] || val;
+    }
+
     function labelForHistory(val) {
       const map = {
         consistent: "Consistent lifter (1+ years)",
@@ -1125,6 +1178,7 @@
       const bookBtn = document.getElementById("qualified-book-btn");
       const checkoutBtn = document.getElementById("qualified-checkout-btn");
 
+      const readableTier = labelForTier(payload.selectedTier);
       const summaryLines = [
         "Hi Aleksandar,",
         "",
@@ -1133,7 +1187,7 @@
         "Reference ID: " + payload.intakeSubmissionId,
         "Name: " + payload.name,
         "Email: " + payload.email,
-        "Preferred Tier: " + payload.selectedTier + " (" + currency + ")"
+        "Preferred Tier: " + readableTier + " (" + currency + ")"
       ];
       if (payload.goalLabel) {
         summaryLines.push("Primary Goal: " + payload.goalLabel);
@@ -1154,7 +1208,9 @@
           bookBtn.rel = "noopener noreferrer";
           bookBtn.textContent = "Book a 30-min call";
         } else {
-          const subjectTierLabel = isUndecided ? "Undecided" : tierKey;
+          const subjectTierLabel = isUndecided
+            ? "Not sure yet"
+            : tierName || readableTier;
           bookBtn.href = buildMailto(
             "30-Min Call Request - " + payload.name + " (" + subjectTierLabel + ")",
             summaryBody
@@ -1184,6 +1240,9 @@
               "client_reference_id",
               payload.intakeSubmissionId
             );
+            if (payload.email) {
+              stripeUrl.searchParams.set("prefilled_email", payload.email);
+            }
             checkoutBtn.href = stripeUrl.toString();
             checkoutBtn.target = "_blank";
             checkoutBtn.rel = "noopener noreferrer";
@@ -1356,6 +1415,14 @@
 
     if (fastTrackQuizBtn) {
       fastTrackQuizBtn.addEventListener("click", () => {
+        const checked = form.querySelector('input[name="commitment_tier"]:checked');
+        const cameFromPrivate = Boolean(checked && checked.value === "PRIVATE");
+        if (cameFromPrivate) {
+          const videoBox = document.getElementById("fric-video");
+          const noneBox = document.getElementById("fric-none");
+          if (videoBox) videoBox.checked = true;
+          if (noneBox) noneBox.checked = false;
+        }
         fastTrackMode = false;
         userPickedTierManually = false;
         renderStep(0, true);
@@ -1474,6 +1541,8 @@
         (form.querySelector('input[name="currency"]:checked') || {}).value ||
         activeCurrency;
 
+      const activeTierCfg =
+        CFG && CFG.tiers && CFG.tiers[commitVal] ? CFG.tiers[commitVal] : null;
       // Strictly non-Art. 9 fields; Q3 health friction answers stay exclusively inside this browser tab.
       const sanitizedPayload = {
         intakeSubmissionId: makeId("xno"),
@@ -1483,7 +1552,7 @@
         email: emailInput ? emailInput.value.trim().toLowerCase() : "",
         currency: currencyVal,
         selectedTier: commitVal,
-        commitmentWeeks: 12,
+        commitmentWeeks: (activeTierCfg && activeTierCfg.commitmentWeeks) || 12,
         goalLabel: fastTrackMode ? "" : labelForGoal(goalChecked ? goalChecked.value : ""),
         historyLabel: fastTrackMode ? "" : labelForHistory(histChecked ? histChecked.value : "")
       };
@@ -2035,7 +2104,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     initDrawer();
     initCurrencySwitcher();
-    initPreviewToggles();
+    initTierAvailability();
     initAppScreenSwitcher();
     initTierSelectLinks();
     initIntakeGate();
