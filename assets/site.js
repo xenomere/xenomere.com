@@ -194,26 +194,109 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Currency Switcher (USD / EUR - auto-detects EUR for Europe/ timezones)
+     3. Region Zone & Currency Switcher (EU -> EUR, US -> USD, Other -> Both)
      ------------------------------------------------------------------------ */
-  function detectInitialCurrency() {
+  const EU_EXTRA_TIMEZONES = new Set([
+    "Atlantic/Canary",
+    "Atlantic/Madeira",
+    "Atlantic/Azores",
+    "Asia/Nicosia",
+    "America/Martinique",
+    "America/Guadeloupe",
+    "America/Cayenne",
+    "Indian/Reunion",
+    "Indian/Mayotte"
+  ]);
+
+  const US_TIMEZONES = new Set([
+    "America/New_York",
+    "America/Detroit",
+    "America/Kentucky/Louisville",
+    "America/Kentucky/Monticello",
+    "America/Indiana/Indianapolis",
+    "America/Indiana/Vincennes",
+    "America/Indiana/Winamac",
+    "America/Indiana/Marengo",
+    "America/Indiana/Petersburg",
+    "America/Indiana/Vevay",
+    "America/Chicago",
+    "America/Indiana/Tell_City",
+    "America/Indiana/Knox",
+    "America/Menominee",
+    "America/North_Dakota/Center",
+    "America/North_Dakota/New_Salem",
+    "America/North_Dakota/Beulah",
+    "America/Denver",
+    "America/Boise",
+    "America/Phoenix",
+    "America/Los_Angeles",
+    "America/Anchorage",
+    "America/Juneau",
+    "America/Sitka",
+    "America/Metlakatla",
+    "America/Yakutat",
+    "America/Nome",
+    "America/Adak",
+    "America/Shiprock",
+    "America/Puerto_Rico",
+    "America/Virgin",
+    "Pacific/Honolulu",
+    "Pacific/Guam",
+    "Pacific/Saipan",
+    "Pacific/Pago_Pago",
+    "EST5EDT",
+    "CST6CDT",
+    "MST7MDT",
+    "PST8PDT",
+    "EST",
+    "MST",
+    "HST"
+  ]);
+
+  function detectRegionZone() {
     try {
       const tz =
         typeof Intl !== "undefined" &&
         Intl.DateTimeFormat &&
         Intl.DateTimeFormat().resolvedOptions().timeZone;
-      if (typeof tz === "string" && tz.startsWith("Europe/")) {
-        return "EUR";
+      if (typeof tz === "string" && tz) {
+        if (tz.startsWith("Europe/") || EU_EXTRA_TIMEZONES.has(tz)) {
+          return "EU";
+        }
+        if (tz.startsWith("US/") || US_TIMEZONES.has(tz)) {
+          return "US";
+        }
       }
     } catch (_) {
-      // Fallback to config default
+      // Fallback to OTHER so both currency choices remain available
     }
+    return "OTHER";
+  }
+
+  const regionZone = detectRegionZone();
+
+  function detectInitialCurrency() {
+    if (regionZone === "EU") return "EUR";
+    if (regionZone === "US") return "USD";
     return (CFG && CFG.defaultCurrency) || "USD";
   }
 
   let activeCurrency = detectInitialCurrency();
   let onCurrencyChangeHook = null;
   let selectIntakeTierHook = null;
+
+  function applyZoneCopy() {
+    const attrName =
+      regionZone === "EU"
+        ? "data-zone-eu"
+        : regionZone === "US"
+        ? "data-zone-us"
+        : "data-zone-other";
+    document.querySelectorAll("[" + attrName + "]").forEach((el) => {
+      const val = el.getAttribute(attrName);
+      if (val) el.textContent = val;
+    });
+  }
 
   function applyCurrency(currency, announce) {
     if (currency !== "USD" && currency !== "EUR") return;
@@ -266,9 +349,8 @@
   }
 
   function initCurrencySwitcher() {
+    applyZoneCopy();
     const buttons = document.querySelectorAll("[data-currency-btn]");
-    if (!buttons.length) return;
-
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const next = btn.getAttribute("data-currency-btn");
@@ -314,7 +396,7 @@
           .closest(".option-item")
           ?.querySelector(".option-title");
         if (optTitle && !optTitle.textContent.includes("Currently full")) {
-          optTitle.textContent = optTitle.textContent + " (Currently full)";
+          optTitle.appendChild(document.createTextNode(" (Currently full)"));
         }
       }
     });
@@ -600,6 +682,12 @@
     const guidedRecTag = document.getElementById("tier-guided-rec");
     const privateRecTag = document.getElementById("tier-private-rec");
     const localBadgeEl = document.getElementById("intake-local-badge-text");
+    const currencyHelpEl = document.getElementById("currency-help");
+    const currencyRadioGroup = document.getElementById("currency-radio-group");
+    const currencyLabelUsd = document.getElementById("currency-label-usd");
+    const currencyLabelEur = document.getElementById("currency-label-eur");
+    const currencySingleDisplay = document.getElementById("currency-single-display");
+    const currencySingleText = document.getElementById("currency-single-text");
 
     if (
       localBadgeEl &&
@@ -649,6 +737,68 @@
       announceStatus("Error: " + message);
     }
 
+    function getTierMonthlyPrice(tierCode, currencyCode) {
+      const tierCfg = CFG && CFG.tiers && CFG.tiers[tierCode];
+      const priceObj = tierCfg && tierCfg.prices && tierCfg.prices[currencyCode];
+      if (priceObj && priceObj.formatted) return priceObj.formatted;
+      if (tierCode === "PRIVATE") {
+        return currencyCode === "EUR" ? "€379" : "$399";
+      }
+      if (tierCode === "GUIDED") {
+        return currencyCode === "EUR" ? "€189" : "$199";
+      }
+      return "";
+    }
+
+    function syncCurrencyField() {
+      const tierChecked = form.querySelector('input[name="commitment_tier"]:checked');
+      const tierVal = tierChecked ? tierChecked.value : "";
+      const hasPickedTier = tierVal === "GUIDED" || tierVal === "PRIVATE";
+      const showBothCurrencies = regionZone === "OTHER";
+
+      const usdPrice = hasPickedTier ? getTierMonthlyPrice(tierVal, "USD") : "";
+      const eurPrice = hasPickedTier ? getTierMonthlyPrice(tierVal, "EUR") : "";
+
+      if (currencyLabelUsd) {
+        currencyLabelUsd.textContent = usdPrice
+          ? "USD (" + usdPrice + "/mo)"
+          : "USD ($)";
+      }
+      if (currencyLabelEur) {
+        currencyLabelEur.textContent = eurPrice
+          ? "EUR (" + eurPrice + "/mo)"
+          : "EUR (€)";
+      }
+
+      const activeRadio = form.querySelector(
+        'input[name="currency"][value="' + activeCurrency + '"]'
+      );
+      if (activeRadio) {
+        activeRadio.checked = true;
+      }
+
+      if (showBothCurrencies) {
+        if (currencyHelpEl) {
+          currencyHelpEl.textContent = "Billing currency (billed monthly)";
+        }
+        if (currencyRadioGroup) currencyRadioGroup.hidden = false;
+        if (currencySingleDisplay) currencySingleDisplay.hidden = true;
+        return;
+      }
+
+      if (currencyHelpEl) {
+        currencyHelpEl.textContent = "Billing currency";
+      }
+      if (currencyRadioGroup) currencyRadioGroup.hidden = true;
+      if (currencySingleDisplay) currencySingleDisplay.hidden = false;
+      if (currencySingleText) {
+        const displayPrice = activeCurrency === "EUR" ? eurPrice : usdPrice;
+        currencySingleText.textContent = displayPrice
+          ? activeCurrency + " (" + displayPrice + "/mo · billed monthly)"
+          : activeCurrency + " (billed monthly · tier chosen on call)";
+      }
+    }
+
     function syncContactVisibility() {
       const tierChecked = form.querySelector('input[name="commitment_tier"]:checked');
       const isNotReady = Boolean(tierChecked && tierChecked.value === "not_ready");
@@ -660,6 +810,7 @@
           ? "Continue"
           : "View my plan summary";
       }
+      syncCurrencyField();
     }
 
     function formatTierTitle(code) {
@@ -1435,6 +1586,7 @@
       if (currentStep === totalSteps - 1) {
         syncStep4Context();
       }
+      syncCurrencyField();
       if (panelQualified && !panelQualified.hidden && lastQualifiedState) {
         lastQualifiedState.payload = Object.assign(
           {},

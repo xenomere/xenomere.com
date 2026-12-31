@@ -24,9 +24,9 @@
   <meta name="twitter:image" content="https://xenomere.com/assets/og-mark.png">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-mono-latin-400-normal.woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=20261231opus6">
-  <script src="/assets/config.js?v=20261231opus6" defer></script>
-  <script src="/assets/site.js?v=20261231opus6" defer></script>
+  <link rel="stylesheet" href="/style.css?v=20261231opus7">
+  <script src="/assets/config.js?v=20261231opus7" defer></script>
+  <script src="/assets/site.js?v=20261231opus7" defer></script>
 </head>
 <body class="page-studio">
 
@@ -199,11 +199,11 @@
 
       <!-- Bottom Frosted Glass Summary Strip -->
       <div class="hero-summary-bar">
-        <span>$199 / €189 Guided</span>
+        <span data-zone-eu="€189/mo Guided" data-zone-us="$199/mo Guided" data-zone-other="$199 / €189 Guided">$199 / €189 Guided</span>
         <span class="summary-sep" aria-hidden="true">·</span>
-        <span>$399 / €379 Private</span>
+        <span data-zone-eu="€379/mo Private" data-zone-us="$399/mo Private" data-zone-other="$399 / €379 Private">$399 / €379 Private</span>
         <span class="summary-sep" aria-hidden="true">·</span>
-        <span>3-month minimum</span>
+        <span>Billed monthly (3-month min)</span>
         <span class="summary-sep" aria-hidden="true">·</span>
         <span>30-day money-back guarantee</span>
         <span class="summary-sep" aria-hidden="true">·</span>
@@ -1181,7 +1181,7 @@
             <!-- Q4: Tier Recommendation, Selection & Contact Details -->
             <fieldset class="intake-fieldset" data-intake-step="4" data-step-type="final" data-field-name="commitment_tier" hidden disabled>
               <legend class="intake-legend" tabindex="-1">4. Confirm your tier and enter your details</legend>
-              <p class="intake-hint">Both tiers have a 3-month minimum, then month-to-month.</p>
+              <p class="intake-hint">Both tiers are billed monthly (3-month minimum, then month-to-month).</p>
 
               <div id="intake-fasttrack-note" class="intake-fasttrack-note" hidden>
                 <span id="intake-fasttrack-text">Guided selected. Enter your details below to continue.</span>
@@ -1200,7 +1200,7 @@
                   <label class="option-label" for="tier-guided">
                     <span class="option-indicator" aria-hidden="true"></span>
                     <span>
-                      <span class="option-title">Guided - $199 / €189 mo ($597 / €567 3-month minimum)<span id="tier-guided-rec" hidden> · Recommended</span></span>
+                      <span class="option-title"><span id="tier-guided-title-text" data-price-usd="Guided - $199/mo (billed monthly · $597 over 3-month minimum)" data-price-eur="Guided - €189/mo (billed monthly · €567 over 3-month minimum)">Guided - $199 / €189/mo (billed monthly · 3-month minimum)</span><span id="tier-guided-rec" hidden> · Recommended</span></span>
                       <span class="option-sub">Xenomere app (iOS &amp; Android), kickoff call, weekly personal review, and within-24h weekday in-app replies.</span>
                     </span>
                   </label>
@@ -1210,7 +1210,7 @@
                   <label class="option-label" for="tier-private">
                     <span class="option-indicator" aria-hidden="true"></span>
                     <span>
-                      <span class="option-title">Private - $399 / €379 mo ($1,197 / €1,137 3-month minimum)<span id="tier-private-rec" hidden> · Recommended</span></span>
+                      <span class="option-title"><span id="tier-private-title-text" data-price-usd="Private - $399/mo (billed monthly · $1,197 over 3-month minimum)" data-price-eur="Private - €379/mo (billed monthly · €1,137 over 3-month minimum)">Private - $399 / €379/mo (billed monthly · 3-month minimum)</span><span id="tier-private-rec" hidden> · Recommended</span></span>
                       <span class="option-sub">Everything in Guided, plus bi-weekly 25-minute 1:1 live video calls with Aleksandar.</span>
                     </span>
                   </label>
@@ -1246,17 +1246,21 @@
                   <label for="applicant-email">Email address <span aria-hidden="true">*</span></label>
                   <input type="email" id="applicant-email" name="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" required>
                 </div>
-                <div class="field field--full">
-                  <span class="field-helper" id="currency-help">Billing currency preference</span>
-                  <div class="currency-inline-group">
-                    <label class="currency-inline-opt">
+                <div class="field field--full" id="currency-field">
+                  <span class="field-helper" id="currency-help">Billing currency (billed monthly)</span>
+                  <div class="currency-inline-group" id="currency-radio-group" role="radiogroup" aria-labelledby="currency-help">
+                    <label class="currency-inline-opt" id="currency-opt-usd">
                       <input type="radio" name="currency" value="USD" checked>
-                      <span>USD ($199 / $399 mo)</span>
+                      <span id="currency-label-usd">USD ($)</span>
                     </label>
-                    <label class="currency-inline-opt">
+                    <label class="currency-inline-opt" id="currency-opt-eur">
                       <input type="radio" name="currency" value="EUR">
-                      <span>EUR (€189 / €379 mo)</span>
+                      <span id="currency-label-eur">EUR (€)</span>
                     </label>
+                  </div>
+                  <div class="currency-locked-pill" id="currency-single-display" hidden aria-live="polite">
+                    <span class="currency-locked-dot" aria-hidden="true"></span>
+                    <span id="currency-single-text">EUR (€189/mo · billed monthly)</span>
                   </div>
                 </div>
                 <div class="field field--full">
@@ -1478,7 +1482,7 @@
 <aside id="mobile-sticky-cta" class="mobile-sticky-cta" aria-label="Quick plan finder shortcut">
   <div class="mobile-sticky-meta">
     <span class="mobile-sticky-title">Xenomere 1:1 Coaching</span>
-    <span class="mobile-sticky-sub">From $199/€189 · iOS &amp; Android</span>
+    <span class="mobile-sticky-sub" data-zone-eu="From €189/mo · iOS &amp; Android" data-zone-us="From $199/mo · iOS &amp; Android" data-zone-other="From $199/€189 · iOS &amp; Android">From $199/€189 · iOS &amp; Android</span>
   </div>
   <a href="#intake" class="btn btn-platinum mobile-sticky-btn">Start intake</a>
 </aside>
