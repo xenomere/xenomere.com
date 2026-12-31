@@ -313,9 +313,33 @@
         const optTitle = radio
           .closest(".option-item")
           ?.querySelector(".option-title");
-        if (optTitle && !optTitle.textContent.includes("Waitlist")) {
+        if (optTitle && !optTitle.textContent.includes("Currently full")) {
           optTitle.textContent = optTitle.textContent + " (Currently full)";
         }
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     4b. Stripe Customer Portal Links (config.js stripePortal)
+     ------------------------------------------------------------------------ */
+  function initPortalLinks() {
+    const portalCfg = CFG && CFG.stripePortal;
+    if (!portalCfg) return;
+    const links = document.querySelectorAll("[data-portal-link]");
+    if (!links.length) return;
+
+    const fallbackMailto = buildMailto(
+      "Billing Portal Request",
+      "Hi Aleksandar,\n\nPlease help me manage or cancel my Xenomere coaching billing.\n"
+    );
+    const targetHref =
+      portalCfg.live && portalCfg.url ? portalCfg.url : fallbackMailto;
+
+    links.forEach((link) => {
+      link.setAttribute("href", targetHref);
+      if (!portalCfg.live) {
+        link.removeAttribute("target");
       }
     });
   }
@@ -638,6 +662,28 @@
       }
     }
 
+    function formatTierTitle(code) {
+      const tierCfg = CFG && CFG.tiers && CFG.tiers[code];
+      const name = (tierCfg && tierCfg.name) || (code === "PRIVATE" ? "Private" : "Guided");
+      const priceObj =
+        tierCfg && tierCfg.prices && (tierCfg.prices[activeCurrency] || tierCfg.prices.USD);
+      const formatted =
+        (priceObj && priceObj.formatted) ||
+        (code === "PRIVATE"
+          ? activeCurrency === "EUR"
+            ? "€379"
+            : "$399"
+          : activeCurrency === "EUR"
+          ? "€189"
+          : "$199");
+      return name + " (" + formatted + "/mo)";
+    }
+
+    function isTierAvailable(code) {
+      const tierCfg = CFG && CFG.tiers && CFG.tiers[code];
+      return !tierCfg || tierCfg.available !== false;
+    }
+
     function computeTierRecommendation() {
       const localFrictions = Array.from(
         form.querySelectorAll('input[name="frictions"]:checked')
@@ -650,22 +696,50 @@
           v === "joint_limits" ||
           v === "adherence_plateau"
       );
+      const privateOpen = isTierAvailable("PRIVATE");
+      const guidedOpen = isTierAvailable("GUIDED");
+
+      if (!privateOpen && !guidedOpen) {
+        return {
+          tier: null,
+          title: "Both tiers are currently full",
+          reason:
+            "Our 50-client roster is currently full. Select the 30-min call option below or email contact@xenomere.com to join the waitlist for the next opening."
+        };
+      }
 
       if (wantsVideoCalls) {
+        if (privateOpen) {
+          return {
+            tier: "PRIVATE",
+            title: formatTierTitle("PRIVATE"),
+            reason:
+              "You asked for bi-weekly 1:1 live video calls. Private adds 25-minute live video check-ins every two weeks on top of everything in Guided."
+          };
+        }
+        return {
+          tier: "GUIDED",
+          title: formatTierTitle("GUIDED") + " (Private currently full)",
+          reason:
+            "Private is currently at its 12-15 client cap. Guided is open now with weekly personal reviews and weekday in-app replies typically within 24h, or choose the 30-min call option below to join the Private waitlist."
+        };
+      }
+
+      if (!guidedOpen && privateOpen) {
         return {
           tier: "PRIVATE",
-          title: "Private ($399 / €379 mo)",
+          title: formatTierTitle("PRIVATE") + " (Guided currently full)",
           reason:
-            "You asked for bi-weekly 1:1 live video calls. Private adds 25-minute live video check-ins every two weeks on top of everything in Guided."
+            "Guided is currently full. Private is open now and includes everything in Guided plus bi-weekly 25-minute 1:1 live video calls, or choose the 30-min call option below to join the Guided waitlist."
         };
       }
 
       return {
         tier: "GUIDED",
-        title: "Guided ($199 / €189 mo)",
+        title: formatTierTitle("GUIDED"),
         reason: hasComplexFrictions
-          ? "Guided includes every tracking module, weekly personal reviews by Aleksandar, and within-24h weekday in-app replies. Switch to Private below only if you also want bi-weekly live video calls."
-          : "Guided gives you custom training, flexible nutrition, weekly personal reviews by Aleksandar, and within-24h weekday in-app replies without paying for video calls you do not need."
+          ? "Guided includes every tracking module, weekly personal reviews by Aleksandar, and weekday in-app replies typically within 24h (Mon-Fri). Switch to Private below only if you also want bi-weekly live video calls."
+          : "Guided gives you custom training, flexible nutrition, weekly personal reviews by Aleksandar, and weekday in-app replies typically within 24h (Mon-Fri) without paying for video calls you do not need."
       };
     }
 
@@ -726,8 +800,9 @@
         if (privateRecTag) privateRecTag.hidden = rec.tier !== "PRIVATE";
 
         if (!userPickedTierManually) {
+          const targetVal = rec.tier || "UNDECIDED";
           const recRadio = form.querySelector(
-            'input[name="commitment_tier"][value="' + rec.tier + '"]'
+            'input[name="commitment_tier"][value="' + targetVal + '"]'
           );
           if (recRadio && !recRadio.disabled) recRadio.checked = true;
         }
@@ -1357,6 +1432,9 @@
     }
 
     onCurrencyChangeHook = (nextCurrency) => {
+      if (currentStep === totalSteps - 1) {
+        syncStep4Context();
+      }
       if (panelQualified && !panelQualified.hidden && lastQualifiedState) {
         lastQualifiedState.payload = Object.assign(
           {},
@@ -2105,6 +2183,7 @@
     initDrawer();
     initCurrencySwitcher();
     initTierAvailability();
+    initPortalLinks();
     initAppScreenSwitcher();
     initTierSelectLinks();
     initIntakeGate();
